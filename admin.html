@@ -159,9 +159,23 @@ header{
 .cats{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
 .cat-chip{
   border:1.5px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;
-  padding:9px 16px;font-weight:700;font-size:.88rem;min-height:40px;
+  padding:8px 10px 8px 16px;font-weight:700;font-size:.88rem;min-height:42px;
+  display:inline-flex;align-items:center;gap:8px;
 }
+.cat-chip:hover{border-color:var(--green)}
 .cat-chip.active{background:var(--green);border-color:var(--green);color:#fff}
+.cat-count{
+  display:inline-grid;place-items:center;min-width:24px;height:24px;padding:0 7px;border-radius:999px;
+  background:var(--green-soft);color:var(--green);font-size:.78rem;font-weight:800;
+}
+.cat-chip.active .cat-count{background:#fff;color:var(--green-dark)}
+.cats-label{font-weight:800;font-size:.9rem;margin:18px 0 0}
+.admin-cat-filter{margin:4px 0 12px}
+.admin-cat-filter .cats{margin-top:10px}
+.admin-filter-line{color:var(--muted);font-size:.88rem;line-height:1.5;margin:0 0 12px}
+.admin-filter-line b{color:var(--ink)}
+.cat-badge{background:var(--green-soft);color:var(--green);margin-top:5px}
+.field .hint{color:var(--muted);font-size:.8rem;line-height:1.45;display:block;margin-top:5px}
 
 /* ---------- Product grid ---------- */
 .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;padding:18px 0 30px}
@@ -667,7 +681,8 @@ button.stat .stat-hint{color:var(--green);font-weight:800;font-size:.78rem;displ
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
       <input type="search" id="searchInput" placeholder="Buscar produto… ex.: arroz, detergente, panela" aria-label="Buscar produto" />
     </div>
-    <div class="cats" id="cats" role="group" aria-label="Categorias"></div>
+    <p class="cats-label" id="catsLabel">Comprar por categoria</p>
+    <div class="cats" id="cats" role="group" aria-labelledby="catsLabel"></div>
     <div class="grid" id="productGrid"></div>
   </section>
 
@@ -761,10 +776,20 @@ button.stat .stat-hint{color:var(--green);font-weight:800;font-size:.78rem;displ
             </div>
           </div>
           <div class="form-2col">
-            <div class="field">
-              <label for="pfCategory">Categoria</label>
-              <input type="text" id="pfCategory" list="categoryList" placeholder="Ex.: Mercado" />
-              <datalist id="categoryList"></datalist>
+            <div class="field" id="pf-category-wrap">
+              <label for="pfCategory">Categoria do produto <span class="req">*</span></label>
+              <select id="pfCategory" required>
+                <option value="">Selecione onde o produto vai ficar…</option>
+                <option value="Bebidas">Bebidas</option>
+                <option value="Limpeza">Limpeza</option>
+                <option value="Descartáveis">Descartáveis</option>
+                <option value="Higiene">Higiene</option>
+                <option value="Acessórios">Acessórios</option>
+                <option value="Alimentos">Alimentos</option>
+                <option value="Outros">Outros</option>
+              </select>
+              <span class="hint">O cliente encontra o produto tocando no botão desta categoria na loja.</span>
+              <span class="error">Escolha a categoria do produto.</span>
             </div>
             <div class="field">
               <label for="pfPhotoUrl">Foto por link (URL)</label>
@@ -789,6 +814,12 @@ button.stat .stat-hint{color:var(--green);font-weight:800;font-size:.78rem;displ
           </div>
         </form>
       </div>
+      <div class="panel-card admin-cat-filter">
+        <h3 style="margin-bottom:4px">Produtos por categoria</h3>
+        <p style="color:var(--muted);font-size:.88rem;line-height:1.5;margin:0">Toque numa categoria para ver só os produtos dela. A categoria de cada produto aparece no cartão dele, abaixo.</p>
+        <div class="cats" id="adminCats" role="group" aria-label="Filtrar produtos do painel por categoria"></div>
+      </div>
+      <p class="admin-filter-line" id="adminProductFilterLine" aria-live="polite"></p>
       <div id="adminProductList"></div>
     </div>
 
@@ -1254,6 +1285,7 @@ var ICONS = {
   thermo:'<path d="M10 3h4v3h-4zM9.5 6h5l.8 3.5V20a1.5 1.5 0 0 1-1.5 1.5h-3.6A1.5 1.5 0 0 1 8.7 20V9.5L9.5 6z"/><path d="M8.9 13.5h6.2"/>',
   box:'<path d="M3 8l9-4.5L21 8v8l-9 4.5L3 16V8z"/><path d="M3 8l9 4.5L21 8M12 12.5V20"/>',
   egg:'<path d="M12 3.5c3 0 6 5.2 6 10a6 6 0 0 1-12 0c0-4.8 3-10 6-10z"/>',
+  cup:'<path d="M6 3h12l-1.4 18a1.5 1.5 0 0 1-1.5 1.4H8.9A1.5 1.5 0 0 1 7.4 21L6 3z"/><path d="M6.7 9h10.6"/>',
   bread:'<path d="M4 10a5 4.5 0 0 1 3-4.3A6 6 0 0 1 12 4a6 6 0 0 1 5 1.7A5 4.5 0 0 1 20 10c0 2-1 3-1 5v4a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 5 19v-4c0-2-1-3-1-5z"/><path d="M9 10.5l1.5 1.5M13.5 10.5l1.5 1.5"/>'
 };
 function iconSvg(name, cls){
@@ -1261,22 +1293,24 @@ function iconSvg(name, cls){
 }
 
 var DEFAULT_PRODUCTS = [
-  { id:"p1", name:"Arroz branco 5 kg", price:24.90, category:"Mercado", desc:"Pacote de 5 kg, grão longo e soltinho para o dia a dia.", photo:"", icon:"sack", color:"#e8a33d,#c9741a", active:true },
-  { id:"p2", name:"Feijão carioca 1 kg", price:8.49, category:"Mercado", desc:"Feijão selecionado, caldo encorpado e cozimento rápido.", photo:"", icon:"beans", color:"#a15c3f,#7a3f27", active:true },
-  { id:"p3", name:"Açúcar refinado 1 kg", price:5.29, category:"Mercado", desc:"Açúcar refinado para café, bolos e sobremesas.", photo:"", icon:"sugar", color:"#e58bb1,#c2548a", active:true },
-  { id:"p4", name:"Óleo de soja 900 ml", price:7.99, category:"Mercado", desc:"Garrafa de 900 ml para frituras e preparos do dia a dia.", photo:"", icon:"oil", color:"#d9b23a,#b08a1e", active:true },
-  { id:"p5", name:"Café torrado e moído 500 g", price:18.90, category:"Mercado", desc:"Café encorpado, torra média, pacote de 500 g.", photo:"", icon:"coffee", color:"#7a4a2b,#54301a", active:true },
+  { id:"p1", name:"Arroz branco 5 kg", price:24.90, category:"Alimentos", desc:"Pacote de 5 kg, grão longo e soltinho para o dia a dia.", photo:"", icon:"sack", color:"#e8a33d,#c9741a", active:true },
+  { id:"p2", name:"Feijão carioca 1 kg", price:8.49, category:"Alimentos", desc:"Feijão selecionado, caldo encorpado e cozimento rápido.", photo:"", icon:"beans", color:"#a15c3f,#7a3f27", active:true },
+  { id:"p3", name:"Açúcar refinado 1 kg", price:5.29, category:"Alimentos", desc:"Açúcar refinado para café, bolos e sobremesas.", photo:"", icon:"sugar", color:"#e58bb1,#c2548a", active:true },
+  { id:"p4", name:"Óleo de soja 900 ml", price:7.99, category:"Alimentos", desc:"Garrafa de 900 ml para frituras e preparos do dia a dia.", photo:"", icon:"oil", color:"#d9b23a,#b08a1e", active:true },
+  { id:"p5", name:"Café torrado e moído 500 g", price:18.90, category:"Alimentos", desc:"Café encorpado, torra média, pacote de 500 g.", photo:"", icon:"coffee", color:"#7a4a2b,#54301a", active:true },
   { id:"p6", name:"Leite integral 1 L", price:5.79, category:"Bebidas", desc:"Caixa de 1 litro, leite integral UHT.", photo:"", icon:"milk", color:"#5b9bd5,#3570ad", active:true },
   { id:"p7", name:"Refrigerante cola 2 L", price:9.99, category:"Bebidas", desc:"Garrafa de 2 litros, geladinho para a família toda.", photo:"", icon:"soda", color:"#c23b3b,#932626", active:true },
   { id:"p8", name:"Suco de laranja 1 L", price:8.99, category:"Bebidas", desc:"Suco de laranja em caixa de 1 litro, pronto para beber.", photo:"", icon:"juice", color:"#f08c1e,#cf6d08", active:true },
   { id:"p9", name:"Detergente neutro 500 ml", price:2.99, category:"Limpeza", desc:"Detergente líquido neutro, rende muito na louça.", photo:"", icon:"spray", color:"#3aa6a0,#247a75", active:true },
   { id:"p10", name:"Sabão em pó 1 kg", price:14.90, category:"Limpeza", desc:"Sabão em pó para roupas, pacote de 1 kg.", photo:"", icon:"sparkle", color:"#6a7fd7,#4558b3", active:true },
-  { id:"p11", name:"Papel higiênico 12 rolos", price:19.90, category:"Utilidades", desc:"Folha dupla, pacote com 12 rolos de 30 m.", photo:"", icon:"roll", color:"#8fb8a8,#5d8a76", active:true },
-  { id:"p12", name:"Shampoo 350 ml", price:16.90, category:"Cuidados", desc:"Shampoo para todos os tipos de cabelo, 350 ml.", photo:"", icon:"shampoo", color:"#9b6dd6,#7148b3", active:true },
-  { id:"p13", name:"Panela antiaderente 24 cm", price:69.90, category:"Utilidades", desc:"Panela antiaderente com tampa de vidro, 24 cm.", photo:"", icon:"pan", color:"#4a5568,#2d3748", active:true },
-  { id:"p14", name:"Garrafa térmica 1 L", price:49.90, category:"Utilidades", desc:"Mantém o café quente por horas, capacidade de 1 litro.", photo:"", icon:"thermo", color:"#c0564f,#96352f", active:true },
-  { id:"p15", name:"Kit potes herméticos (5 un.)", price:39.90, category:"Utilidades", desc:"Cinco potes com tampa hermética para organizar a cozinha.", photo:"", icon:"box", color:"#4f9d69,#33734a", active:true },
-  { id:"p16", name:"Ovos brancos 30 unidades", price:21.90, category:"Mercado", desc:"Bandeja com 30 ovos brancos selecionados.", photo:"", icon:"egg", color:"#d9a05b,#b57a35", active:true }
+  { id:"p11", name:"Papel higiênico 12 rolos", price:19.90, category:"Higiene", desc:"Folha dupla, pacote com 12 rolos de 30 m.", photo:"", icon:"roll", color:"#8fb8a8,#5d8a76", active:true },
+  { id:"p12", name:"Shampoo 350 ml", price:16.90, category:"Higiene", desc:"Shampoo para todos os tipos de cabelo, 350 ml.", photo:"", icon:"shampoo", color:"#9b6dd6,#7148b3", active:true },
+  { id:"p13", name:"Panela antiaderente 24 cm", price:69.90, category:"Acessórios", desc:"Panela antiaderente com tampa de vidro, 24 cm.", photo:"", icon:"pan", color:"#4a5568,#2d3748", active:true },
+  { id:"p14", name:"Garrafa térmica 1 L", price:49.90, category:"Acessórios", desc:"Mantém o café quente por horas, capacidade de 1 litro.", photo:"", icon:"thermo", color:"#c0564f,#96352f", active:true },
+  { id:"p15", name:"Kit potes herméticos (5 un.)", price:39.90, category:"Acessórios", desc:"Cinco potes com tampa hermética para organizar a cozinha.", photo:"", icon:"box", color:"#4f9d69,#33734a", active:true },
+  { id:"p16", name:"Ovos brancos 30 unidades", price:21.90, category:"Alimentos", desc:"Bandeja com 30 ovos brancos selecionados.", photo:"", icon:"egg", color:"#d9a05b,#b57a35", active:true },
+  { id:"p17", name:"Copos descartáveis 200 ml (100 un.)", price:12.90, category:"Descartáveis", desc:"Pacote com 100 copos descartáveis de 200 ml para festas e o dia a dia.", photo:"", icon:"cup", color:"#7fb3d5,#4a86b8", active:true },
+  { id:"p18", name:"Pratos descartáveis (10 un.)", price:7.90, category:"Descartáveis", desc:"Pacote com 10 pratos descartáveis resistentes, práticos para qualquer ocasião.", photo:"", icon:"box", color:"#a8c686,#7a9e57", active:true }
 ];
 
 var DEFAULT_SETTINGS = {
@@ -1342,12 +1376,29 @@ function pixCodeValid(code){
   if(code.length < 20 || code.slice(-8, -4) !== "6304") return false;
   return crc16(code.slice(0, -4)) === code.slice(-4).toUpperCase();
 }
+/* Categorias fixas da loja, na ordem dos botões para o cliente.
+   Alimentos e Outros ficam para produtos já existentes. */
+var PRODUCT_CATEGORIES = ["Bebidas","Limpeza","Descartáveis","Higiene","Acessórios","Alimentos","Outros"];
+function normalizeCategory(value){
+  var key = normalize(String(value || "").trim());
+  if(!key) return "Outros";
+  if(key.indexOf("bebida") === 0) return "Bebidas";
+  if(key.indexOf("limpeza") === 0 || key.indexOf("limp") === 0) return "Limpeza";
+  if(key.indexOf("descart") === 0) return "Descartáveis";
+  if(key.indexOf("higiene") === 0 || key.indexOf("cuidado") === 0) return "Higiene";
+  if(key.indexOf("acessor") === 0 || key.indexOf("utilidade") === 0) return "Acessórios";
+  if(key.indexOf("alimento") === 0 || key.indexOf("mercado") === 0 || key.indexOf("mercearia") === 0) return "Alimentos";
+  for(var i=0;i<PRODUCT_CATEGORIES.length;i++){
+    if(normalize(PRODUCT_CATEGORIES[i]) === key) return PRODUCT_CATEGORIES[i];
+  }
+  return "Outros";
+}
 var PRODUCT_COLORS = ["#0b6b4a,#083d2c","#f2620f,#c24e08","#5b9bd5,#3570ad","#9b6dd6,#7148b3","#3aa6a0,#247a75","#c23b3b,#932626","#d9a05b,#b57a35","#3aa6a0,#247a75"];
 function mapProduct(row){
   var name = row.nome || "";
   return {
     id: row.id, name: name, price: Number(row.preco || 0),
-    category: row.categoria || "Outros", desc: row.descricao || "",
+    category: normalizeCategory(row.categoria), desc: row.descricao || "",
     photo: row.foto_url || "", icon: "bag",
     color: PRODUCT_COLORS[name.length % PRODUCT_COLORS.length],
     active: row.ativo !== false, demo: false, createdAt: row.criado_em || ""
@@ -1541,6 +1592,7 @@ function fetchProfile(user){
 
 var cart = {};            // id -> qty
 var activeCategory = "Todos";
+var adminCategoryFilter = "Todos";
 var searchTerm = "";
 var paymentKey = "pix";
 /* Pix pago antes do envio: QR gerado para o total atual, confirmação do cliente */
@@ -1609,24 +1661,40 @@ function mediaHtml(p, cls){
 
 /* ---------- Loja: categorias e produtos ---------- */
 function categories(){
-  var seen = {}, list = ["Todos"];
-  products.forEach(function(p){
-    if(p.active && p.category && !seen[p.category]){ seen[p.category] = true; list.push(p.category); }
+  return ["Todos"].concat(PRODUCT_CATEGORIES);
+}
+function categoryCounts(list, onlyActive){
+  var counts = { "Todos": 0 };
+  PRODUCT_CATEGORIES.forEach(function(c){ counts[c] = 0; });
+  (list || []).forEach(function(p){
+    if(onlyActive && !p.active) return;
+    counts["Todos"]++;
+    counts[normalizeCategory(p.category)]++;
   });
-  return list;
+  return counts;
+}
+function catChipHtml(c, active, count, attr){
+  var label = c + ", " + count + (count === 1 ? " produto" : " produtos");
+  return '<button type="button" class="cat-chip'+(c===active?" active":"")+'" '+attr+'="'+esc(c)+'"'
+    + ' aria-pressed="'+(c===active?"true":"false")+'" aria-label="'+esc(label)+'">'
+    + esc(c)+'<span class="cat-count" aria-hidden="true">'+count+'</span></button>';
 }
 function renderCategories(){
   var cats = categories();
   if(cats.indexOf(activeCategory) === -1) activeCategory = "Todos";
+  var counts = categoryCounts(products, true);
   $("cats").innerHTML = cats.map(function(c){
-    return '<button type="button" class="cat-chip'+(c===activeCategory?" active":"")+'" data-cat="'+esc(c)+'">'+esc(c)+'</button>';
+    return catChipHtml(c, activeCategory, counts[c] || 0, "data-cat");
   }).join("");
-  var dl = $("categoryList");
-  if(dl){
-    var all = {};
-    products.concat(adminProducts).forEach(function(p){ if(p.category) all[p.category] = true; });
-    dl.innerHTML = Object.keys(all).map(function(c){ return '<option value="'+esc(c)+'"></option>'; }).join("");
-  }
+}
+function renderAdminCategoryFilter(){
+  var box = $("adminCats");
+  if(!box) return;
+  if(categories().indexOf(adminCategoryFilter) === -1) adminCategoryFilter = "Todos";
+  var counts = categoryCounts(adminProducts, false);
+  box.innerHTML = categories().map(function(c){
+    return catChipHtml(c, adminCategoryFilter, counts[c] || 0, "data-admin-cat");
+  }).join("");
 }
 function renderCatalogNotice(){
   var note = $("catalogNotice");
@@ -1654,15 +1722,27 @@ function renderProducts(){
   var term = normalize(searchTerm);
   var list = products.filter(function(p){
     if(!p.active) return false;
-    if(activeCategory !== "Todos" && p.category !== activeCategory) return false;
-    if(term && normalize(p.name + " " + (p.desc||"") + " " + (p.category||"")).indexOf(term) === -1) return false;
+    if(activeCategory !== "Todos" && normalizeCategory(p.category) !== activeCategory) return false;
+    if(term && normalize(p.name + " " + (p.desc||"") + " " + normalizeCategory(p.category)).indexOf(term) === -1) return false;
     return true;
   });
   var grid = $("productGrid");
   if(!list.length){
-    grid.innerHTML = '<div class="empty"><b>Nenhum produto encontrado</b>Tente outra busca ou categoria.'
-      + (catalogState === "error" ? '<br><br><button type="button" class="btn btn-green" data-retry-catalog="1">Tentar de novo</button>' : '')
-      + '</div>';
+    if(term){
+      grid.innerHTML = '<div class="empty"><b>Nenhum produto encontrado</b>Não achamos nada para essa busca'
+        + (activeCategory !== "Todos" ? ' em <strong>'+esc(activeCategory)+'</strong>' : '')
+        + '. Tente outro nome ou toque em outra categoria.'
+        + (catalogState === "error" ? '<br><br><button type="button" class="btn btn-green" data-retry-catalog="1">Tentar de novo</button>' : '')
+        + '</div>';
+    }else if(activeCategory !== "Todos"){
+      grid.innerHTML = '<div class="empty"><b>Nenhum produto nesta categoria ainda</b>'
+        + 'Ainda não há produtos em <strong>'+esc(activeCategory)+'</strong>. Toque em outra categoria para continuar comprando.'
+        + '<br><br><button type="button" class="btn btn-green" data-cat="Todos">Ver todos os produtos</button></div>';
+    }else{
+      grid.innerHTML = '<div class="empty"><b>Nenhum produto encontrado</b>Tente outra busca ou categoria.'
+        + (catalogState === "error" ? '<br><br><button type="button" class="btn btn-green" data-retry-catalog="1">Tentar de novo</button>' : '')
+        + '</div>';
+    }
     return;
   }
   grid.innerHTML = list.map(function(p){
@@ -1677,7 +1757,7 @@ function renderProducts(){
       : '<button type="button" class="btn btn-orange add-btn" data-add="'+esc(p.id)+'">Adicionar ao carrinho</button>';
     return '<article class="card">'
       + '<div class="card-media">'+mediaHtml(p)
-      + (p.category ? '<span class="card-cat">'+esc(p.category)+'</span>' : '')
+      + '<span class="card-cat">'+esc(normalizeCategory(p.category))+'</span>'
       + (p.demo ? '<span class="demo-badge">Exemplo</span>' : '')
       + '</div>'
       + '<div class="card-body"><h3>'+esc(p.name)+'</h3>'
@@ -3043,19 +3123,37 @@ function renderAdminStats(){
   $("statRevenue").textContent = money(revenue);
 }
 function renderAdminProducts(){
+  renderAdminCategoryFilter();
   var box = $("adminProductList");
+  var line = $("adminProductFilterLine");
   if(!adminProducts.length){
-    box.innerHTML = '<div class="empty"><b>Nenhum produto no servidor ainda</b>Adicione o primeiro produto no formulário acima, com foto, ou importe os produtos de exemplo para começar. O que você salvar aqui aparece para todos os clientes.</div>';
+    if(line) line.textContent = "";
+    box.innerHTML = '<div class="empty"><b>Nenhum produto no servidor ainda</b>Adicione o primeiro produto no formulário acima, escolhendo a categoria dele, ou importe os produtos de exemplo para começar. O que você salvar aqui aparece para todos os clientes.</div>';
     return;
   }
-  box.innerHTML = adminProducts.map(function(p){
+  var visible = adminCategoryFilter === "Todos"
+    ? adminProducts
+    : adminProducts.filter(function(p){ return normalizeCategory(p.category) === adminCategoryFilter; });
+  if(line){
+    line.innerHTML = adminCategoryFilter === "Todos"
+      ? 'Mostrando <b>todos os '+adminProducts.length+(adminProducts.length===1?' produto':' produtos')+'</b> do servidor.'
+      : 'Mostrando <b>'+visible.length+(visible.length===1?' produto':' produtos')+' em '+esc(adminCategoryFilter)+'</b> (de '+adminProducts.length+' no total).';
+  }
+  if(!visible.length){
+    box.innerHTML = '<div class="empty"><b>Nenhum produto nesta categoria ainda</b>'
+      + 'Ainda não há produtos em <strong>'+esc(adminCategoryFilter)+'</strong>. Adicione um no formulário acima escolhendo esta categoria, ou toque em outra categoria para ver os demais.'
+      + '<br><br><button type="button" class="btn btn-green" data-admin-cat="Todos">Ver todos os produtos</button></div>';
+    return;
+  }
+  box.innerHTML = visible.map(function(p){
     var thumbInner = p.photo ? '<img src="'+esc(p.photo)+'" alt="" />' : iconSvg(p.icon || "bag");
     var colors = (p.color || "#0b6b4a,#083d2c").split(",");
     var thumbStyle = p.photo ? "" : ' style="background:linear-gradient(135deg,'+esc(colors[0])+','+esc(colors[1]||colors[0])+')"';
     return '<div class="admin-product'+(p.active ? "" : " inactive")+'">'
       + '<span class="admin-thumb"'+thumbStyle+'>'+thumbInner+'</span>'
       + '<span class="admin-product-info"><b>'+esc(p.name)+'</b>'
-      + '<small>'+esc(p.category || "Sem categoria")+(p.active ? "" : " · desativado (não aparece na loja)")+'</small>'
+      + '<small><span class="badge cat-badge">Categoria: '+esc(normalizeCategory(p.category))+'</span>'
+      + (p.active ? "" : ' · desativado (não aparece na loja)')+'</small>'
       + '<span class="ap-price">'+money(p.price)+'</span></span>'
       + '<span class="admin-actions">'
       + '<label class="switch-label"><input type="checkbox" data-toggle="'+esc(p.id)+'"'+(p.active?" checked":"")+' /> Ativo</label>'
@@ -3141,6 +3239,7 @@ function resetProductForm(){
   $("pfCancelBtn").hidden = true;
   $("pf-name-wrap").classList.remove("invalid");
   $("pf-price-wrap").classList.remove("invalid");
+  $("pf-category-wrap").classList.remove("invalid");
 }
 function startEditProduct(id){
   var p = productById(id);
@@ -3149,7 +3248,8 @@ function startEditProduct(id){
   uploadedPhoto = "";
   $("pfName").value = p.name || "";
   $("pfPrice").value = String(p.price).replace(".", ",");
-  $("pfCategory").value = p.category || "";
+  $("pfCategory").value = normalizeCategory(p.category);
+  $("pf-category-wrap").classList.remove("invalid");
   $("pfDesc").value = p.desc || "";
   $("pfPhotoUrl").value = (p.photo && p.photo.indexOf("data:") !== 0) ? p.photo : "";
   $("pfActive").checked = !!p.active;
@@ -3225,6 +3325,8 @@ document.addEventListener("click", function(ev){
   if(rem){ setQty(rem, 0); toast("Item removido do carrinho"); return; }
   var cat = closestAttr("data-cat");
   if(cat){ activeCategory = cat; renderProducts(); return; }
+  var adminCat = closestAttr("data-admin-cat");
+  if(adminCat){ adminCategoryFilter = adminCat; renderAdminProducts(); return; }
   var edit = closestAttr("data-edit");
   if(edit){ startEditProduct(edit); return; }
   var del = closestAttr("data-delete");
@@ -3678,7 +3780,15 @@ $("productForm").addEventListener("submit", function(ev){
   if(name.length < 2) ok = false;
   $("pf-price-wrap").classList.toggle("invalid", !(price > 0));
   if(!(price > 0)) ok = false;
-  if(!ok){ toast("Confira o nome e o preço do produto"); return; }
+  var category = $("pfCategory").value;
+  var categoryOk = PRODUCT_CATEGORIES.indexOf(category) !== -1;
+  $("pf-category-wrap").classList.toggle("invalid", !categoryOk);
+  if(!categoryOk) ok = false;
+  if(!ok){
+    toast(!categoryOk ? "Escolha a categoria onde o produto vai ficar" : "Confira o nome e o preço do produto");
+    if(!categoryOk) $("pfCategory").focus();
+    return;
+  }
   if(!sb || !adminAuthed){ toast("Entre no painel para salvar produtos"); return; }
 
   var existing = editingId ? productById(editingId) : null;
@@ -3691,7 +3801,7 @@ $("productForm").addEventListener("submit", function(ev){
     var photo = uploadedUrl || urlPhoto;
     var row = {
       nome: name, preco: price,
-      categoria: $("pfCategory").value.trim() || "Outros",
+      categoria: category,
       descricao: $("pfDesc").value.trim(),
       foto_url: photo || null,
       ativo: $("pfActive").checked
@@ -3709,12 +3819,13 @@ $("productForm").addEventListener("submit", function(ev){
     }else{
       adminProducts.push(saved);
     }
+    adminCategoryFilter = saved.category;
     resetProductForm();
     renderAdminProducts(); renderAdminStats(); renderCategories();
     loadCatalog();
     toast(wasEditing
-      ? "Produto atualizado: já aparece assim para o cliente"
-      : "Produto adicionado: já aparece para o cliente");
+      ? "Produto atualizado em " + saved.category + ": já aparece assim para o cliente"
+      : "Produto adicionado em " + saved.category + ": já aparece para o cliente");
   }).catch(function(error){
     toast(serverErrorMessage(error,
       "Não foi possível salvar o produto no servidor. Confira sua internet e tente de novo."));
@@ -3738,7 +3849,7 @@ $("importExamplesBtn").addEventListener("click", function(){
       .map(function(p){
         return {
           nome: p.name, descricao: p.desc, preco: p.price,
-          categoria: p.category, foto_url: null, ativo: true
+          categoria: normalizeCategory(p.category), foto_url: null, ativo: true
         };
       });
     if(!rows.length){
@@ -3747,7 +3858,8 @@ $("importExamplesBtn").addEventListener("click", function(){
     }
     return sb.from("produtos").insert(rows).select().then(function(r2){
       if(r2.error) throw r2.error;
-      toast(rows.length + " produtos de exemplo importados. Agora edite preços e fotos como quiser.");
+      adminCategoryFilter = "Todos";
+      toast(rows.length + " produtos de exemplo importados, cada um na sua categoria. Agora edite preços e fotos como quiser.");
       return loadAdminData().then(function(){ return loadCatalog(); });
     });
   }).catch(function(error){
