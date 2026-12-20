@@ -1,0 +1,681 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#157347">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Lista de Compras">
+<link rel="icon" href="data:,">
+<title>Lista de Compras</title>
+<style>
+:root{
+  --bg:#eef3ee; --surface:#ffffff; --surface2:#f4f8f4; --ink:#16241a; --muted:#5c6f61;
+  --line:#dce6dc; --brand:#157347; --brand-dark:#0e5c38; --brand-soft:#e2f2e7;
+  --accent:#f2b705; --danger:#c0392b; --danger-soft:#fdeceb;
+  --shadow:0 2px 10px rgba(20,60,35,.08);
+  --radius:16px;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#0e1510; --surface:#182119; --surface2:#1e2a20; --ink:#eef5ee; --muted:#a7bba9;
+    --line:#2a3a2d; --brand:#2fbf71; --brand-dark:#25a25e; --brand-soft:#1d3526;
+    --accent:#f2c94c; --danger:#ff8a7a; --danger-soft:#3a201c;
+    --shadow:0 2px 10px rgba(0,0,0,.35);
+  }
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+body{
+  margin:0;background:var(--bg);color:var(--ink);
+  font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  padding-bottom:calc(118px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+
+.wrap{max-width:680px;margin:0 auto;padding:0 14px}
+
+/* ---------- Topo ---------- */
+header.top{
+  background:linear-gradient(160deg,var(--brand) 0%,var(--brand-dark) 100%);
+  color:#fff;padding:22px 0 20px;border-radius:0 0 24px 24px;
+  box-shadow:var(--shadow);
+}
+@media (prefers-color-scheme: dark){ header.top{color:#0b1710} }
+.top-row{display:flex;align-items:center;gap:12px}
+.top-icon{
+  width:52px;height:52px;flex:0 0 52px;border-radius:15px;
+  background:rgba(255,255,255,.18);display:grid;place-items:center;
+}
+.top-icon svg{width:30px;height:30px}
+h1{font-size:1.55rem;margin:0;line-height:1.15;letter-spacing:-.01em}
+.top-sub{margin:3px 0 0;opacity:.88;font-size:.92rem}
+.progress-box{margin-top:16px;background:rgba(255,255,255,.16);border-radius:14px;padding:12px 14px}
+.progress-labels{display:flex;justify-content:space-between;gap:10px;font-size:.9rem;font-weight:600;margin-bottom:8px}
+.progress-track{height:12px;border-radius:99px;background:rgba(0,0,0,.22);overflow:hidden}
+.progress-fill{height:100%;width:0%;border-radius:99px;background:var(--accent);transition:width .35s ease}
+.progress-done{margin-top:8px;font-size:.9rem;font-weight:700;display:none}
+
+/* ---------- Busca e ações ---------- */
+.toolbar{margin:16px 0 4px;display:flex;gap:10px}
+.search{flex:1;position:relative}
+.search svg{position:absolute;left:13px;top:50%;transform:translateY(-50%);width:20px;height:20px;color:var(--muted);pointer-events:none}
+.search input{
+  width:100%;min-height:52px;border:1.5px solid var(--line);border-radius:14px;
+  background:var(--surface);padding:0 14px 0 42px;font-size:1rem;box-shadow:var(--shadow);
+}
+.search input::placeholder{color:var(--muted)}
+.btn-week{
+  min-height:52px;padding:0 16px;border:1.5px solid var(--line);border-radius:14px;
+  background:var(--surface);font-weight:700;font-size:.95rem;box-shadow:var(--shadow);
+  display:inline-flex;align-items:center;gap:8px;white-space:nowrap;
+}
+.btn-week svg{width:19px;height:19px;color:var(--brand)}
+
+/* ---------- Adicionar ---------- */
+.add-card{
+  margin-top:14px;background:var(--surface);border:1.5px solid var(--line);
+  border-radius:var(--radius);padding:16px;box-shadow:var(--shadow);
+}
+.add-card h2{margin:0 0 12px;font-size:1.05rem;display:flex;align-items:center;gap:8px}
+.add-card h2 svg{width:21px;height:21px;color:var(--brand)}
+.add-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.field{display:flex;flex-direction:column;gap:5px}
+.field.full{grid-column:1/-1}
+.field label{font-size:.82rem;font-weight:700;color:var(--muted)}
+.field input,.field select{
+  min-height:50px;border:1.5px solid var(--line);border-radius:12px;background:var(--surface2);
+  padding:0 12px;font-size:1rem;width:100%;
+}
+.btn-add{
+  margin-top:12px;width:100%;min-height:56px;border:0;border-radius:14px;
+  background:var(--brand);color:#fff;font-size:1.08rem;font-weight:800;
+  display:flex;align-items:center;justify-content:center;gap:9px;
+}
+@media (prefers-color-scheme: dark){ .btn-add{color:#0b1710} }
+.btn-add svg{width:22px;height:22px}
+.btn-add:active{transform:scale(.99)}
+.add-error{display:none;margin:10px 0 0;color:var(--danger);font-weight:700;font-size:.92rem}
+
+/* ---------- Categorias e itens ---------- */
+.cat{margin-top:22px}
+.cat-head{display:flex;align-items:center;gap:10px;margin:0 2px 10px}
+.cat-icon{width:38px;height:38px;border-radius:11px;background:var(--brand-soft);display:grid;place-items:center;color:var(--brand);flex:0 0 38px}
+.cat-icon svg{width:21px;height:21px}
+.cat-head h2{margin:0;font-size:1.12rem}
+.cat-count{margin-left:auto;font-size:.85rem;font-weight:700;color:var(--muted);background:var(--surface);border:1.5px solid var(--line);padding:4px 10px;border-radius:99px}
+.items{display:flex;flex-direction:column;gap:10px}
+.item{
+  background:var(--surface);border:1.5px solid var(--line);border-radius:var(--radius);
+  padding:12px;box-shadow:var(--shadow);
+}
+.item.done{opacity:.72}
+.item-main{display:flex;align-items:center;gap:12px}
+.check{
+  width:46px;height:46px;flex:0 0 46px;border-radius:13px;border:2.5px solid var(--brand);
+  background:transparent;display:grid;place-items:center;padding:0;
+}
+.check svg{width:26px;height:26px;color:#fff;opacity:0;transform:scale(.6);transition:.15s}
+.item.done .check{background:var(--brand)}
+.item.done .check svg{opacity:1;transform:scale(1)}
+.item-name{flex:1;min-width:0;font-size:1.08rem;font-weight:700;line-height:1.25;overflow-wrap:anywhere}
+.item.done .item-name{text-decoration:line-through;color:var(--muted)}
+.item-subtotal{text-align:right;flex:0 0 auto}
+.item-subtotal .val{font-weight:800;font-size:1.02rem;white-space:nowrap}
+.item-subtotal .hint{font-size:.76rem;color:var(--muted);white-space:nowrap}
+.btn-del{
+  width:44px;height:44px;flex:0 0 44px;border:0;border-radius:12px;background:var(--danger-soft);
+  color:var(--danger);display:grid;place-items:center;padding:0;
+}
+.btn-del svg{width:20px;height:20px}
+.item-edit{display:flex;gap:10px;margin-top:12px;align-items:stretch}
+.qty{display:flex;align-items:center;gap:0;border:1.5px solid var(--line);border-radius:12px;overflow:hidden;background:var(--surface2);flex:0 0 auto}
+.qty button{width:44px;flex:0 0 44px;min-height:48px;border:0;background:transparent;font-size:1.3rem;font-weight:800;color:var(--brand);padding:0}
+.qty input{width:44px;flex:0 0 44px;min-height:48px;border:0;background:transparent;text-align:center;font-size:1.05rem;font-weight:800;padding:0;-moz-appearance:textfield;appearance:textfield}
+.qty input::-webkit-outer-spin-button,.qty input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+.price{flex:1;min-width:0;display:flex;align-items:center;gap:6px;border:1.5px solid var(--line);border-radius:12px;background:var(--surface2);padding:0 12px;min-height:48px}
+.price span{font-weight:800;color:var(--muted)}
+.price input{flex:1;min-width:0;border:0;background:transparent;font-size:1.05rem;font-weight:700;padding:0;min-height:48px}
+.price input::placeholder{color:var(--muted);font-weight:500}
+.edit-labels{display:flex;gap:10px;margin-top:5px}
+.edit-labels span{font-size:.76rem;font-weight:700;color:var(--muted)}
+.edit-labels .l-qty{width:132px;text-align:center;flex:0 0 132px}
+.edit-labels .l-price{flex:1;text-align:center}
+
+.empty{
+  margin-top:22px;background:var(--surface);border:1.5px dashed var(--line);border-radius:var(--radius);
+  padding:26px 18px;text-align:center;color:var(--muted);font-size:1rem;
+}
+.empty strong{color:var(--ink);display:block;font-size:1.1rem;margin-bottom:5px}
+
+/* ---------- Dica tela inicial ---------- */
+.install{
+  margin:24px 0 6px;background:var(--brand-soft);border:1.5px solid var(--line);
+  border-radius:var(--radius);padding:16px;display:flex;gap:12px;align-items:flex-start;
+}
+.install svg{width:26px;height:26px;color:var(--brand);flex:0 0 26px;margin-top:2px}
+.install p{margin:0;font-size:.94rem;line-height:1.5}
+.install strong{display:block;font-size:1rem;margin-bottom:3px}
+.install button{
+  margin-left:auto;flex:0 0 40px;width:40px;height:40px;border:0;border-radius:10px;
+  background:transparent;color:var(--muted);font-size:1.25rem;line-height:1;padding:0;
+}
+.saved-note{text-align:center;color:var(--muted);font-size:.85rem;margin:14px 0 4px}
+
+/* ---------- Barra inferior ---------- */
+footer.bar{
+  position:fixed;left:0;right:0;bottom:0;z-index:20;
+  background:var(--surface);border-top:1.5px solid var(--line);
+  box-shadow:0 -4px 18px rgba(20,60,35,.12);
+  padding:12px 0 calc(12px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+}
+.bar-inner{max-width:680px;margin:0 auto;padding:0 16px;display:flex;align-items:center;gap:14px}
+.bar-total{flex:1;min-width:0}
+.bar-total .label{font-size:.8rem;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
+.bar-total .amount{font-size:1.75rem;font-weight:900;line-height:1.1;color:var(--brand);white-space:nowrap}
+.bar-split{display:flex;flex-direction:column;gap:3px;font-size:.9rem;font-weight:700;text-align:right;white-space:nowrap}
+.bar-split .bought{color:var(--brand)}
+.bar-split .missing{color:var(--muted)}
+.bar-split small{font-weight:600;color:var(--muted)}
+
+/* ---------- Modal ---------- */
+.overlay{
+  position:fixed;inset:0;z-index:40;background:rgba(8,20,12,.55);
+  display:none;align-items:flex-end;justify-content:center;padding:14px;
+  padding-bottom:calc(14px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+}
+.overlay.open{display:flex}
+.modal{background:var(--surface);border-radius:20px;padding:22px;max-width:480px;width:100%;box-shadow:var(--shadow)}
+.modal h2{margin:0 0 8px;font-size:1.25rem}
+.modal p{margin:0 0 18px;color:var(--muted);line-height:1.5}
+.modal-actions{display:flex;gap:10px}
+.modal-actions button{flex:1;min-height:54px;border-radius:14px;font-size:1rem;font-weight:800;border:1.5px solid var(--line);background:var(--surface2)}
+.modal-actions .confirm{background:var(--brand);border-color:var(--brand);color:#fff}
+@media (prefers-color-scheme: dark){ .modal-actions .confirm{color:#0b1710} }
+.modal-actions .confirm.danger{background:var(--danger);border-color:var(--danger);color:#fff}
+
+.toast{
+  position:fixed;left:50%;bottom:calc(132px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+  transform:translate(-50%,16px);z-index:50;background:var(--ink);color:var(--bg);
+  padding:12px 18px;border-radius:99px;font-weight:700;font-size:.95rem;opacity:0;pointer-events:none;
+  transition:.25s;max-width:92vw;text-align:center;box-shadow:var(--shadow);
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+@media (max-width:420px){
+  .search{min-width:0}
+  .btn-week{padding:0 12px;font-size:.88rem;gap:6px}
+  .btn-week svg{width:17px;height:17px}
+  .bar-total .amount{font-size:1.5rem}
+  .bar-split{font-size:.84rem}
+}
+@media (prefers-reduced-motion: reduce){
+  *{transition:none!important;scroll-behavior:auto!important}
+}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <div class="top-row">
+      <div class="top-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+      </div>
+      <div>
+        <h1>Lista de Compras</h1>
+        <p class="top-sub">Cardápio da semana — toque para marcar o que já comprou</p>
+      </div>
+    </div>
+    <div class="progress-box">
+      <div class="progress-labels">
+        <span id="progressText">0 de 0 itens comprados</span>
+        <span id="progressPct">0%</span>
+      </div>
+      <div class="progress-track" role="progressbar" aria-label="Progresso das compras" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progressTrack">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+      <p class="progress-done" id="progressDone">Tudo comprado! Lista da semana completa.</p>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <div class="toolbar">
+    <div class="search">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+      <input type="search" id="searchInput" placeholder="Buscar produto..." aria-label="Buscar produto" autocomplete="off">
+    </div>
+    <button type="button" class="btn-week" id="btnNewWeek">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
+      <span>Nova semana</span>
+    </button>
+  </div>
+
+  <section class="add-card" aria-labelledby="addTitle">
+    <h2 id="addTitle">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="M12 8v8M8 12h8"/></svg>
+      Adicionar produto
+    </h2>
+    <form id="addForm" novalidate>
+      <div class="add-grid">
+        <div class="field full">
+          <label for="addName">Nome do produto</label>
+          <input type="text" id="addName" placeholder="Ex.: Café, detergente, tomate..." autocomplete="off" enterkeyhint="done">
+        </div>
+        <div class="field">
+          <label for="addCat">Categoria</label>
+          <select id="addCat"></select>
+        </div>
+        <div class="field">
+          <label for="addQty">Quantidade</label>
+          <input type="number" id="addQty" value="1" min="1" max="999" step="1" inputmode="numeric">
+        </div>
+        <div class="field full">
+          <label for="addPrice">Valor de cada um (R$) — opcional</label>
+          <input type="text" id="addPrice" placeholder="Ex.: 25,90" inputmode="decimal" autocomplete="off">
+        </div>
+      </div>
+      <p class="add-error" id="addError">Escreva o nome do produto para adicionar.</p>
+      <button type="submit" class="btn-add">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+        Adicionar à lista
+      </button>
+    </form>
+  </section>
+
+  <div id="list"></div>
+  <div class="empty" id="emptySearch" hidden>
+    <strong>Nenhum produto encontrado</strong>
+    Tente outro nome ou limpe a busca para ver a lista toda.
+  </div>
+
+  <aside class="install" id="installTip">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M12 18h.01"/></svg>
+    <p>
+      <strong>Use como aplicativo no celular</strong>
+      No Android, abra o menu <b>⋮</b> do navegador e toque em <b>“Adicionar à tela inicial”</b>.
+      No iPhone, toque em <b>Compartilhar</b> e depois em <b>“Adicionar à Tela de Início”</b>.
+      A lista abre em tela cheia, igual a um app.
+    </p>
+    <button type="button" id="dismissTip" aria-label="Fechar dica">×</button>
+  </aside>
+
+  <p class="saved-note">Tudo fica salvo automaticamente neste aparelho.</p>
+</main>
+
+<footer class="bar" aria-label="Resumo dos valores">
+  <div class="bar-inner">
+    <div class="bar-total">
+      <div class="label">Soma total</div>
+      <div class="amount" id="totalAmount">R$ 0,00</div>
+    </div>
+    <div class="bar-split">
+      <div class="bought"><small>Já comprado</small> <span id="boughtAmount">R$ 0,00</span></div>
+      <div class="missing"><small>Falta comprar</small> <span id="missingAmount">R$ 0,00</span></div>
+    </div>
+  </div>
+</footer>
+
+<div class="overlay" id="overlay" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal">
+    <h2 id="modalTitle"></h2>
+    <p id="modalText"></p>
+    <div class="modal-actions">
+      <button type="button" id="modalCancel">Cancelar</button>
+      <button type="button" class="confirm" id="modalConfirm">Confirmar</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  "use strict";
+
+  var CATEGORIES = [
+    { id:"alimentos", name:"Alimentos", icon:'<path d="M4 11h16l-1.5 9h-13z"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>' },
+    { id:"bebidas", name:"Bebidas", icon:'<path d="M6 3h12l-1.2 18H7.2z"/><path d="M6.6 9h10.8"/>' },
+    { id:"carnes", name:"Carnes", icon:'<path d="M15.5 12.5a5.5 5.5 0 1 1 3.4-5.1c1.9.6 2.6 2.4 1.7 4.1-.8 1.5-2.6 1.7-5.1 1z"/><path d="M12 16.5 5.5 21a2.1 2.1 0 0 1-3-3L7 11.5"/>' },
+    { id:"frutas", name:"Frutas e legumes", icon:'<path d="M12 8c-1-2.5.5-5 3-5.5C15.3 5 14 7.3 12 8z"/><path d="M12 8c-2-1.6-6-.6-7 2.6C3.9 14.4 6.6 20 9 20c1.1 0 1.6-.5 3-.5s1.9.5 3 .5c2.4 0 5.1-5.6 4-9.4C18 7.4 14 6.4 12 8z"/>' },
+    { id:"limpeza", name:"Limpeza", icon:'<path d="M9 3h4v4H9z"/><path d="M11 7v3"/><path d="M7 21v-8.5A2.5 2.5 0 0 1 9.5 10h3A2.5 2.5 0 0 1 15 12.5V21z"/>' },
+    { id:"outros", name:"Outros", icon:'<path d="M21 8 12 3 3 8v8l9 5 9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/>' }
+  ];
+
+  var SEED = [
+    ["alimentos","Arroz"],["alimentos","Feijão"],["alimentos","Biscoito"],
+    ["alimentos","Massa de tomate"],["alimentos","Pão"],["alimentos","Açúcar"],
+    ["alimentos","Óleo"],["alimentos","Leite"],["alimentos","Mucilon"],
+    ["alimentos","Queijo"],["alimentos","Presunto"],
+    ["bebidas","Suco"],["bebidas","Refrigerante"],["bebidas","Cerveja"],
+    ["carnes","Carne"],["carnes","Frango"],["carnes","Carne de porco"],
+    ["frutas","Legumes diversos"],["frutas","Banana"],["frutas","Abacaxi"],
+    ["frutas","Polpa de fruta"],
+    ["limpeza","Sabão"],["limpeza","Amaciante"],["limpeza","Água sanitária"],
+    ["limpeza","Desinfetante"]
+  ];
+
+  var STORAGE_KEY = "lista-de-compras-v1";
+  var TIP_KEY = "lista-de-compras-dica-fechada";
+
+  var items = load();
+  var searchTerm = "";
+
+  function uid(){ return Date.now().toString(36) + Math.random().toString(36).slice(2,8); }
+
+  function load(){
+    try{
+      var raw = localStorage.getItem(STORAGE_KEY);
+      if(raw){
+        var parsed = JSON.parse(raw);
+        if(parsed && Array.isArray(parsed.items)) return parsed.items;
+      }
+    }catch(e){ /* armazenamento indisponível: usa a lista inicial */ }
+    return SEED.map(function(s){
+      return { id:uid(), cat:s[0], name:s[1], qty:1, price:0, done:false };
+    });
+  }
+
+  function save(){
+    try{ localStorage.setItem(STORAGE_KEY, JSON.stringify({ items:items })); }catch(e){}
+  }
+
+  var moneyFmt = new Intl.NumberFormat("pt-BR",{ style:"currency", currency:"BRL" });
+  function money(v){ return moneyFmt.format(v || 0); }
+
+  function parsePrice(str){
+    if(str == null) return 0;
+    var s = String(str).trim().replace(/[R$\s]/g,"");
+    if(!s) return 0;
+    if(s.indexOf(",") > -1) s = s.replace(/\./g,"").replace(",",".");
+    var n = parseFloat(s);
+    return isNaN(n) || n < 0 ? 0 : Math.round(n*100)/100;
+  }
+  function priceToInput(v){
+    if(!v) return "";
+    return v.toFixed(2).replace(".",",");
+  }
+  function normalize(s){
+    return String(s||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");
+  }
+  function esc(s){
+    return String(s).replace(/[&<>"']/g,function(c){
+      return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];
+    });
+  }
+  function catById(id){
+    for(var i=0;i<CATEGORIES.length;i++) if(CATEGORIES[i].id===id) return CATEGORIES[i];
+    return CATEGORIES[CATEGORIES.length-1];
+  }
+
+  var listEl = document.getElementById("list");
+  var emptyEl = document.getElementById("emptySearch");
+
+  function totals(){
+    var total=0, bought=0, doneCount=0;
+    items.forEach(function(it){
+      var sub = (it.qty||0) * (it.price||0);
+      total += sub;
+      if(it.done){ bought += sub; doneCount++; }
+    });
+    return { total:total, bought:bought, missing:total-bought, doneCount:doneCount };
+  }
+
+  function renderSummary(){
+    var t = totals();
+    document.getElementById("totalAmount").textContent = money(t.total);
+    document.getElementById("boughtAmount").textContent = money(t.bought);
+    document.getElementById("missingAmount").textContent = money(t.missing);
+    var pct = items.length ? Math.round(t.doneCount/items.length*100) : 0;
+    document.getElementById("progressText").textContent =
+      t.doneCount + " de " + items.length + (items.length===1 ? " item comprado" : " itens comprados");
+    document.getElementById("progressPct").textContent = pct + "%";
+    document.getElementById("progressFill").style.width = pct + "%";
+    document.getElementById("progressTrack").setAttribute("aria-valuenow", pct);
+    document.getElementById("progressDone").style.display =
+      (items.length && t.doneCount===items.length) ? "block" : "none";
+  }
+
+  function itemHTML(it){
+    var sub = (it.qty||0)*(it.price||0);
+    var hint = it.price > 0
+      ? esc(it.qty + " × " + money(it.price))
+      : "sem valor";
+    return '' +
+    '<article class="item' + (it.done ? " done" : "") + '" data-id="' + it.id + '">' +
+      '<div class="item-main">' +
+        '<button type="button" class="check" data-act="toggle" aria-pressed="' + it.done + '" aria-label="' +
+          (it.done ? "Desmarcar " : "Marcar como comprado: ") + esc(it.name) + '">' +
+          '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>' +
+        '</button>' +
+        '<div class="item-name">' + esc(it.name) + '</div>' +
+        '<div class="item-subtotal"><div class="val">' + money(sub) + '</div><div class="hint">' + hint + '</div></div>' +
+        '<button type="button" class="btn-del" data-act="delete" aria-label="Excluir ' + esc(it.name) + '">' +
+          '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M8 6V4a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2m3 0-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/></svg>' +
+        '</button>' +
+      '</div>' +
+      '<div class="item-edit">' +
+        '<div class="qty">' +
+          '<button type="button" data-act="minus" aria-label="Diminuir quantidade de ' + esc(it.name) + '">−</button>' +
+          '<input type="number" data-field="qty" value="' + it.qty + '" min="1" max="999" step="1" inputmode="numeric" aria-label="Quantidade de ' + esc(it.name) + '">' +
+          '<button type="button" data-act="plus" aria-label="Aumentar quantidade de ' + esc(it.name) + '">+</button>' +
+        '</div>' +
+        '<div class="price"><span>R$</span>' +
+          '<input type="text" data-field="price" value="' + priceToInput(it.price) + '" placeholder="0,00" inputmode="decimal" autocomplete="off" aria-label="Valor de cada ' + esc(it.name) + '">' +
+        '</div>' +
+      '</div>' +
+      '<div class="edit-labels"><span class="l-qty">Quantidade</span><span class="l-price">Valor de cada um</span></div>' +
+    '</article>';
+  }
+
+  function render(){
+    var term = normalize(searchTerm.trim());
+    var html = "";
+    var visible = 0;
+    CATEGORIES.forEach(function(cat){
+      var catItems = items.filter(function(it){
+        return it.cat === cat.id && (!term || normalize(it.name).indexOf(term) > -1);
+      });
+      if(!catItems.length) return;
+      visible += catItems.length;
+      var doneInCat = catItems.filter(function(it){ return it.done; }).length;
+      html += '<section class="cat" aria-label="' + esc(cat.name) + '">' +
+        '<div class="cat-head">' +
+          '<div class="cat-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">' + cat.icon + '</svg></div>' +
+          '<h2>' + esc(cat.name) + '</h2>' +
+          '<span class="cat-count">' + doneInCat + "/" + catItems.length + '</span>' +
+        '</div>' +
+        '<div class="items">' + catItems.map(itemHTML).join("") + '</div>' +
+      '</section>';
+    });
+    listEl.innerHTML = html;
+    emptyEl.hidden = visible > 0;
+    if(!items.length){
+      emptyEl.hidden = false;
+      emptyEl.innerHTML = "<strong>A lista está vazia</strong>Adicione o primeiro produto no campo acima.";
+    } else if(!visible){
+      emptyEl.innerHTML = "<strong>Nenhum produto encontrado</strong>Tente outro nome ou limpe a busca para ver a lista toda.";
+    }
+    renderSummary();
+  }
+
+  function findItem(id){
+    for(var i=0;i<items.length;i++) if(items[i].id===id) return items[i];
+    return null;
+  }
+
+  var toastTimer = null;
+  function toast(msg){
+    var el = document.getElementById("toast");
+    el.textContent = msg;
+    el.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ el.classList.remove("show"); }, 2400);
+  }
+
+  /* ---------- Modal de confirmação ---------- */
+  var overlay = document.getElementById("overlay");
+  var modalConfirm = document.getElementById("modalConfirm");
+  var pendingAction = null;
+  function askConfirm(title, text, confirmLabel, danger, action){
+    document.getElementById("modalTitle").textContent = title;
+    document.getElementById("modalText").textContent = text;
+    modalConfirm.textContent = confirmLabel;
+    modalConfirm.className = "confirm" + (danger ? " danger" : "");
+    pendingAction = action;
+    overlay.classList.add("open");
+    modalConfirm.focus();
+  }
+  function closeModal(){ overlay.classList.remove("open"); pendingAction = null; }
+  document.getElementById("modalCancel").addEventListener("click", closeModal);
+  overlay.addEventListener("click", function(e){ if(e.target === overlay) closeModal(); });
+  modalConfirm.addEventListener("click", function(){
+    var action = pendingAction;
+    closeModal();
+    if(action) action();
+  });
+
+  /* ---------- Ações nos itens ---------- */
+  listEl.addEventListener("click", function(e){
+    var btn = e.target.closest("[data-act]");
+    if(!btn) return;
+    var card = e.target.closest(".item");
+    if(!card) return;
+    var it = findItem(card.getAttribute("data-id"));
+    if(!it) return;
+    var act = btn.getAttribute("data-act");
+    if(act === "toggle"){
+      it.done = !it.done;
+      save(); render();
+    } else if(act === "plus"){
+      it.qty = Math.min(999, (it.qty||1) + 1);
+      save(); render();
+    } else if(act === "minus"){
+      it.qty = Math.max(1, (it.qty||1) - 1);
+      save(); render();
+    } else if(act === "delete"){
+      askConfirm(
+        "Excluir produto?",
+        "“" + it.name + "” sai da lista. Você pode adicionar de novo quando quiser.",
+        "Excluir", true,
+        function(){
+          items = items.filter(function(x){ return x.id !== it.id; });
+          save(); render();
+          toast(it.name + " excluído da lista.");
+        }
+      );
+    }
+  });
+
+  listEl.addEventListener("change", function(e){
+    var input = e.target.closest("[data-field]");
+    if(!input) return;
+    var card = e.target.closest(".item");
+    var it = card && findItem(card.getAttribute("data-id"));
+    if(!it) return;
+    if(input.getAttribute("data-field") === "qty"){
+      var q = parseInt(input.value, 10);
+      it.qty = isNaN(q) ? 1 : Math.max(1, Math.min(999, q));
+    } else {
+      it.price = parsePrice(input.value);
+    }
+    save(); render();
+  });
+
+  /* Atualiza a soma enquanto digita o valor, sem perder o foco */
+  listEl.addEventListener("input", function(e){
+    var input = e.target.closest('[data-field="price"]');
+    if(!input) return;
+    var card = e.target.closest(".item");
+    var it = card && findItem(card.getAttribute("data-id"));
+    if(!it) return;
+    it.price = parsePrice(input.value);
+    save();
+    var sub = (it.qty||0)*(it.price||0);
+    card.querySelector(".item-subtotal .val").textContent = money(sub);
+    card.querySelector(".item-subtotal .hint").textContent =
+      it.price > 0 ? (it.qty + " × " + money(it.price)) : "sem valor";
+    renderSummary();
+  });
+
+  /* ---------- Busca ---------- */
+  document.getElementById("searchInput").addEventListener("input", function(e){
+    searchTerm = e.target.value;
+    render();
+  });
+
+  /* ---------- Adicionar produto ---------- */
+  var addCat = document.getElementById("addCat");
+  addCat.innerHTML = CATEGORIES.map(function(c){
+    return '<option value="' + c.id + '">' + esc(c.name) + '</option>';
+  }).join("");
+
+  document.getElementById("addForm").addEventListener("submit", function(e){
+    e.preventDefault();
+    var nameInput = document.getElementById("addName");
+    var name = nameInput.value.trim();
+    var error = document.getElementById("addError");
+    if(!name){
+      error.style.display = "block";
+      nameInput.focus();
+      return;
+    }
+    error.style.display = "none";
+    var qty = parseInt(document.getElementById("addQty").value, 10);
+    var item = {
+      id: uid(),
+      cat: addCat.value,
+      name: name,
+      qty: isNaN(qty) ? 1 : Math.max(1, Math.min(999, qty)),
+      price: parsePrice(document.getElementById("addPrice").value),
+      done: false
+    };
+    items.push(item);
+    save();
+    searchTerm = "";
+    document.getElementById("searchInput").value = "";
+    render();
+    nameInput.value = "";
+    document.getElementById("addQty").value = "1";
+    document.getElementById("addPrice").value = "";
+    toast(name + " adicionado em " + catById(item.cat).name + ".");
+    var card = listEl.querySelector('[data-id="' + item.id + '"]');
+    if(card) card.scrollIntoView({ behavior:"smooth", block:"center" });
+  });
+
+  /* ---------- Nova semana ---------- */
+  document.getElementById("btnNewWeek").addEventListener("click", function(){
+    askConfirm(
+      "Começar nova semana?",
+      "Todos os itens voltam a ficar desmarcados, prontos para a próxima compra. Os produtos, quantidades e valores continuam na lista.",
+      "Nova semana", false,
+      function(){
+        items.forEach(function(it){ it.done = false; });
+        save(); render();
+        toast("Nova semana: tudo desmarcado, pronto para comprar.");
+        window.scrollTo({ top:0, behavior:"smooth" });
+      }
+    );
+  });
+
+  /* ---------- Dica de tela inicial ---------- */
+  var tip = document.getElementById("installTip");
+  try{ if(localStorage.getItem(TIP_KEY)) tip.style.display = "none"; }catch(e){}
+  document.getElementById("dismissTip").addEventListener("click", function(){
+    tip.style.display = "none";
+    try{ localStorage.setItem(TIP_KEY, "1"); }catch(e){}
+  });
+
+  save();
+  render();
+})();
+</script>
+</body>
+</html>
