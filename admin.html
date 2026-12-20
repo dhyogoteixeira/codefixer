@@ -1299,6 +1299,35 @@ body{
   .card-media{margin:8px 8px 0;border-width:2px}
   .card-price{padding:7px 9px}
 }
+
+/* ---------- Botões de departamento: azul, laranja ao selecionar ----------
+   Na loja (catálogo e cabeçalho do computador): botão normal em azul-marinho
+   da marca com texto branco e contagem em etiqueta branca; a categoria
+   clicada/selecionada fica laranja com texto branco. */
+#cats .cat-chip,.header-cats .cat-chip{
+  background:var(--green-dark);border-color:var(--green-dark);color:#fff;
+  box-shadow:0 6px 16px rgba(7,38,63,.28);
+  transition:background .15s ease,border-color .15s ease,box-shadow .15s ease;
+}
+#cats .cat-chip:hover,.header-cats .cat-chip:hover{
+  background:#10517e;border-color:#10517e;color:#fff;
+}
+#cats .cat-count,.header-cats .cat-count{background:#fff;color:var(--green-dark)}
+#cats .cat-chip.active,.header-cats .cat-chip.active,
+#cats .cat-chip:active,.header-cats .cat-chip:active{
+  background:var(--orange);border-color:var(--orange);color:#fff;
+  box-shadow:0 8px 20px rgba(242,98,15,.4);
+}
+#cats .cat-chip.active:hover,.header-cats .cat-chip.active:hover{
+  background:var(--orange-dark);border-color:var(--orange-dark);color:#fff;
+}
+#cats .cat-chip.active .cat-count,.header-cats .cat-chip.active .cat-count{
+  background:#fff;color:var(--orange-dark);
+}
+/* No cabeçalho azul-marinho, o botão normal usa um azul um pouco mais
+   claro para se destacar do fundo; o selecionado continua laranja. */
+.header-cats .cat-chip{background:#145a8a;border-color:rgba(255,255,255,.4)}
+.header-cats .cat-chip:hover{background:#16679c;border-color:rgba(255,255,255,.65)}
 </style>
 </head>
 <body>
