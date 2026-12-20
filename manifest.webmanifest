@@ -1,0 +1,16 @@
+{
+  "name": "Peça & Leve Atacado",
+  "short_name": "Peça & Leve",
+  "description": "Tudo em atacado para empresas, comércios e MEI.",
+  "lang": "pt-BR",
+  "start_url": "loja.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0a1f44",
+  "theme_color": "#0a1f44",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
