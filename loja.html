@@ -422,11 +422,59 @@ footer a{font-weight:700}
   background:var(--orange-soft);border:1px dashed var(--orange);
 }
 .notice.info{background:var(--green-soft);border:1px solid var(--line)}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:11px;margin-bottom:18px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:11px;margin-bottom:18px}
 .stat{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:15px;box-shadow:var(--shadow)}
 .stat small{color:var(--muted);font-weight:700;font-size:.76rem;text-transform:uppercase;letter-spacing:.05em;display:block}
 .stat b{font-family:"Sora",sans-serif;font-size:1.45rem;display:block;margin-top:4px}
-@media (max-width:560px){.stats{grid-template-columns:1fr 1fr 1fr;gap:8px}.stat{padding:11px}.stat b{font-size:1.1rem}}
+button.stat{text-align:left;font:inherit;color:inherit;width:100%}
+button.stat:hover{border-color:var(--green)}
+button.stat .stat-hint{color:var(--green);font-weight:800;font-size:.78rem;display:block;margin-top:3px}
+@media (max-width:820px){.stats{grid-template-columns:1fr 1fr}}
+@media (max-width:560px){.stats{gap:8px}.stat{padding:11px}.stat b{font-size:1.1rem}}
+.tab-count{
+  display:inline-grid;place-items:center;min-width:24px;height:24px;padding:0 7px;margin-left:7px;
+  border-radius:999px;background:var(--orange);color:#fff;font-size:.78rem;font-weight:800;vertical-align:1px;
+}
+.tab-btn.active .tab-count{background:#fff;color:var(--green-dark)}
+.customers-head{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.customers-head h3{margin:0;font-size:1.25rem;letter-spacing:-.01em}
+.customers-head p{margin:3px 0 0;color:var(--muted);font-size:.88rem;line-height:1.45}
+.customers-head .btn{margin-left:auto}
+.customer-search{margin-bottom:14px}
+.customer-card{background:var(--surface);border:1px solid var(--line);border-radius:18px;margin-bottom:12px;box-shadow:var(--shadow);overflow:hidden}
+.customer-card.open{border-color:var(--green)}
+.customer-summary{
+  width:100%;display:flex;align-items:center;gap:12px;text-align:left;background:none;border:none;
+  padding:15px 16px;font:inherit;color:inherit;min-height:56px;
+}
+.customer-avatar{
+  width:44px;height:44px;border-radius:50%;flex:none;display:grid;place-items:center;color:#fff;
+  background:linear-gradient(135deg,var(--green),var(--green-dark));font-weight:800;font-family:"Sora",sans-serif;
+}
+.customer-summary-main{flex:1;min-width:0}
+.customer-summary-main b{display:block;line-height:1.3;word-break:break-word}
+.customer-summary-main small{color:var(--muted);display:block;font-size:.82rem;line-height:1.45;word-break:break-word}
+.customer-chevron{color:var(--green);font-weight:800;font-size:1.15rem;flex:none;transition:transform .18s ease}
+.customer-card.open .customer-chevron{transform:rotate(180deg)}
+.customer-body{padding:0 16px 16px}
+.customer-details{
+  display:grid;grid-template-columns:1fr 1fr;gap:11px 18px;background:var(--surface2);
+  border:1px solid var(--line);border-radius:14px;padding:14px 15px;margin-bottom:13px;
+}
+@media (max-width:560px){.customer-details{grid-template-columns:1fr}}
+.customer-details div{min-width:0}
+.customer-details dt{color:var(--muted);font-size:.72rem;font-weight:800;text-transform:uppercase;letter-spacing:.05em}
+.customer-details dd{margin:3px 0 0;font-weight:700;line-height:1.45;word-break:break-word;font-size:.92rem}
+.customer-actions{display:flex;gap:9px;flex-wrap:wrap}
+.customer-actions .btn{flex:1 1 160px}
+.customer-orders-line{color:var(--muted);font-size:.88rem;line-height:1.5;margin:0 0 12px}
+.customer-orders-line b{color:var(--ink)}
+.order-filter-notice{
+  display:flex;align-items:center;gap:11px;flex-wrap:wrap;background:var(--green-soft);
+  border:1px solid var(--green);border-radius:14px;padding:12px 15px;margin-bottom:14px;
+  font-size:.9rem;line-height:1.5;
+}
+.order-filter-notice .btn{margin-left:auto;padding:9px 14px}
 .tabs{display:flex;gap:8px;margin-bottom:16px;flex-wrap:wrap}
 .tab-btn{
   border:1.5px solid var(--line);background:var(--surface);border-radius:999px;padding:10px 18px;
@@ -674,13 +722,17 @@ footer a{font-weight:700}
     <div class="stats">
       <div class="stat"><small>Produtos ativos</small><b id="statProducts">0</b></div>
       <div class="stat"><small>Pedidos recebidos</small><b id="statOrders">0</b></div>
+      <button type="button" class="stat" id="statCustomersBtn" aria-label="Ver clientes cadastrados">
+        <small>Clientes cadastrados</small><b id="statCustomers">0</b>
+        <span class="stat-hint">Toque para ver quem se cadastrou →</span>
+      </button>
       <div class="stat"><small>Total em pedidos</small><b id="statRevenue">R$ 0,00</b></div>
     </div>
 
     <div class="tabs" role="tablist" aria-label="Seções do painel">
       <button type="button" class="tab-btn active" data-tab="produtos">Produtos</button>
       <button type="button" class="tab-btn" data-tab="pedidos">Pedidos</button>
-      <button type="button" class="tab-btn" data-tab="clientes">Clientes</button>
+      <button type="button" class="tab-btn" data-tab="clientes" id="customersTabBtn">Clientes cadastrados<span class="tab-count" id="customersTabCount">0</span></button>
       <button type="button" class="tab-btn" data-tab="pagamentos">Pagamentos</button>
       <button type="button" class="tab-btn" data-tab="senha">Acesso</button>
       <button type="button" class="tab-btn" id="logoutBtn">Sair</button>
@@ -742,12 +794,24 @@ footer a{font-weight:700}
 
     <!-- Pedidos -->
     <div id="tab-pedidos" hidden>
+      <div id="orderFilterNotice"></div>
       <div id="adminOrderList"></div>
     </div>
 
-    <!-- Clientes -->
+    <!-- Clientes cadastrados -->
     <div id="tab-clientes" hidden>
-      <div class="notice info">Os cadastros ficam no <b>servidor da loja</b>: o cliente entra com e-mail e senha em qualquer aparelho. Para quem esqueceu a senha, envie o link de redefinição por <b>e-mail</b> ou avise pelo <b>WhatsApp</b>. O e-mail de login não muda por esta tela.</div>
+      <div class="customers-head">
+        <div>
+          <h3>Clientes cadastrados <span class="tab-count" id="customersHeadCount">0</span></h3>
+          <p id="customersCountLine">Todos os clientes que se cadastraram na loja, do cadastro mais recente para o mais antigo. Toque num cliente para ver os detalhes.</p>
+        </div>
+        <button type="button" class="btn btn-ghost" id="refreshCustomersBtn">Atualizar lista</button>
+      </div>
+      <div class="search-row customer-search">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input type="search" id="customerSearch" placeholder="Buscar cliente por nome, e-mail ou telefone…" aria-label="Buscar cliente cadastrado por nome, e-mail ou telefone" />
+      </div>
+      <div class="notice info">Os cadastros ficam no <b>servidor da loja</b>: o cliente entra com e-mail e senha em qualquer aparelho, e todo cadastro novo aparece aqui. Para quem esqueceu a senha, envie o link de redefinição por <b>e-mail</b> ou avise pelo <b>WhatsApp</b>. O e-mail de login não muda por esta tela.</div>
       <div class="panel-card" id="customerEditCard" hidden>
         <h3>Editar cadastro do cliente</h3>
         <div class="form-alert" id="customerEditAlert" role="alert"></div>
@@ -1302,8 +1366,25 @@ function mapProfile(row){
   return {
     id: row.id, nome: row.nome || "", email: String(row.email || "").toLowerCase(),
     telefone: row.telefone || "", documento: row.documento || "",
-    endereco: row.endereco || "", referencia: row.referencia || "", cep: row.cep || ""
+    endereco: row.endereco || "", referencia: row.referencia || "", cep: row.cep || "",
+    criadoEm: row.criado_em || row.created_at || "",
+    atualizadoEm: row.atualizado_em || row.updated_at || ""
   };
+}
+function profileDateLabel(c){
+  var raw = c && (c.criadoEm || c.atualizadoEm);
+  if(!raw) return "";
+  var d = new Date(raw);
+  if(isNaN(d.getTime())) return "";
+  return d.toLocaleString("pt-BR", { day:"2-digit", month:"2-digit", year:"numeric", hour:"2-digit", minute:"2-digit" });
+}
+function sortCustomersNewestFirst(list){
+  return list.slice().sort(function(a, b){
+    var ta = a.criadoEm ? new Date(a.criadoEm).getTime() : 0;
+    var tb = b.criadoEm ? new Date(b.criadoEm).getTime() : 0;
+    if(tb !== ta) return tb - ta;
+    return String(a.nome || "").localeCompare(String(b.nome || ""), "pt-BR");
+  });
 }
 function mapOrder(row){
   var created = row.criado_em ? new Date(row.criado_em) : new Date();
@@ -1379,18 +1460,27 @@ function loadSettings(){
     })
     .catch(function(){ return false; });
 }
+function loadCustomersFromServer(){
+  /* Todos os perfis, do cadastro mais recente para o mais antigo.
+     Se a tabela não tiver a coluna de data, busca sem ordenar por ela. */
+  return sb.from("perfis").select("*").order("criado_em", { ascending: false })
+    .then(function(res){
+      if(res.error) return sb.from("perfis").select("*").order("nome", { ascending: true });
+      return res;
+    });
+}
 function loadAdminData(){
   if(!sb || !adminAuthed) return Promise.resolve(false);
   return Promise.all([
     sb.from("produtos").select("*").order("criado_em", { ascending: true }),
     sb.from("pedidos").select("*").order("criado_em", { ascending: false }),
-    sb.from("perfis").select("*").order("nome", { ascending: true })
+    loadCustomersFromServer()
   ]).then(function(results){
     results.forEach(function(r){ if(r.error) throw r.error; });
     adminProducts = (results[0].data || []).map(mapProduct);
     orders = (results[1].data || []).map(mapOrder);
-    customers = (results[2].data || []).map(mapProfile)
-      .filter(function(c){ return c && c.email !== ADMIN_EMAIL; });
+    customers = sortCustomersNewestFirst((results[2].data || []).map(mapProfile)
+      .filter(function(c){ return c && c.email !== ADMIN_EMAIL; }));
     renderAdminStats(); renderAdminProducts(); renderAdminOrders();
     renderAdminCustomers(); renderCategories();
     return true;
@@ -1414,23 +1504,37 @@ function loadMyOrders(){
       return false;
     });
 }
+function upsertProfileRow(row){
+  return sb.from("perfis").upsert(row, { onConflict: "id" }).select().single()
+    .then(function(res){
+      if(res.error) throw res.error;
+      return mapProfile(res.data);
+    });
+}
 function fetchProfile(user){
-  if(!sb || !user) return Promise.resolve(null);
+  if(!sb || !user || isAdminUser(user)) return Promise.resolve(null);
   return sb.from("perfis").select("*").eq("id", user.id).maybeSingle()
     .then(function(res){
       if(res.error) throw res.error;
-      if(res.data) return mapProfile(res.data);
       var meta = user.user_metadata || {};
-      if(meta.nome){
-        var row = {
-          id: user.id, nome: meta.nome, email: user.email,
-          telefone: meta.telefone || "", documento: meta.documento || "",
-          endereco: meta.endereco || "", referencia: meta.referencia || "", cep: meta.cep || ""
-        };
-        return sb.from("perfis").upsert(row).select().single()
-          .then(function(r2){ return r2.error ? mapProfile(row) : mapProfile(r2.data); });
-      }
-      return null;
+      var existing = res.data ? mapProfile(res.data) : null;
+      /* Completa o perfil com os dados do cadastro, se algo faltar */
+      var row = {
+        id: user.id,
+        nome: (existing && existing.nome) || meta.nome || "",
+        email: String(user.email || (existing && existing.email) || "").toLowerCase(),
+        telefone: (existing && existing.telefone) || meta.telefone || "",
+        documento: (existing && existing.documento) || meta.documento || "",
+        endereco: (existing && existing.endereco) || meta.endereco || "",
+        referencia: (existing && existing.referencia) || meta.referencia || "",
+        cep: (existing && existing.cep) || meta.cep || ""
+      };
+      var complete = existing && existing.nome && existing.email === row.email
+        && (!meta.nome || existing.telefone || !meta.telefone);
+      if(complete) return existing;
+      /* Todo cliente logado tem perfil em perfis (upsert pelo id do Auth),
+         para aparecer na lista do administrador em qualquer aparelho. */
+      return upsertProfileRow(row).catch(function(){ return existing || mapProfile(row); });
     })
     .catch(function(){ return null; });
 }
@@ -2141,7 +2245,7 @@ function finalizeOrder(){
     telefone: v.data.telefone, documento: v.data.documento,
     endereco: v.data.endereco, referencia: v.data.referencia, cep: v.data.cep
   };
-  sb.from("perfis").upsert(profileRow).then(function(){
+  sb.from("perfis").upsert(profileRow, { onConflict: "id" }).then(function(){
     currentCustomer.nome = v.data.nome;
     currentCustomer.telefone = v.data.telefone;
     currentCustomer.documento = v.data.documento;
@@ -2455,21 +2559,27 @@ function handleRegister(ev){
       authError("Já existe uma conta com este e-mail. Toque em Entrar e use sua senha.");
       return null;
     }
-    if(!user || !session){
-      authError("Conta criada! Confira seu e-mail para confirmar o cadastro e depois entre com seu e-mail e senha.", true);
-      setAuthTab("entrar");
-      $("lgEmail").value = d.email;
-      return null;
-    }
-    authUser = user;
-    var row = {
+    var row = user ? {
       id: user.id, nome: d.nome, email: d.email, telefone: d.telefone,
       documento: d.documento, endereco: d.endereco, referencia: d.referencia, cep: d.cep
-    };
-    return sb.from("perfis").upsert(row).select().single().then(function(r2){
-      if(r2.error) throw r2.error;
+    } : null;
+    if(!user || !session){
+      /* Sem sessão ainda (confirmação por e-mail): tenta gravar o perfil já;
+         se o servidor não aceitar antes da confirmação, o primeiro login
+         grava pelo fetchProfile a partir dos dados do cadastro. */
+      var confirmMsg = function(){
+        authError("Conta criada! Confira seu e-mail para confirmar o cadastro e depois entre com seu e-mail e senha.", true);
+        setAuthTab("entrar");
+        $("lgEmail").value = d.email;
+        return null;
+      };
+      if(!row) return confirmMsg();
+      return upsertProfileRow(row).then(confirmMsg).catch(confirmMsg);
+    }
+    authUser = user;
+    return upsertProfileRow(row).then(function(profile){
       $("registerForm").reset();
-      loginCustomer(mapProfile(r2.data), "Conta criada! Bem-vindo(a), " + firstName(d.nome) + "!");
+      loginCustomer(profile, "Conta criada! Bem-vindo(a), " + firstName(d.nome) + "!");
     });
   }).catch(function(error){
     authError(serverErrorMessage(error, "Não foi possível criar sua conta agora. Tente de novo em instantes."));
@@ -2579,30 +2689,110 @@ function showAccount(){
   renderCartBadge();
 }
 
-/* ---------- Admin: clientes e redefinição de senha ---------- */
+/* ---------- Admin: clientes cadastrados e redefinição de senha ---------- */
 var editingCustomerId = null;
+var customerSearchTerm = "";
+var selectedCustomerId = null;
+var orderCustomerFilter = null; /* { id, email, nome } ao ver pedidos de um cliente */
+function updateCustomerCounters(){
+  var n = customers.length;
+  ["statCustomers", "customersTabCount", "customersHeadCount"].forEach(function(id){
+    var el = $(id);
+    if(el) el.textContent = n;
+  });
+}
+function customerOrdersFor(c){
+  if(!c) return [];
+  return orders.filter(function(o){
+    return (o.customerId && o.customerId === c.id)
+      || (o.customer && String(o.customer.email || "").trim().toLowerCase() === c.email);
+  });
+}
+function whatsAppNumber(telefone){
+  var tel = onlyDigits(telefone);
+  if(!tel) return "";
+  return tel.length >= 12 ? tel : "55" + tel;
+}
+function customerInitials(c){
+  var parts = String(c.nome || "").trim().split(/\s+/).filter(Boolean);
+  if(parts.length) return (parts[0][0] + (parts.length > 1 ? parts[parts.length - 1][0] : "")).toUpperCase();
+  return String(c.email || "?")[0].toUpperCase();
+}
 function renderAdminCustomers(){
   var box = $("adminCustomerList");
   if(!box) return;
-  if(!customers.length){
-    box.innerHTML = '<div class="empty"><b>Nenhum cliente cadastrado ainda</b>Quando um cliente se cadastrar na loja, o cadastro aparece aqui — de qualquer aparelho — para você editar e enviar link de nova senha.</div>';
+  updateCustomerCounters();
+  var total = customers.length;
+  var term = normalize(customerSearchTerm).trim();
+  var termDigits = onlyDigits(customerSearchTerm);
+  var visible = customers.filter(function(c){
+    if(!term) return true;
+    return normalize(c.nome).indexOf(term) !== -1
+      || normalize(c.email).indexOf(term) !== -1
+      || normalize(c.telefone).indexOf(term) !== -1
+      || (termDigits.length >= 3 && onlyDigits(c.telefone).indexOf(termDigits) !== -1);
+  });
+  var line = $("customersCountLine");
+  if(line){
+    line.textContent = term
+      ? "Mostrando " + visible.length + " de " + total + (total === 1 ? " cliente cadastrado" : " clientes cadastrados") + " na busca."
+      : total === 0
+        ? "Nenhum cliente se cadastrou ainda. Todo cadastro novo na loja aparece aqui."
+        : total === 1
+          ? "1 cliente cadastrado na loja. Toque no cliente para ver os detalhes."
+          : total + " clientes cadastrados na loja, do cadastro mais recente para o mais antigo. Toque num cliente para ver os detalhes.";
+  }
+  if(!total){
+    box.innerHTML = '<div class="empty"><b>Nenhum cliente cadastrado ainda</b>Quando um cliente se cadastrar na loja, o cadastro aparece aqui — de qualquer aparelho — com nome, contato, endereço e data do cadastro.</div>';
     return;
   }
-  box.innerHTML = customers.map(function(c){
-    return '<article class="order-card">'
-      + '<div class="order-top"><div><b>' + esc(c.nome) + '</b>'
-      + '<small>' + esc(c.email) + '</small></div></div>'
-      + '<div class="order-meta">'
-      + '<b>Telefone/WhatsApp:</b> ' + esc(c.telefone) + '<br>'
-      + '<b>CPF/CNPJ:</b> ' + esc(c.documento) + '<br>'
-      + '<b>Endereço:</b> ' + esc(c.endereco) + '<br>'
-      + '<b>Ponto de referência:</b> ' + esc(c.referencia) + ' · <b>CEP:</b> ' + esc(c.cep)
-      + '</div>'
-      + '<div style="display:flex;gap:9px;flex-wrap:wrap;margin-top:13px">'
+  if(!visible.length){
+    box.innerHTML = '<div class="empty"><b>Nenhum cliente encontrado</b>Nenhum cadastro bate com “' + esc(customerSearchTerm) + '”. Confira a busca ou apague o texto para ver todos os ' + total + ' clientes.</div>';
+    return;
+  }
+  box.innerHTML = visible.map(function(c){
+    var open = selectedCustomerId === c.id;
+    var dateLabel = profileDateLabel(c);
+    var mine = customerOrdersFor(c);
+    var mineTotal = mine.filter(function(o){ return o.status !== "cancelado"; })
+      .reduce(function(s, o){ return s + (o.total || 0); }, 0);
+    var waNumber = whatsAppNumber(c.telefone);
+    var waMsg = "Olá, " + (firstName(c.nome) || "") + "! Aqui é da Peça & Leve.";
+    var fields = [
+      ["Nome completo", c.nome || "(sem nome)"],
+      ["E-mail", c.email || "—"],
+      ["Telefone / WhatsApp", c.telefone || "—"],
+      ["CPF / CNPJ", c.documento || "—"],
+      ["Endereço completo", c.endereco || "—"],
+      ["Ponto de referência", c.referencia || "—"],
+      ["CEP", c.cep || "—"],
+      ["Data do cadastro", dateLabel || "Não registrada"]
+    ];
+    return '<article class="customer-card' + (open ? " open" : "") + '">'
+      + '<button type="button" class="customer-summary" data-toggle-customer="' + esc(c.id) + '" aria-expanded="' + (open ? "true" : "false") + '">'
+      + '<span class="customer-avatar" aria-hidden="true">' + esc(customerInitials(c)) + '</span>'
+      + '<span class="customer-summary-main"><b>' + esc(c.nome || "(sem nome)") + '</b>'
+      + '<small>' + esc(c.email) + (c.telefone ? " · " + esc(c.telefone) : "") + '</small>'
+      + '<small>' + (dateLabel ? "Cadastrado em " + esc(dateLabel) : "Data do cadastro não registrada")
+      + (mine.length ? " · " + mine.length + (mine.length === 1 ? " pedido" : " pedidos") : "") + '</small></span>'
+      + '<span class="customer-chevron" aria-hidden="true">⌄</span></button>'
+      + '<div class="customer-body"' + (open ? "" : " hidden") + '>'
+      + '<dl class="customer-details">'
+      + fields.map(function(f){
+          return '<div><dt>' + esc(f[0]) + '</dt><dd>' + esc(f[1]) + '</dd></div>';
+        }).join("")
+      + '</dl>'
+      + '<p class="customer-orders-line">' + (mine.length
+          ? '<b>' + mine.length + (mine.length === 1 ? " pedido" : " pedidos") + '</b> deste cliente · total de <b>' + money(mineTotal) + '</b> (sem cancelados).'
+          : 'Este cliente ainda não fez pedidos.') + '</p>'
+      + '<div class="customer-actions">'
       + '<button type="button" class="btn btn-ghost" data-edit-customer="' + esc(c.id) + '">Editar cadastro</button>'
-      + '<button type="button" class="btn btn-green" data-reset-customer="' + esc(c.id) + '">Enviar link de nova senha por e-mail</button>'
-      + '<button type="button" class="btn btn-wa" data-reset-wa="' + esc(c.id) + '">Avisar no WhatsApp</button>'
-      + '</div></article>';
+      + (waNumber
+          ? '<a class="btn btn-wa" href="https://wa.me/' + waNumber + '?text=' + encodeURIComponent(waMsg) + '" target="_blank" rel="noopener">Chamar no WhatsApp</a>'
+          : '<button type="button" class="btn btn-wa" disabled>Sem WhatsApp cadastrado</button>')
+      + '<button type="button" class="btn btn-green" data-reset-customer="' + esc(c.id) + '">Enviar link de nova senha</button>'
+      + '<button type="button" class="btn btn-orange" data-customer-orders="' + esc(c.id) + '">Ver pedidos desse cliente</button>'
+      + '</div></div></article>';
   }).join("");
 }
 function startEditCustomer(id){
@@ -2655,7 +2845,8 @@ function handleCustomerEdit(ev){
     .then(function(res){
       if(res.error) throw res.error;
       var updated = mapProfile(res.data);
-      customers = customers.map(function(x){ return x.id === c.id ? updated : x; });
+      customers = sortCustomersNewestFirst(customers.map(function(x){ return x.id === c.id ? updated : x; }));
+      selectedCustomerId = updated.id;
       editingCustomerId = null;
       $("customerEditCard").hidden = true;
       renderAdminCustomers();
@@ -2846,6 +3037,7 @@ function renderAdmin(){
 function renderAdminStats(){
   $("statProducts").textContent = adminProducts.filter(function(p){ return p.active; }).length;
   $("statOrders").textContent = orders.length;
+  updateCustomerCounters();
   var revenue = orders.filter(function(o){ return o.status !== "cancelado"; })
     .reduce(function(s,o){ return s + (o.total || 0); }, 0);
   $("statRevenue").textContent = money(revenue);
@@ -2876,11 +3068,29 @@ var STATUS_LABELS = { novo:"Novo", preparo:"Em preparo", entregue:"Entregue", ca
 var armedDeleteOrderId = null;
 function renderAdminOrders(){
   var box = $("adminOrderList");
-  if(!orders.length){
-    box.innerHTML = '<div class="empty"><b>Nenhum pedido ainda</b>Quando um cliente finalizar uma compra, o pedido aparece aqui na hora — e também chega pelo WhatsApp da loja.</div>';
+  var notice = $("orderFilterNotice");
+  var visible = orders;
+  if(orderCustomerFilter){
+    visible = orders.filter(function(o){
+      return (o.customerId && o.customerId === orderCustomerFilter.id)
+        || (o.customer && String(o.customer.email || "").trim().toLowerCase() === orderCustomerFilter.email);
+    });
+    if(notice){
+      notice.innerHTML = '<div class="order-filter-notice"><span>Mostrando só os pedidos de <b>'
+        + esc(orderCustomerFilter.nome || orderCustomerFilter.email) + '</b> ('
+        + visible.length + (visible.length === 1 ? " pedido" : " pedidos") + ').</span>'
+        + '<button type="button" class="btn btn-ghost" data-clear-order-filter="1">Ver todos os pedidos</button></div>';
+    }
+  }else if(notice){
+    notice.innerHTML = "";
+  }
+  if(!visible.length){
+    box.innerHTML = orderCustomerFilter
+      ? '<div class="empty"><b>Este cliente ainda não fez pedidos</b>Quando ' + esc(firstName(orderCustomerFilter.nome) || "este cliente") + ' finalizar uma compra, o pedido aparece aqui.</div>'
+      : '<div class="empty"><b>Nenhum pedido ainda</b>Quando um cliente finalizar uma compra, o pedido aparece aqui na hora — e também chega pelo WhatsApp da loja.</div>';
     return;
   }
-  box.innerHTML = orders.map(function(o){
+  box.innerHTML = visible.map(function(o){
     var c = o.customer || {};
     var items = (o.items || []).map(function(it){
       return '<li><span>'+it.qty+'x '+esc(it.name)+'</span><b>'+money(it.price*it.qty)+'</b></li>';
@@ -3157,12 +3367,50 @@ $("resetBackdrop").addEventListener("click", function(ev){
 });
 $("resetForm").addEventListener("submit", handleResetSubmit);
 $("adminCustomerList").addEventListener("click", function(ev){
-  var editBtn = ev.target.closest ? ev.target.closest("[data-edit-customer]") : null;
+  var closest = function(sel){ return ev.target.closest ? ev.target.closest(sel) : null; };
+  var editBtn = closest("[data-edit-customer]");
   if(editBtn){ startEditCustomer(editBtn.getAttribute("data-edit-customer")); return; }
-  var resetBtn = ev.target.closest ? ev.target.closest("[data-reset-customer]") : null;
+  var resetBtn = closest("[data-reset-customer]");
   if(resetBtn){ sendResetLink(resetBtn.getAttribute("data-reset-customer"), false); return; }
-  var resetWaBtn = ev.target.closest ? ev.target.closest("[data-reset-wa]") : null;
-  if(resetWaBtn) sendResetLink(resetWaBtn.getAttribute("data-reset-wa"), true);
+  var ordersBtn = closest("[data-customer-orders]");
+  if(ordersBtn){
+    var c = customerById(ordersBtn.getAttribute("data-customer-orders"));
+    if(c){
+      orderCustomerFilter = { id: c.id, email: c.email, nome: c.nome };
+      switchAdminTab("pedidos");
+      window.scrollTo(0, 0);
+    }
+    return;
+  }
+  var toggleBtn = closest("[data-toggle-customer]");
+  if(toggleBtn){
+    var id = toggleBtn.getAttribute("data-toggle-customer");
+    selectedCustomerId = selectedCustomerId === id ? null : id;
+    renderAdminCustomers();
+  }
+});
+$("customerSearch").addEventListener("input", function(){
+  customerSearchTerm = this.value;
+  renderAdminCustomers();
+});
+$("refreshCustomersBtn").addEventListener("click", function(){
+  var btn = this;
+  btn.disabled = true;
+  btn.textContent = "Atualizando…";
+  loadAdminData().then(function(ok){
+    btn.disabled = false;
+    btn.textContent = "Atualizar lista";
+    if(ok) toast(customers.length === 1
+      ? "1 cliente cadastrado na loja"
+      : customers.length + " clientes cadastrados na loja");
+  });
+});
+$("orderFilterNotice").addEventListener("click", function(ev){
+  var clearBtn = ev.target.closest ? ev.target.closest("[data-clear-order-filter]") : null;
+  if(clearBtn){
+    orderCustomerFilter = null;
+    renderAdminOrders();
+  }
 });
 $("adminOrderList").addEventListener("click", function(ev){
   var delBtn = ev.target.closest ? ev.target.closest("[data-delete-order]") : null;
@@ -3330,6 +3578,11 @@ $("logoutBtn").addEventListener("click", function(){
     authUser = null;
     adminAuthed = false;
     adminProducts = []; orders = []; customers = [];
+    selectedCustomerId = null;
+    orderCustomerFilter = null;
+    customerSearchTerm = "";
+    if($("customerSearch")) $("customerSearch").value = "";
+    updateCustomerCounters();
     renderAdmin();
     renderAccountUI();
     toast("Você saiu do painel");
@@ -3340,20 +3593,28 @@ $("logoutBtn").addEventListener("click", function(){
 
 /* Abas do painel */
 var tabBtns = document.querySelectorAll(".tab-btn[data-tab]");
+function switchAdminTab(tab){
+  for(var i=0;i<tabBtns.length;i++)
+    tabBtns[i].classList.toggle("active", tabBtns[i].getAttribute("data-tab") === tab);
+  $("tab-produtos").hidden = tab !== "produtos";
+  $("tab-pedidos").hidden = tab !== "pedidos";
+  $("tab-clientes").hidden = tab !== "clientes";
+  $("tab-pagamentos").hidden = tab !== "pagamentos";
+  $("tab-senha").hidden = tab !== "senha";
+  if(tab === "pedidos") renderAdminOrders();
+  if(tab === "clientes") renderAdminCustomers();
+  loadAdminData();
+}
 for(var tb=0; tb<tabBtns.length; tb++){
   tabBtns[tb].addEventListener("click", function(){
-    var tab = this.getAttribute("data-tab");
-    for(var i=0;i<tabBtns.length;i++) tabBtns[i].classList.toggle("active", tabBtns[i] === this);
-    $("tab-produtos").hidden = tab !== "produtos";
-    $("tab-pedidos").hidden = tab !== "pedidos";
-    $("tab-clientes").hidden = tab !== "clientes";
-    $("tab-pagamentos").hidden = tab !== "pagamentos";
-    $("tab-senha").hidden = tab !== "senha";
-    if(tab === "pedidos") renderAdminOrders();
-    if(tab === "clientes") renderAdminCustomers();
-    loadAdminData();
+    switchAdminTab(this.getAttribute("data-tab"));
   });
 }
+$("statCustomersBtn").addEventListener("click", function(){
+  switchAdminTab("clientes");
+  var tab = $("tab-clientes");
+  if(tab) tab.scrollIntoView({ behavior:"smooth", block:"start" });
+});
 
 /* Foto do produto: reduz no aparelho e envia ao servidor ao salvar */
 $("pfPhotoFile").addEventListener("change", function(){
@@ -3640,6 +3901,9 @@ if(sb){
       })
       .on("postgres_changes", { event: "*", schema: "public", table: "configuracoes" }, function(){
         loadSettings();
+      })
+      .on("postgres_changes", { event: "*", schema: "public", table: "perfis" }, function(){
+        if(adminAuthed) loadAdminData();
       })
       .subscribe();
   }catch(e){}
