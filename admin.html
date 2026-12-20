@@ -845,12 +845,14 @@ header .logo-badge{width:54px;height:54px;border-radius:14px;border:2px solid rg
 
 /* ---------- Desktop: a partir de 1024px ---------- */
 @media (min-width:1024px){
-  body{font-size:16.5px}
-  .wrap{max-width:1280px;padding:0 24px}
+  body{font-size:17px}
+  /* Container largo de verdade: ocupa quase toda a tela do computador,
+     até 1800px em monitores grandes (nada de faixa estreita no meio). */
+  .wrap{max-width:1800px;padding:0 24px}
   .topbar-in{padding:8px 24px}
   .header-in{padding:12px 24px;flex-wrap:nowrap;gap:22px}
   .hero{padding:26px 24px 6px}
-  .benefits{width:calc(100% - 48px);max-width:1232px}
+  .benefits{width:calc(100% - 48px);max-width:1752px;padding:0}
   .segments{padding:18px 24px 0}
   .catalog{padding:30px 24px 8px}
   .how{padding:14px 24px 4px}
@@ -859,7 +861,7 @@ header .logo-badge{width:54px;height:54px;border-radius:14px;border:2px solid rg
   /* Cabeçalho completo: logo + busca + entrar/cadastrar + pedido */
   header .logo{flex:none}
   .header-search{
-    display:flex;flex:1 1 auto;min-width:0;max-width:620px;align-items:center;gap:0;
+    display:flex;flex:1 1 auto;min-width:0;max-width:980px;align-items:center;gap:0;
     background:#fff;border-radius:12px;overflow:hidden;border:2px solid transparent;
   }
   .header-search:focus-within{border-color:var(--orange)}
@@ -888,7 +890,7 @@ header .logo-badge{width:54px;height:54px;border-radius:14px;border:2px solid rg
   .header-cats .cat-chip.active .cat-count{background:#fff;color:var(--orange-dark)}
 
   /* Hero largo */
-  .hero-card{grid-template-columns:1.02fr .98fr;min-height:492px}
+  .hero-card{grid-template-columns:1.02fr .98fr;min-height:540px}
   .hero-text{padding:46px 44px;gap:17px}
   .hero-logo{width:318px}
   .hero h1{font-size:clamp(2.6rem,3.9vw,3.55rem)}
@@ -903,7 +905,7 @@ header .logo-badge{width:54px;height:54px;border-radius:14px;border:2px solid rg
   .catalog-head h2{font-size:2rem}
   .catalog-head p{font-size:.96rem;max-width:78ch}
   .catalog-toolbar{margin-top:18px}
-  .catalog-toolbar .search-row{margin-top:0;max-width:560px}
+  .catalog-toolbar .search-row{margin-top:0;max-width:760px}
   .catalog-toolbar .cats-label{margin-top:16px}
   .catalog-toolbar .cats{margin-top:10px}
   .grid{grid-template-columns:repeat(4,1fr);gap:18px;padding:22px 0 36px}
@@ -923,7 +925,7 @@ header .logo-badge{width:54px;height:54px;border-radius:14px;border:2px solid rg
   .float-cart{left:auto;right:28px;max-width:none;min-width:348px;padding:16px 20px}
 
   /* Checkout em duas colunas: itens/pagamento/Pix + resumo e dados */
-  .drawer{width:min(1120px,96vw)}
+  .drawer{width:min(1320px,96vw)}
   .drawer-head{padding:18px 28px}
   .drawer-body{
     display:grid;grid-template-columns:1.04fr .96fr;column-gap:34px;
@@ -946,23 +948,24 @@ header .logo-badge{width:54px;height:54px;border-radius:14px;border:2px solid rg
 
   /* Cadastro da empresa largo, em duas colunas */
   .auth-backdrop{place-items:center;padding:28px 20px}
-  .auth-card{max-width:600px;padding:32px 34px}
-  .auth-card:has(#registerForm:not([hidden])){max-width:920px}
+  .auth-card{max-width:660px;padding:34px 38px}
+  .auth-card:has(#registerForm:not([hidden])){max-width:1040px}
   #registerForm{display:grid;grid-template-columns:1fr 1fr;column-gap:16px}
   #registerForm>*{min-width:0}
   #registerForm .notice,#registerForm .form-2col,
   #registerForm .auth-submit,#registerForm .auth-switch{grid-column:1/-1}
-  .success-card{max-width:640px;padding:38px 40px}
+  .success-card{max-width:720px;padding:40px 44px}
   .account-grid{grid-template-columns:400px 1fr;gap:22px}
 
   /* Painel do administrador: menu lateral + conteúdo largo */
-  #adminView{padding-top:28px}
+  #adminView{padding-top:28px;padding-bottom:90px}
+  #accountView{padding-top:28px;padding-bottom:90px}
   #adminView .admin-head{padding:32px 36px;display:flex;align-items:flex-end;gap:24px}
   #adminView .admin-head .btn{margin-left:auto;flex:none}
   #adminView .login-card{max-width:540px;padding:40px 44px;margin:40px auto 24px;box-shadow:var(--shadow-lg)}
   #adminView .login-logo{width:290px;margin-bottom:20px}
   #adminPanel{
-    display:grid;grid-template-columns:248px minmax(0,1fr);
+    display:grid;grid-template-columns:280px minmax(0,1fr);
     column-gap:24px;align-items:start;
   }
   #adminPanel>.notice,#adminPanel>.stats{grid-column:1/-1}
@@ -976,7 +979,7 @@ header .logo-badge{width:54px;height:54px;border-radius:14px;border:2px solid rg
   .stat{padding:19px}
   .stat b{font-size:1.7rem}
   .panel-card{padding:24px}
-  #tab-pagamentos .panel-card,#tab-senha .panel-card{max-width:780px!important}
+  #tab-pagamentos .panel-card,#tab-senha .panel-card{max-width:1180px!important}
   #settingsForm,#passwordForm{display:grid;grid-template-columns:1fr 1fr;column-gap:16px}
   #settingsForm>* ,#passwordForm>*{min-width:0}
   #settingsForm .field:has(textarea),#settingsForm>p,#settingsForm>.btn,
@@ -1007,6 +1010,102 @@ header .logo-badge{width:54px;height:54px;border-radius:14px;border:2px solid rg
   #adminCustomerList .customer-details{grid-template-columns:1fr}
   #adminProductList .empty,#adminOrderList .empty,#adminCustomerList .empty{grid-column:1/-1}
   #adminProductList .admin-actions{flex-direction:column;align-items:stretch}
+}
+
+/* ---------- Monitor grande (1440px+): tudo maior e mais largo ---------- */
+@media (min-width:1440px){
+  body{font-size:17.5px}
+  .wrap{padding:0 32px}
+  .topbar{font-size:.88rem}
+  .topbar-in{padding:9px 32px}
+  .header-in{padding:14px 32px;gap:28px}
+  .hero{padding:30px 32px 6px}
+  .benefits{width:calc(100% - 64px);max-width:1736px;margin-top:20px;padding:0}
+  .segments{padding:20px 32px 0;font-size:1rem}
+  .segments span{padding:8px 16px}
+  .catalog{padding:36px 32px 8px}
+  .how{padding:16px 32px 4px}
+  header .logo-badge{width:64px;height:64px;border-radius:16px}
+  .logo-name{font-size:1.5rem}
+  .logo-sub{font-size:.84rem}
+  .btn{padding:13px 20px;font-size:1rem;min-height:50px}
+  .header-search input{padding:15px 14px;font-size:1.05rem;min-height:54px}
+  .header-search button{padding:0 30px;font-size:1.02rem;min-height:54px}
+  .header-cats{gap:8px;padding-bottom:12px}
+  .header-cats .cat-chip{min-height:46px;padding:9px 12px 9px 18px;font-size:1rem}
+  .hero-card{min-height:600px;border-radius:24px}
+  .hero-text{padding:56px 54px;gap:19px}
+  .hero-logo{width:362px}
+  .hero h1{font-size:clamp(3.2rem,3.6vw,4.3rem)}
+  .hero p{font-size:1.18rem;max-width:54ch}
+  .hero-ctas .btn{padding:17px 26px;font-size:1.06rem}
+  .hero-chips span{padding:9px 15px;font-size:.92rem}
+  .hero-img-badge{font-size:.92rem;padding:12px 16px;left:18px;bottom:18px}
+  .benefit{padding:24px 22px;gap:14px}
+  .benefit-ic{width:48px;height:48px}
+  .benefit-ic svg{width:25px;height:25px}
+  .benefit b{font-size:1.05rem}
+  .benefit small{font-size:.92rem}
+  .catalog-head h2{font-size:2.35rem}
+  .catalog-head p{font-size:1.05rem}
+  .catalog-eyebrow{font-size:.86rem}
+  .search-row input{padding:16px 18px 16px 52px;font-size:1.06rem;border-radius:16px}
+  .cats{gap:10px}
+  .cat-chip{min-height:48px;padding:10px 13px 10px 19px;font-size:.98rem}
+  .grid{gap:20px;padding:26px 0 42px}
+  .card-body{padding:18px 18px 19px}
+  .card-body h3{font-size:1.1rem}
+  .card-desc{font-size:.92rem}
+  .card-price{font-size:1.58rem}
+  .add-btn{padding:15px 12px;font-size:.98rem}
+  .stepper button{width:48px;height:46px}
+  .how h2{font-size:2.1rem}
+  .how>p{font-size:1.02rem}
+  .how-grid{gap:18px}
+  .how-step{padding:28px}
+  .how-step b{font-size:1.12rem}
+  .how-step p{font-size:.96rem}
+  .cta-banner{padding:46px 44px;margin-top:30px}
+  .cta-banner h2{font-size:2.3rem}
+  .cta-banner p{font-size:1.06rem}
+  .cta-banner .btn{padding:17px 26px;font-size:1.06rem}
+  footer{padding:52px 0 112px;font-size:.96rem}
+  .float-cart{min-width:400px;padding:18px 24px;font-size:1.06rem;right:36px}
+  /* Administrador largo */
+  #adminView{padding-top:34px}
+  #adminView .admin-head{padding:38px 44px}
+  #adminView .admin-head h2{font-size:2.7rem}
+  #adminView .admin-head p{font-size:1.04rem}
+  .admin-brand .logo-badge{width:68px;height:68px}
+  .admin-brand-name{font-size:1.5rem}
+  #adminPanel{grid-template-columns:300px minmax(0,1fr);column-gap:28px}
+  #adminPanel>.tabs .tab-btn{padding:15px 18px;font-size:1rem}
+  .stats{gap:16px}
+  .stat{padding:23px}
+  .stat b{font-size:1.95rem}
+  .panel-card{padding:28px}
+  .panel-card h3{font-size:1.2rem}
+  .field label{font-size:.95rem}
+  .field input,.field select,.field textarea{padding:14px 16px;font-size:1.04rem}
+  .admin-product{padding:17px 18px}
+  .admin-thumb{width:84px;height:84px}
+  .order-card{padding:23px}
+  .customer-summary{padding:19px 20px}
+  #adminView .login-card{max-width:600px;padding:44px 48px}
+}
+
+/* ---------- Monitor bem largo (1700px+): 6 produtos por linha ---------- */
+@media (min-width:1700px){
+  .grid{grid-template-columns:repeat(6,1fr)}
+  #adminProductList{grid-template-columns:repeat(3,1fr)}
+  #adminProductList .admin-actions{flex-direction:column;align-items:stretch}
+}
+
+/* ---------- Ultrawide (2200px+): container no teto, leitura maior ---------- */
+@media (min-width:2200px){
+  body{font-size:18px}
+  .hero-card{min-height:640px}
+  .hero h1{font-size:4.5rem}
 }
 
 /* Mouse: respostas visuais de hover */
