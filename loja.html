@@ -385,6 +385,17 @@ footer a{font-weight:700}
 .field.invalid .error{display:block}
 .form-2col{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 @media (max-width:480px){.form-2col{grid-template-columns:1fr}}
+/* Endereço: rua + número numa linha, bairro + cidade na outra */
+.address-grid{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:0 12px}
+.address-grid .field{min-width:0}
+#checkoutForm .address-grid,#registerForm .address-grid,#customerEditForm .address-grid{grid-column:1/-1}
+@media (max-width:560px){
+  .address-grid{grid-template-columns:minmax(0,120px) minmax(0,1fr)}
+  .address-grid .field[data-field="rua"],.address-grid .field[data-rfield="rua"],
+  .address-grid .field[data-efield="rua"],.address-grid .field[data-mfield="rua"],
+  .address-grid .field[data-field="cidade"],.address-grid .field[data-rfield="cidade"],
+  .address-grid .field[data-efield="cidade"],.address-grid .field[data-mfield="cidade"]{grid-column:1/-1}
+}
 .form-alert{
   display:none;background:var(--red-soft);border:1px solid var(--red);color:var(--red);
   border-radius:13px;padding:11px 14px;font-weight:700;font-size:.88rem;margin-bottom:14px;line-height:1.45;
@@ -943,8 +954,7 @@ header .logo-badge{width:54px;height:54px;border-radius:14px;border:2px solid rg
   .drawer-col-side .section-title{margin-top:24px}
   #checkoutForm{display:grid;grid-template-columns:1fr 1fr;column-gap:14px}
   #checkoutForm .field{margin-bottom:13px;min-width:0}
-  #checkoutForm .field[data-field="empresa"],
-  #checkoutForm .field[data-field="endereco"]{grid-column:1/-1}
+  #checkoutForm .field[data-field="empresa"]{grid-column:1/-1}
   #checkoutForm .form-2col{grid-column:1/-1}
   .drawer-foot{
     display:flex;align-items:center;gap:22px;padding:16px 28px;
@@ -1211,7 +1221,7 @@ html.pwa-installed .install-app-btn,html.pwa-installed .install-banner-wrap{disp
 
 <div class="topbar"><div class="wrap topbar-in">
   <span><b>VENDA EXCLUSIVA EM ATACADO</b> &nbsp;para empresas, comércios e MEI</span>
-  <span class="tb-right">Entrega na sua empresa: R$ 30,00 · até 3 dias úteis · <a href="https://wa.me/5521999212228" target="_blank" rel="noopener">WhatsApp (21) 99921-2228</a></span>
+  <span class="tb-right">Entrega grátis na sua empresa · até 3 dias úteis · <a href="https://wa.me/5521999212228" target="_blank" rel="noopener">WhatsApp (21) 99921-2228</a></span>
 </div></div>
 <header id="siteHeader">
   <div class="wrap header-in">
@@ -1262,9 +1272,9 @@ html.pwa-installed .install-app-btn,html.pwa-installed .install-banner-wrap{disp
         <p>Bebidas, limpeza, descartáveis, higiene e acessórios para empresas, comércios e MEI. Peça online e receba na sua empresa em até 3 dias úteis.</p>
         <div class="hero-ctas"><a class="btn btn-orange" href="#catalogo">Ver catálogo de atacado</a><button type="button" class="btn btn-install-hero install-app-btn" data-install-app><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M4 21h16"/></svg>Baixar aplicativo</button><button type="button" class="btn btn-hero-ghost" id="heroRegisterBtn">Cadastre sua empresa e comece a comprar</button></div>
         <div class="hero-chips">
-          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h11v10H3zM14 10h4l3 3v4h-7z"/><circle cx="7" cy="19" r="1.6"/><circle cx="17" cy="19" r="1.6"/></svg>Entrega na sua empresa · R$ 30,00</span>
+          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h11v10H3zM14 10h4l3 3v4h-7z"/><circle cx="7" cy="19" r="1.6"/><circle cx="17" cy="19" r="1.6"/></svg>Entrega grátis na sua empresa</span>
           <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Até 3 dias úteis</span>
-          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18"/></svg>Pix, cartão ou em 14/30 dias</span>
+          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18"/></svg>Pix, cartão ou 14 dias (+20%) · 30 dias (+30%)</span>
           <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21V8l8-5 8 5v13"/><path d="M4 21h16M9.5 21v-5h5v5M9 10h.01M15 10h.01"/></svg>Cadastro com CNPJ ou CPF (MEI)</span>
         </div>
       </div>
@@ -1282,11 +1292,11 @@ html.pwa-installed .install-app-btn,html.pwa-installed .install-banner-wrap{disp
     </div>
     <div class="benefit">
       <span class="benefit-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></span>
-      <span><b>Entrega na sua empresa</b><small>Taxa fixa de R$ 30,00, em até 3 dias úteis após a confirmação do pedido.</small></span>
+      <span><b>Entrega grátis na sua empresa</b><small>Sem taxa de entrega, em até 3 dias úteis após a confirmação do pedido.</small></span>
     </div>
     <div class="benefit">
       <span class="benefit-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M7 15h4"/></svg></span>
-      <span><b>Pague no Pix, cartão ou em 14/30 dias</b><small>À vista sem juros, ou no prazo para a sua empresa, com juros já calculados.</small></span>
+      <span><b>Pague no Pix, cartão ou no prazo</b><small>À vista sem juros, ou 14 dias (+20%) / 30 dias (+30%) sobre o valor dos produtos. Entrega grátis.</small></span>
     </div>
     <div class="benefit">
       <span class="benefit-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.5L3 21l2.1-5.4A8.5 8.5 0 1 1 21 11.5z"/></svg></span>
@@ -1325,13 +1335,13 @@ html.pwa-installed .install-app-btn,html.pwa-installed .install-banner-wrap{disp
     <p>Da distribuidora direto para a sua empresa, sem intermediário e sem preço de varejo.</p>
     <div class="how-grid">
       <div class="how-step"><span class="n">1</span><b>Cadastre sua empresa</b><p>Com CNPJ — ou CPF, se você é MEI ou comerciante autônomo. O cadastro já deixa os dados de entrega prontos para os próximos pedidos.</p></div>
-      <div class="how-step"><span class="n">2</span><b>Monte o pedido no catálogo</b><p>Escolha os produtos em atacado para revenda ou abastecimento do seu comércio e confira o total, já com a entrega de R$ 30,00.</p></div>
-      <div class="how-step"><span class="n">3</span><b>Pague e receba na empresa</b><p>Pix com QR Code no valor exato, cartão na entrega ou prazo de 14/30 dias. Entregamos no endereço do seu comércio em até 3 dias úteis.</p></div>
+      <div class="how-step"><span class="n">2</span><b>Monte o pedido no catálogo</b><p>Escolha os produtos em atacado para revenda ou abastecimento do seu comércio e confira o total dos produtos, com entrega grátis na sua empresa.</p></div>
+      <div class="how-step"><span class="n">3</span><b>Pague e receba na empresa</b><p>Pix com QR Code no valor exato, cartão na entrega ou prazo de 14 dias (+20%) / 30 dias (+30%) sobre os produtos. Entrega grátis no endereço do seu comércio, em até 3 dias úteis.</p></div>
     </div>
     <div class="cta-banner">
       <div>
         <h2>Cadastre sua empresa e comece a comprar</h2>
-        <p>Venda exclusiva em atacado para empresas, comércios e MEI. Preço de atacado, entrega na sua empresa e pedido organizado pelo WhatsApp.</p>
+        <p>Venda exclusiva em atacado para empresas, comércios e MEI. Preço de atacado, entrega grátis na sua empresa e pedido organizado pelo WhatsApp.</p>
       </div>
       <div class="cta-actions">
         <button type="button" class="btn btn-orange" id="ctaRegisterBtn">Cadastrar minha empresa</button>
@@ -1351,9 +1361,9 @@ html.pwa-installed .install-app-btn,html.pwa-installed .install-banner-wrap{disp
           <h3>Condições do atacado</h3>
           <ul>
             <li>Preço de atacado para CNPJ e MEI</li>
-            <li>Entrega na sua empresa: R$ 30,00</li>
+            <li>Entrega grátis na sua empresa</li>
             <li>Prazo de até 3 dias úteis após a confirmação</li>
-            <li>Pix, cartão ou em 14/30 dias</li>
+            <li>Pix, cartão ou 14 dias (+20%) / 30 dias (+30%) sobre os produtos</li>
           </ul>
         </div>
         <div>
@@ -1560,10 +1570,28 @@ html.pwa-installed .install-app-btn,html.pwa-installed .install-banner-wrap{disp
             <span class="hint">Empresa com CNPJ, ou MEI/autônomo com CPF.</span>
             <span class="error">Informe um CPF ou CNPJ válido — vendemos para empresas, comércios e MEI.</span>
           </div>
-          <div class="field" data-efield="endereco">
-            <label for="ecEndereco">Endereço completo da empresa <span class="req">*</span></label>
-            <input type="text" id="ecEndereco" autocomplete="street-address" />
-            <span class="error">Informe o endereço completo da empresa.</span>
+          <div class="address-grid">
+            <div class="field" data-efield="rua">
+              <label for="ecEndereco">Endereço da empresa — rua / avenida <span class="req">*</span></label>
+              <input type="text" id="ecEndereco" autocomplete="street-address" placeholder="Ex.: Rua das Flores" />
+              <span class="error">Informe a rua / avenida da empresa.</span>
+            </div>
+            <div class="field" data-efield="numero">
+              <label for="ecNumero">Número <span class="req">*</span></label>
+              <input type="text" id="ecNumero" autocomplete="address-line2" placeholder="Ex.: 123 ou S/N" />
+              <span class="hint">Sem número? Escreva S/N.</span>
+              <span class="error">Informe o número do imóvel/empresa (ou S/N se não tiver número).</span>
+            </div>
+            <div class="field" data-efield="bairro">
+              <label for="ecBairro">Bairro <span class="req">*</span></label>
+              <input type="text" id="ecBairro" autocomplete="address-level3" placeholder="Ex.: Centro" />
+              <span class="error">Informe o bairro da empresa.</span>
+            </div>
+            <div class="field" data-efield="cidade">
+              <label for="ecCidade">Cidade <span class="req">*</span></label>
+              <input type="text" id="ecCidade" autocomplete="address-level2" placeholder="Ex.: Cachoeiras de Macacu" />
+              <span class="error">Informe a cidade da empresa.</span>
+            </div>
           </div>
           <div class="form-2col">
             <div class="field" data-efield="referencia">
@@ -1590,7 +1618,7 @@ html.pwa-installed .install-app-btn,html.pwa-installed .install-banner-wrap{disp
     <div id="tab-pagamentos" hidden>
       <div class="panel-card" style="max-width:560px">
         <h3>Pagamentos das empresas</h3>
-        <p style="color:var(--muted);font-size:.88rem;line-height:1.55;margin:-6px 0 16px">No Pix, a loja gera um <b>QR Code novo para cada pedido, já com o valor exato</b> (produtos + entrega de R$ 30,00), usando a chave, o recebedor e a cidade abaixo. A empresa paga primeiro, confirma na tela e só então envia o pedido pelo WhatsApp, com o comprovante. O link de pagamento (Mercado Pago, PagSeguro etc.) aparece como botão “Pagar com cartão”. Sem link, o cartão é cobrado na entrega, na maquininha.</p>
+        <p style="color:var(--muted);font-size:.88rem;line-height:1.55;margin:-6px 0 16px">No Pix, a loja gera um <b>QR Code novo para cada pedido, já com o valor exato</b> (só o valor dos produtos — a entrega é grátis), usando a chave, o recebedor e a cidade abaixo. A empresa paga primeiro, confirma na tela e só então envia o pedido pelo WhatsApp, com o comprovante. O link de pagamento (Mercado Pago, PagSeguro etc.) aparece como botão “Pagar com cartão”. Sem link, o cartão é cobrado na entrega, na maquininha.</p>
         <form id="settingsForm" novalidate>
           <div class="field">
             <label for="setPixKey">Chave Pix da loja</label>
@@ -1671,6 +1699,71 @@ html.pwa-installed .install-app-btn,html.pwa-installed .install-banner-wrap{disp
         <button type="button" class="btn btn-danger" id="accountLogoutBtn" style="margin-top:16px">Sair da conta da empresa</button>
       </div>
       <div class="panel-card">
+        <h3>Editar cadastro da empresa</h3>
+        <p style="color:var(--muted);font-size:.88rem;line-height:1.55;margin:-6px 0 14px">Confira o endereço completo da empresa — rua, número, bairro e cidade — para a entrega chegar certinho. O e-mail de login não muda por esta tela.</p>
+        <div class="form-alert" id="accountEditAlert" role="alert"></div>
+        <form id="accountEditForm" novalidate>
+          <div class="field" data-mfield="empresa">
+            <label for="aeEmpresa">Nome da empresa (razão social ou nome fantasia) <span class="req">*</span></label>
+            <input type="text" id="aeEmpresa" autocomplete="organization" placeholder="Ex.: Mercado Bom Preço LTDA" />
+            <span class="error">Informe o nome da empresa.</span>
+          </div>
+          <div class="field" data-mfield="responsavel">
+            <label for="aeResponsavel">Nome do responsável <span class="req">*</span></label>
+            <input type="text" id="aeResponsavel" autocomplete="name" placeholder="Ex.: Maria da Silva" />
+            <span class="error">Informe o nome completo do responsável.</span>
+          </div>
+          <div class="form-2col">
+            <div class="field" data-mfield="telefone">
+              <label for="aeTelefone">Telefone / WhatsApp comercial <span class="req">*</span></label>
+              <input type="tel" id="aeTelefone" autocomplete="tel" inputmode="tel" placeholder="(21) 99999-9999" />
+              <span class="error">Informe um telefone válido com DDD.</span>
+            </div>
+            <div class="field" data-mfield="documento">
+              <label for="aeDocumento">CPF ou CNPJ <span class="req">*</span></label>
+              <input type="text" id="aeDocumento" inputmode="numeric" placeholder="000.000.000-00 ou 00.000.000/0000-00" />
+              <span class="error">Informe um CPF ou CNPJ válido — vendemos para empresas, comércios e MEI.</span>
+            </div>
+          </div>
+          <div class="address-grid">
+            <div class="field" data-mfield="rua">
+              <label for="aeEndereco">Endereço da empresa — rua / avenida <span class="req">*</span></label>
+              <input type="text" id="aeEndereco" autocomplete="street-address" placeholder="Ex.: Rua das Flores" />
+              <span class="error">Informe a rua / avenida da empresa.</span>
+            </div>
+            <div class="field" data-mfield="numero">
+              <label for="aeNumero">Número <span class="req">*</span></label>
+              <input type="text" id="aeNumero" autocomplete="address-line2" placeholder="Ex.: 123 ou S/N" />
+              <span class="hint">Sem número? Escreva S/N.</span>
+              <span class="error">Informe o número do imóvel/empresa (ou S/N se não tiver número).</span>
+            </div>
+            <div class="field" data-mfield="bairro">
+              <label for="aeBairro">Bairro <span class="req">*</span></label>
+              <input type="text" id="aeBairro" autocomplete="address-level3" placeholder="Ex.: Centro" />
+              <span class="error">Informe o bairro da empresa.</span>
+            </div>
+            <div class="field" data-mfield="cidade">
+              <label for="aeCidade">Cidade <span class="req">*</span></label>
+              <input type="text" id="aeCidade" autocomplete="address-level2" placeholder="Ex.: Cachoeiras de Macacu" />
+              <span class="error">Informe a cidade da empresa.</span>
+            </div>
+          </div>
+          <div class="form-2col">
+            <div class="field" data-mfield="referencia">
+              <label for="aeReferencia">Ponto de referência <span class="req">*</span></label>
+              <input type="text" id="aeReferencia" placeholder="Ex.: Ao lado da farmácia" />
+              <span class="error">Informe um ponto de referência.</span>
+            </div>
+            <div class="field" data-mfield="cep">
+              <label for="aeCep">CEP <span class="req">*</span></label>
+              <input type="text" id="aeCep" autocomplete="postal-code" inputmode="numeric" placeholder="00000-000" />
+              <span class="error">Informe um CEP válido (8 dígitos).</span>
+            </div>
+          </div>
+          <button type="submit" class="btn btn-green">Salvar cadastro da empresa</button>
+        </form>
+      </div>
+      <div class="panel-card">
         <h3>Trocar senha</h3>
         <form id="accountPasswordForm" novalidate>
           <div class="field" data-afield="atual">
@@ -1738,10 +1831,28 @@ html.pwa-installed .install-app-btn,html.pwa-installed .install-banner-wrap{disp
         <input type="text" id="ckResponsavel" autocomplete="name" placeholder="Ex.: Maria da Silva" />
         <span class="error">Informe o nome completo do responsável.</span>
       </div>
-      <div class="field" data-field="endereco">
-        <label for="ckEndereco">Endereço completo da empresa <span class="req">*</span></label>
-        <input type="text" id="ckEndereco" autocomplete="street-address" placeholder="Rua, número, bairro, cidade" />
-        <span class="error">Informe o endereço completo da empresa para entrega.</span>
+      <div class="address-grid">
+        <div class="field" data-field="rua">
+          <label for="ckEndereco">Endereço da empresa — rua / avenida <span class="req">*</span></label>
+          <input type="text" id="ckEndereco" autocomplete="street-address" placeholder="Ex.: Rua das Flores" />
+          <span class="error">Informe a rua / avenida da empresa.</span>
+        </div>
+        <div class="field" data-field="numero">
+          <label for="ckNumero">Número <span class="req">*</span></label>
+          <input type="text" id="ckNumero" autocomplete="address-line2" placeholder="Ex.: 123 ou S/N" />
+          <span class="hint">Sem número? Escreva S/N.</span>
+          <span class="error">Informe o número do imóvel/empresa (ou S/N se não tiver número).</span>
+        </div>
+        <div class="field" data-field="bairro">
+          <label for="ckBairro">Bairro <span class="req">*</span></label>
+          <input type="text" id="ckBairro" autocomplete="address-level3" placeholder="Ex.: Centro" />
+          <span class="error">Informe o bairro da empresa.</span>
+        </div>
+        <div class="field" data-field="cidade">
+          <label for="ckCidade">Cidade <span class="req">*</span></label>
+          <input type="text" id="ckCidade" autocomplete="address-level2" placeholder="Ex.: Cachoeiras de Macacu" />
+          <span class="error">Informe a cidade da empresa.</span>
+        </div>
       </div>
       <div class="field" data-field="referencia">
         <label for="ckReferencia">Ponto de referência <span class="req">*</span></label>
@@ -1780,7 +1891,7 @@ html.pwa-installed .install-app-btn,html.pwa-installed .install-banner-wrap{disp
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.5L3 21l2.1-5.4A8.5 8.5 0 1 1 21 11.5z"/></svg>
       <span id="checkoutBtnLabel">Finalizar e enviar pedido pelo WhatsApp</span>
     </button>
-    <small id="checkoutFootNote">Entrega de R$ 30,00 já incluída no total · prazo de até 3 dias úteis</small>
+    <small id="checkoutFootNote">Entrega grátis na sua empresa · prazo de até 3 dias úteis</small>
   </div>
 </aside>
 
@@ -1789,7 +1900,7 @@ html.pwa-installed .install-app-btn,html.pwa-installed .install-banner-wrap{disp
   <div class="success-card">
     <span class="success-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>
     <h2 id="successTitle">Pedido da empresa registrado!</h2>
-    <p class="delivery-line">O pedido da sua empresa foi registrado e <b>será entregue no endereço do comércio em 3 dias úteis</b>.</p>
+    <p class="delivery-line">O pedido da sua empresa foi registrado e <b>será entregue no endereço do comércio em 3 dias úteis, com entrega grátis</b>.</p>
     <div class="order-box" id="successOrderBox"></div>
     <div id="successPix" hidden></div>
     <a class="btn btn-wa success-wa" id="successWhatsBtn" href="#" target="_blank" rel="noopener">
@@ -1864,10 +1975,28 @@ html.pwa-installed .install-app-btn,html.pwa-installed .install-banner-wrap{disp
         <span class="hint">Empresa com CNPJ, ou MEI/autônomo com CPF.</span>
         <span class="error">Informe um CPF ou CNPJ válido — vendemos para empresas, comércios e MEI.</span>
       </div>
-      <div class="field" data-rfield="endereco">
-        <label for="rgEndereco">Endereço completo da empresa <span class="req">*</span></label>
-        <input type="text" id="rgEndereco" autocomplete="street-address" placeholder="Rua, número, bairro, cidade" />
-        <span class="error">Informe o endereço completo da empresa para entrega.</span>
+      <div class="address-grid">
+        <div class="field" data-rfield="rua">
+          <label for="rgEndereco">Endereço da empresa — rua / avenida <span class="req">*</span></label>
+          <input type="text" id="rgEndereco" autocomplete="street-address" placeholder="Ex.: Rua das Flores" />
+          <span class="error">Informe a rua / avenida da empresa.</span>
+        </div>
+        <div class="field" data-rfield="numero">
+          <label for="rgNumero">Número <span class="req">*</span></label>
+          <input type="text" id="rgNumero" autocomplete="address-line2" placeholder="Ex.: 123 ou S/N" />
+          <span class="hint">Sem número? Escreva S/N.</span>
+          <span class="error">Informe o número do imóvel/empresa (ou S/N se não tiver número).</span>
+        </div>
+        <div class="field" data-rfield="bairro">
+          <label for="rgBairro">Bairro <span class="req">*</span></label>
+          <input type="text" id="rgBairro" autocomplete="address-level3" placeholder="Ex.: Centro" />
+          <span class="error">Informe o bairro da empresa.</span>
+        </div>
+        <div class="field" data-rfield="cidade">
+          <label for="rgCidade">Cidade <span class="req">*</span></label>
+          <input type="text" id="rgCidade" autocomplete="address-level2" placeholder="Ex.: Cachoeiras de Macacu" />
+          <span class="error">Informe a cidade da empresa.</span>
+        </div>
       </div>
       <div class="form-2col">
         <div class="field" data-rfield="referencia">
@@ -1996,7 +2125,8 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
 (function(){
 "use strict";
 var WHATS_NUMBER = "5521999212228";
-var DELIVERY_FEE = 30;
+/* Entrega grátis: sem taxa de entrega. O único acréscimo é a porcentagem
+   do prazo (14 dias +20%, 30 dias +30%), sobre o valor dos produtos. */
 var PAYMENT_OPTIONS = [
   { key:"pix", label:"Pix à vista", days:0, rate:0, tag:"sem juros", tagFree:true,
     desc:"Pague primeiro pelo QR Code já com o valor exato do pedido; depois confirme e envie o pedido com o comprovante." },
@@ -2004,10 +2134,10 @@ var PAYMENT_OPTIONS = [
     desc:"Cartão na entrega, na maquininha. Não pedimos o número do cartão neste site." },
   { key:"debito", label:"Cartão de débito à vista", days:0, rate:0, tag:"sem juros", tagFree:true,
     desc:"Cartão na entrega, na maquininha. Não pedimos o número do cartão neste site." },
-  { key:"14dias", label:"Pagar em 14 dias", days:14, rate:0.20, tag:"+20% de juros", tagFree:false,
-    desc:"Pagar no prazo: vencimento em 14 dias, com juros de 20% sobre o total." },
-  { key:"30dias", label:"Pagar em 30 dias", days:30, rate:0.30, tag:"+30% de juros", tagFree:false,
-    desc:"Pagar no prazo: vencimento em 30 dias, com juros de 30% sobre o total." }
+  { key:"14dias", label:"Pagar em 14 dias (+20%)", days:14, rate:0.20, tag:"só a porcentagem", tagFree:false,
+    desc:"Vencimento em 14 dias. Só a porcentagem: +20% sobre o valor dos produtos (entrega grátis)." },
+  { key:"30dias", label:"Pagar em 30 dias (+30%)", days:30, rate:0.30, tag:"só a porcentagem", tagFree:false,
+    desc:"Vencimento em 30 dias. Só a porcentagem: +30% sobre o valor dos produtos (entrega grátis)." }
 ];
 /* Servidor da loja (Supabase): produtos, fotos, contas, pedidos e
    configurações sincronizados entre todos os aparelhos.
@@ -2181,6 +2311,62 @@ function splitCompanyName(nome){
   if(m) return { empresa: m[1].trim(), responsavel: m[2].trim() };
   return { empresa: raw, responsavel: "" };
 }
+/* Endereço completo salvo no campo existente do servidor (perfis.endereco /
+   pedidos.endereco), no formato: "Rua X, nº 123, Bairro, Cidade".
+   Cadastros antigos em texto livre são separados de volta nos campos
+   rua/número/bairro/cidade ao editar; o que não der para separar fica
+   em branco para a empresa completar (a validação exige os quatro). */
+function normalizeNumero(v){
+  var s = String(v || "").trim();
+  if(/^(s\/?n|sem\s+n[úu]mero)$/i.test(s)) return "S/N";
+  return s.replace(/^n[º°o.]\s*/i, "").trim();
+}
+function validNumero(v){
+  var s = normalizeNumero(v);
+  return s === "S/N" || /\d/.test(s);
+}
+function combineAddress(rua, numero, bairro, cidade){
+  var parts = [];
+  if(String(rua || "").trim()) parts.push(String(rua).trim().replace(/,\s*$/, ""));
+  if(normalizeNumero(numero)) parts.push("nº " + normalizeNumero(numero));
+  if(String(bairro || "").trim()) parts.push(String(bairro).trim());
+  if(String(cidade || "").trim()) parts.push(String(cidade).trim());
+  return parts.join(", ");
+}
+function splitAddress(endereco){
+  var raw = String(endereco || "").trim().replace(/\s+/g, " ");
+  var out = { rua:"", numero:"", bairro:"", cidade:"" };
+  if(!raw) return out;
+  var m = raw.match(/^(.*?)[,\s]+n[º°o]\.\s*[:.]?\s*([^,;]+?)(?:\s*[,;]\s*(.*))?$/i)
+    || raw.match(/^(.*?)[,\s]+n[º°o]\s*[:.]?\s*([^,;]+?)(?:\s*[,;]\s*(.*))?$/i)
+    || raw.match(/^(.*?),\s*n[úu]mero\s*[:.]?\s*([^,;]+?)(?:\s*[,;]\s*(.*))?$/i);
+  if(m){
+    out.rua = m[1].replace(/,\s*$/, "").trim();
+    out.numero = normalizeNumero(m[2]);
+    var rest = String(m[3] || "").split(/\s*[,;]\s*/).filter(Boolean);
+    if(rest.length){ out.bairro = rest[0]; out.cidade = rest.slice(1).join(", "); }
+    return out;
+  }
+  var parts = raw.split(/\s*[,;]\s*/).filter(Boolean);
+  if(parts.length === 1 && /\s-\s/.test(raw)) parts = raw.split(/\s+-\s+/).filter(Boolean);
+  if(parts.length >= 2 && (/^s\/?n$/i.test(parts[1]) || /^\d/.test(parts[1]))){
+    out.rua = parts[0];
+    out.numero = normalizeNumero(parts[1]);
+    out.bairro = parts[2] || "";
+    out.cidade = parts.slice(3).join(", ");
+    return out;
+  }
+  if(parts.length >= 4){
+    out.rua = parts.slice(0, -2).join(", ");
+    out.bairro = parts[parts.length - 2];
+    out.cidade = parts[parts.length - 1];
+    return out;
+  }
+  if(parts.length === 3){ out.rua = parts[0]; out.bairro = parts[1]; out.cidade = parts[2]; return out; }
+  if(parts.length === 2){ out.rua = parts[0]; out.bairro = parts[1]; return out; }
+  out.rua = raw;
+  return out;
+}
 function formatDocument(v){
   var d = String(v || "").replace(/\D/g, "");
   if(d.length === 11) return d.slice(0,3) + "." + d.slice(3,6) + "." + d.slice(6,9) + "-" + d.slice(9);
@@ -2190,11 +2376,14 @@ function formatDocument(v){
 function mapProfile(row){
   if(!row) return null;
   var parts = splitCompanyName(row.nome || "");
+  var addr = splitAddress(row.endereco || "");
   return {
     id: row.id, nome: row.nome || "", empresa: parts.empresa, responsavel: parts.responsavel,
     email: String(row.email || "").toLowerCase(),
     telefone: row.telefone || "", documento: row.documento || "",
-    endereco: row.endereco || "", referencia: row.referencia || "", cep: row.cep || "",
+    endereco: row.endereco || "", rua: addr.rua, numero: addr.numero,
+    bairro: addr.bairro, cidade: addr.cidade,
+    referencia: row.referencia || "", cep: row.cep || "",
     criadoEm: row.criado_em || row.created_at || "",
     atualizadoEm: row.atualizado_em || row.updated_at || ""
   };
@@ -2226,11 +2415,14 @@ function mapOrder(row){
     customerId: row.cliente_id || "",
     customer: (function(){
       var parts = splitCompanyName(row.cliente_nome || "");
+      var addr = splitAddress(row.endereco || "");
       return {
       nome: row.cliente_nome || "", empresa: parts.empresa, responsavel: parts.responsavel,
       email: row.cliente_email || "",
       telefone: row.telefone || "", documento: row.documento || "",
-      endereco: row.endereco || "", referencia: row.referencia || "", cep: row.cep || ""
+      endereco: row.endereco || "", rua: addr.rua, numero: addr.numero,
+      bairro: addr.bairro, cidade: addr.cidade,
+      referencia: row.referencia || "", cep: row.cep || ""
       };
     })(),
     items: Array.isArray(row.itens) ? row.itens : [],
@@ -2420,10 +2612,14 @@ function paymentOption(){
 }
 function totals(){
   var sub = subtotal();
-  var base = sub > 0 ? sub + DELIVERY_FEE : 0;
   var opt = paymentOption();
-  var interest = base * opt.rate;
-  return { subtotal:sub, delivery:sub > 0 ? DELIVERY_FEE : 0, base:base, interest:interest, total:base + interest, option:opt };
+  /* Entrega grátis: base é só os produtos; o prazo soma só a porcentagem */
+  var interest = sub * opt.rate;
+  return { subtotal:sub, delivery:0, base:sub, interest:interest, total:sub + interest, option:opt };
+}
+function deliveryLabel(v){
+  /* Pedidos antigos mostram a entrega cobrada na época; novos, grátis */
+  return Number(v || 0) > 0 ? money(v) : "Grátis";
 }
 var toastTimer = null;
 function toast(msg){
@@ -2566,7 +2762,7 @@ function renderCartBadge(){
   var drawerOpen = $("cartDrawer").classList.contains("open");
   var inAdmin = !$("adminView").hidden || !$("accountView").hidden;
   fc.hidden = !(n > 0 && !drawerOpen && !inAdmin);
-  $("floatCartItems").textContent = n + (n === 1 ? " item" : " itens") + " · entrega " + money(DELIVERY_FEE);
+  $("floatCartItems").textContent = n + (n === 1 ? " item" : " itens") + " · entrega grátis";
   $("floatCartTotal").textContent = money(t.base);
 }
 
@@ -2629,7 +2825,7 @@ function paymentLabelFor(opt){
   if(opt.key === "pix") return "Pix à vista (sem juros)";
   if(opt.key === "credito") return "Cartão de crédito à vista — na entrega (maquininha)" + (settings.cardLink ? " ou pelo link de pagamento" : "");
   if(opt.key === "debito") return "Cartão de débito à vista — na entrega (maquininha)" + (settings.cardLink ? " ou pelo link de pagamento" : "");
-  return opt.label + " (+ " + Math.round(opt.rate*100) + "% de juros)";
+  return opt.label; /* já traz a porcentagem: "Pagar em 14 dias (+20%)" */
 }
 /* Pix BR Code (EMV) com CRC16 — gerado no navegador, com o valor exato do pedido */
 function pixField(id, value){
@@ -2689,7 +2885,7 @@ function pixSignature(t){
 function pixAmountAlertHtml(amount){
   return '<div class="pix-amount-alert"><small>Valor já incluído no QR Code</small>'
     + '<strong>' + money(amount) + '</strong>'
-    + '<span>Produtos + entrega de ' + money(DELIVERY_FEE) + ', sem juros</span>'
+    + '<span>Só os produtos — entrega grátis, sem juros</span>'
     + '<p>Confira no app do banco: o valor já vem preenchido. Não precisa digitar nada.</p></div>';
 }
 function pixQrSvg(payload){
@@ -2723,7 +2919,7 @@ function renderPayExtra(t){
   if(!box) return;
   if(paymentKey === "pix"){
     box.innerHTML = '<div class="pay-extra"><h4>Pague o Pix antes de enviar o pedido</h4>'
-      + '<p>O QR Code é gerado <b>já com o valor exato</b> (produtos + entrega de ' + money(DELIVERY_FEE) + ', sem juros'
+      + '<p>O QR Code é gerado <b>já com o valor exato</b> (só os produtos, entrega grátis, sem juros'
       + (t.total > 0 ? ': <b>' + money(t.total) + '</b>' : '') + '). '
       + 'Confira os itens e os dados da empresa: o QR Code aparece no passo <b>4</b>, '
       + 'você paga, confirma o pagamento e só então o botão de enviar pelo WhatsApp é liberado.</p></div>';
@@ -2742,7 +2938,7 @@ function renderPayExtra(t){
     return;
   }
   box.innerHTML = '<div class="pay-extra"><h4>Pagar no prazo: ' + money(t.total) + '</h4>'
-    + '<p>Vencimento em <b>' + t.option.days + ' dias</b>, já com juros de <b>' + money(t.interest) + '</b> incluídos no total. A loja confirma as condições no WhatsApp.</p></div>';
+    + '<p>Vencimento em <b>' + t.option.days + ' dias</b>. Só a porcentagem: <b>+' + Math.round(t.option.rate*100) + '%</b> sobre os produtos = juros de <b>' + money(t.interest) + '</b>, já incluídos no total. Entrega grátis. A loja confirma as condições no WhatsApp.</p></div>';
 }
 /* ---------- Passo do Pix: pagar antes de enviar ---------- */
 function resetPixState(){
@@ -2805,8 +3001,8 @@ function renderPixStep(){
   if(!cartEntries().length || demoMode){
     if(!cartEntries().length) resetPixState();
     box.innerHTML = head + '<div class="pay-extra"><h4>Pix com o valor do pedido</h4>'
-      + '<p>Adicione produtos ao carrinho: o QR Code Pix aparece aqui já com o total (produtos + entrega de '
-      + money(DELIVERY_FEE) + '), para a empresa pagar antes de enviar o pedido pelo WhatsApp.</p></div>';
+      + '<p>Adicione produtos ao carrinho: o QR Code Pix aparece aqui já com o total dos produtos (entrega grátis), '
+      + 'para a empresa pagar antes de enviar o pedido pelo WhatsApp.</p></div>';
     updateCheckoutButton();
     return;
   }
@@ -2906,16 +3102,16 @@ function renderSummary(){
   var t = totals();
   var rows = ''
     + '<div class="summary-row"><span>Subtotal dos produtos</span><b>'+money(t.subtotal)+'</b></div>'
-    + '<div class="summary-row"><span>Entrega</span><b>'+money(t.delivery)+'</b></div>';
+    + '<div class="summary-row"><span>Entrega</span><b>Grátis</b></div>';
   if(t.option.rate > 0){
-    rows += '<div class="summary-row"><span>Juros ('+esc(t.option.label.toLowerCase())+' · +'+Math.round(t.option.rate*100)+'%)</span><b>'+money(t.interest)+'</b></div>';
+    rows += '<div class="summary-row"><span>Juros (+'+Math.round(t.option.rate*100)+'% sobre os produtos)</span><b>'+money(t.interest)+'</b></div>';
   }
   rows += '<div class="summary-row"><span>Forma de pagamento</span><b>'+esc(paymentLabelFor(t.option))+'</b></div>';
   rows += '<div class="summary-row grand"><span>Total final</span><b>'+money(t.total)+'</b></div>';
   $("summaryBox").innerHTML = rows;
   $("checkoutFootNote").textContent = t.subtotal > 0
-    ? "Total de " + money(t.total) + " (" + t.option.label.toLowerCase() + ") · entrega de " + money(DELIVERY_FEE) + " já incluída · prazo de até 3 dias úteis"
-    : "Entrega de R$ 30,00 já incluída no total · prazo de até 3 dias úteis";
+    ? "Total de " + money(t.total) + " (" + t.option.label.toLowerCase() + ") · entrega grátis · prazo de até 3 dias úteis"
+    : "Entrega grátis na sua empresa · prazo de até 3 dias úteis";
 }
 function openCart(){
   /* Sem login não fecha pedido: tocar no carrinho com itens abre
@@ -2987,7 +3183,11 @@ function checkoutData(){
     empresa: empresa,
     responsavel: responsavel,
     nome: combineCompanyName(empresa, responsavel),
-    endereco: $("ckEndereco").value.trim(),
+    rua: $("ckEndereco").value.trim(),
+    numero: normalizeNumero($("ckNumero").value),
+    bairro: $("ckBairro").value.trim(),
+    cidade: $("ckCidade").value.trim(),
+    endereco: combineAddress($("ckEndereco").value, $("ckNumero").value, $("ckBairro").value, $("ckCidade").value),
     referencia: $("ckReferencia").value.trim(),
     telefone: $("ckTelefone").value.trim(),
     cep: $("ckCep").value.trim(),
@@ -2997,9 +3197,26 @@ function checkoutData(){
 }
 function customerDataErrors(d){
   var errors = {};
+  /* Cadastro antigo só com o endereço em texto livre: separa nos campos */
+  if(!d.rua && d.endereco){
+    var parsed = splitAddress(d.endereco);
+    d.rua = parsed.rua;
+    if(!d.numero) d.numero = parsed.numero;
+    if(!d.bairro) d.bairro = parsed.bairro;
+    if(!d.cidade) d.cidade = parsed.cidade;
+  }
+  d.rua = String(d.rua || "").trim();
+  d.numero = normalizeNumero(d.numero);
+  d.bairro = String(d.bairro || "").trim();
+  d.cidade = String(d.cidade || "").trim();
   if(!d.empresa || d.empresa.length < 3) errors.empresa = true;
   if(!d.responsavel || d.responsavel.length < 3 || d.responsavel.indexOf(" ") === -1) errors.responsavel = true;
-  if(d.endereco.length < 8) errors.endereco = true;
+  if(d.rua.length < 3) errors.rua = true;
+  if(!validNumero(d.numero) || d.numero.length > 30) errors.numero = true;
+  if(d.bairro.length < 2) errors.bairro = true;
+  if(d.cidade.length < 2) errors.cidade = true;
+  if(!errors.rua && !errors.numero && !errors.bairro && !errors.cidade)
+    d.endereco = combineAddress(d.rua, d.numero, d.bairro, d.cidade);
   if(d.referencia.length < 3) errors.referencia = true;
   var tel = onlyDigits(d.telefone);
   if(!(tel.length === 10 || tel.length === 11)) errors.telefone = true;
@@ -3036,7 +3253,7 @@ function buildWhatsMessage(order){
   });
   lines.push("");
   lines.push("Subtotal: " + money(order.subtotal));
-  lines.push("Entrega: " + money(order.delivery));
+  lines.push("Entrega: " + deliveryLabel(order.delivery));
   lines.push("*Pagamento:* " + order.paymentLabel);
   if(order.paymentKey === "pix"){
     lines.push("*Pix pago antes do envio (declarado pela empresa): " + money(order.total) + "*");
@@ -3044,7 +3261,11 @@ function buildWhatsMessage(order){
     lines.push("Chave Pix da loja: " + (settings.pixKey || FIXED_PIX_KEY) + (settings.pixName ? " (" + settings.pixName + ")" : ""));
     lines.push("Vou enviar o comprovante do Pix por aqui para a loja conferir.");
   }
-  if(order.interest > 0) lines.push("Juros: " + money(order.interest));
+  if(order.interest > 0){
+    var waOpt = null;
+    PAYMENT_OPTIONS.forEach(function(o){ if(o.key === order.paymentKey) waOpt = o; });
+    lines.push("Juros" + (waOpt && waOpt.rate ? " (+" + Math.round(waOpt.rate*100) + "% sobre os produtos)" : "") + ": " + money(order.interest));
+  }
   lines.push("*TOTAL FINAL: " + money(order.total) + "*");
   lines.push("");
   lines.push("*Dados da empresa:*");
@@ -3052,12 +3273,15 @@ function buildWhatsMessage(order){
   lines.push("CPF/CNPJ: " + formatDocument(order.customer.documento));
   if(order.customer.responsavel) lines.push("Responsável: " + order.customer.responsavel);
   lines.push("Endereço da empresa: " + order.customer.endereco);
+  var waAddr = splitAddress(order.customer.endereco);
+  if(order.customer.bairro || waAddr.bairro) lines.push("Bairro: " + (order.customer.bairro || waAddr.bairro));
+  if(order.customer.cidade || waAddr.cidade) lines.push("Cidade: " + (order.customer.cidade || waAddr.cidade));
   lines.push("Ponto de referência: " + order.customer.referencia);
   lines.push("CEP: " + order.customer.cep);
   lines.push("Telefone/WhatsApp comercial: " + order.customer.telefone);
   lines.push("E-mail da empresa: " + order.customer.email);
   lines.push("");
-  lines.push("Entrega no endereço da empresa em até 3 dias úteis.");
+  lines.push("Entrega grátis no endereço da empresa em até 3 dias úteis.");
   return lines.join("\n");
 }
 function finalizeOrder(){
@@ -3082,7 +3306,8 @@ function finalizeOrder(){
   var v = validateCheckout();
   if(!v.ok){
     var missing = [];
-    var labels = { empresa:"nome da empresa", responsavel:"nome do responsável", endereco:"endereço completo da empresa",
+    var labels = { empresa:"nome da empresa", responsavel:"nome do responsável", rua:"rua / avenida da empresa",
+      numero:"número do imóvel/empresa (ou S/N)", bairro:"bairro", cidade:"cidade",
       referencia:"ponto de referência", telefone:"telefone/WhatsApp comercial válido", cep:"CEP válido",
       documento:"CPF ou CNPJ válido (empresas, comércios e MEI)", email:"e-mail válido" };
     Object.keys(v.errors).forEach(function(k){ missing.push(labels[k]); });
@@ -3130,6 +3355,10 @@ function finalizeOrder(){
     currentCustomer.telefone = v.data.telefone;
     currentCustomer.documento = v.data.documento;
     currentCustomer.endereco = v.data.endereco;
+    currentCustomer.rua = v.data.rua;
+    currentCustomer.numero = v.data.numero;
+    currentCustomer.bairro = v.data.bairro;
+    currentCustomer.cidade = v.data.cidade;
     currentCustomer.referencia = v.data.referencia;
     currentCustomer.cep = v.data.cep;
     renderAccountUI();
@@ -3210,8 +3439,9 @@ function showSuccess(order, waUrl){
     + '<li><span>Empresa</span><b>'+esc(oc.empresa || oc.nome || "")+'</b></li>'
     + '<li><span>CPF/CNPJ</span><b>'+esc(formatDocument(oc.documento || ""))+'</b></li>'
     + (oc.responsavel ? '<li><span>Responsável</span><b>'+esc(oc.responsavel)+'</b></li>' : '')
+    + (oc.endereco ? '<li><span>Endereço da empresa</span><b style="text-align:right">'+esc(oc.endereco)+'</b></li>' : '')
     + itemsHtml
-    + '<li><span>Entrega</span><b>'+money(order.delivery)+'</b></li>'
+    + '<li><span>Entrega</span><b>'+deliveryLabel(order.delivery)+'</b></li>'
     + (order.interest > 0 ? '<li><span>Juros</span><b>'+money(order.interest)+'</b></li>' : '')
     + '<li><span>Pagamento</span><b>'+esc(order.paymentLabel)+'</b></li>'
     + '</ul>'
@@ -3306,15 +3536,25 @@ function renderAccountUI(){
 }
 function fillCheckoutFromCustomer(force){
   if(!currentCustomer) return;
-  var map = { ckEmpresa:"empresa", ckResponsavel:"responsavel", ckEndereco:"endereco", ckReferencia:"referencia",
+  var map = { ckEmpresa:"empresa", ckResponsavel:"responsavel", ckReferencia:"referencia",
     ckTelefone:"telefone", ckCep:"cep", ckDocumento:"documento", ckEmail:"email" };
   Object.keys(map).forEach(function(id){
     var input = $(id);
     if(input && (force || !input.value.trim())) input.value = currentCustomer[map[id]] || "";
   });
+  var addr = splitAddress(currentCustomer.endereco);
+  if(currentCustomer.rua) addr.rua = currentCustomer.rua;
+  if(currentCustomer.numero) addr.numero = currentCustomer.numero;
+  if(currentCustomer.bairro) addr.bairro = currentCustomer.bairro;
+  if(currentCustomer.cidade) addr.cidade = currentCustomer.cidade;
+  [["ckEndereco", addr.rua], ["ckNumero", addr.numero], ["ckBairro", addr.bairro], ["ckCidade", addr.cidade]]
+    .forEach(function(pair){
+      var input = $(pair[0]);
+      if(input && (force || !input.value.trim())) input.value = pair[1] || "";
+    });
 }
 function clearCheckoutFields(){
-  ["ckEmpresa","ckResponsavel","ckEndereco","ckReferencia","ckTelefone","ckCep","ckDocumento","ckEmail"].forEach(function(id){
+  ["ckEmpresa","ckResponsavel","ckEndereco","ckNumero","ckBairro","ckCidade","ckReferencia","ckTelefone","ckCep","ckDocumento","ckEmail"].forEach(function(id){
     var input = $(id);
     if(input) input.value = "";
   });
@@ -3415,7 +3655,11 @@ function handleRegister(ev){
     email: $("rgEmail").value.trim().toLowerCase(),
     telefone: $("rgTelefone").value.trim(),
     documento: $("rgDocumento").value.trim(),
-    endereco: $("rgEndereco").value.trim(),
+    rua: $("rgEndereco").value.trim(),
+    numero: normalizeNumero($("rgNumero").value),
+    bairro: $("rgBairro").value.trim(),
+    cidade: $("rgCidade").value.trim(),
+    endereco: combineAddress($("rgEndereco").value, $("rgNumero").value, $("rgBairro").value, $("rgCidade").value),
     referencia: $("rgReferencia").value.trim(),
     cep: $("rgCep").value.trim()
   };
@@ -3533,6 +3777,7 @@ function renderAccount(){
   $("accountSubtitle").textContent = (currentCustomer.empresa || currentCustomer.nome || "Sua empresa")
     + (currentCustomer.responsavel ? " · responsável: " + currentCustomer.responsavel : "")
     + " — dados e pedidos do seu comércio na Peça & Leve.";
+  var addr = splitAddress(currentCustomer.endereco);
   var rows = [
     ["Nome da empresa", currentCustomer.empresa || currentCustomer.nome],
     ["Responsável", currentCustomer.responsavel || "—"],
@@ -3540,12 +3785,16 @@ function renderAccount(){
     ["E-mail da empresa", currentCustomer.email],
     ["Telefone / WhatsApp comercial", currentCustomer.telefone],
     ["Endereço completo da empresa", currentCustomer.endereco],
+    ["Número", currentCustomer.numero || addr.numero || "—"],
+    ["Bairro", currentCustomer.bairro || addr.bairro || "—"],
+    ["Cidade", currentCustomer.cidade || addr.cidade || "—"],
     ["Ponto de referência", currentCustomer.referencia],
     ["CEP", currentCustomer.cep]
   ];
   $("accountData").innerHTML = rows.map(function(r){
     return "<div><dt>" + esc(r[0]) + "</dt><dd>" + esc(r[1]) + "</dd></div>";
   }).join("");
+  fillAccountEditForm(false);
   var mine = customerOrders();
   var box = $("accountOrderList");
   if(!mine.length){
@@ -3561,7 +3810,7 @@ function renderAccount(){
       + '<span class="badge badge-' + esc(o.status) + '">' + esc(STATUS_LABELS[o.status] || o.status) + '</span>'
       + '<small>' + esc(o.dateLabel || "") + ' · entrega em até 3 dias úteis</small></div></div>'
       + '<ul class="order-items">' + items
-      + '<li><span>Entrega</span><b>' + money(o.delivery) + '</b></li>'
+      + '<li><span>Entrega</span><b>' + deliveryLabel(o.delivery) + '</b></li>'
       + (o.interest > 0 ? '<li><span>Juros</span><b>' + money(o.interest) + '</b></li>' : '')
       + '</ul>'
       + '<div class="order-meta"><b>Empresa:</b> ' + esc(o.customer ? (o.customer.empresa || o.customer.nome) : "")
@@ -3572,6 +3821,87 @@ function renderAccount(){
       + '<div class="order-total-line"><span>Total final</span><b>' + money(o.total) + '</b></div>'
       + '</article>';
   }).join("");
+}
+var accountEditFilledKey = "";
+function fillAccountEditForm(force){
+  if(!currentCustomer || !$("accountEditForm")) return;
+  var form = $("accountEditForm");
+  var key = [currentCustomer.id, currentCustomer.empresa, currentCustomer.responsavel,
+    currentCustomer.telefone, currentCustomer.documento, currentCustomer.endereco,
+    currentCustomer.referencia, currentCustomer.cep].join("|");
+  if(!force && (key === accountEditFilledKey || form.contains(document.activeElement))) return;
+  accountEditFilledKey = key;
+  var addr = splitAddress(currentCustomer.endereco);
+  if(currentCustomer.rua) addr.rua = currentCustomer.rua;
+  if(currentCustomer.numero) addr.numero = currentCustomer.numero;
+  if(currentCustomer.bairro) addr.bairro = currentCustomer.bairro;
+  if(currentCustomer.cidade) addr.cidade = currentCustomer.cidade;
+  $("aeEmpresa").value = currentCustomer.empresa || currentCustomer.nome || "";
+  $("aeResponsavel").value = currentCustomer.responsavel || "";
+  $("aeTelefone").value = currentCustomer.telefone || "";
+  $("aeDocumento").value = currentCustomer.documento || "";
+  $("aeEndereco").value = addr.rua || "";
+  $("aeNumero").value = addr.numero || "";
+  $("aeBairro").value = addr.bairro || "";
+  $("aeCidade").value = addr.cidade || "";
+  $("aeReferencia").value = currentCustomer.referencia || "";
+  $("aeCep").value = currentCustomer.cep || "";
+  markAuthFields("data-mfield", {});
+  $("accountEditAlert").classList.remove("show");
+}
+function handleAccountEdit(ev){
+  ev.preventDefault();
+  if(!currentCustomer) return;
+  var d = {
+    empresa: $("aeEmpresa").value.trim(),
+    responsavel: $("aeResponsavel").value.trim(),
+    email: currentCustomer.email,
+    telefone: $("aeTelefone").value.trim(),
+    documento: $("aeDocumento").value.trim(),
+    rua: $("aeEndereco").value.trim(),
+    numero: normalizeNumero($("aeNumero").value),
+    bairro: $("aeBairro").value.trim(),
+    cidade: $("aeCidade").value.trim(),
+    endereco: combineAddress($("aeEndereco").value, $("aeNumero").value, $("aeBairro").value, $("aeCidade").value),
+    referencia: $("aeReferencia").value.trim(),
+    cep: $("aeCep").value.trim()
+  };
+  d.nome = combineCompanyName(d.empresa, d.responsavel);
+  var errors = customerDataErrors(d);
+  var first = markAuthFields("data-mfield", errors);
+  var alertBox = $("accountEditAlert");
+  if(Object.keys(errors).length){
+    alertBox.textContent = "Confira os campos marcados: todos são obrigatórios, inclusive o número (ou S/N), o bairro e a cidade.";
+    alertBox.classList.add("show");
+    if(first) first.focus({ preventScroll:true });
+    return;
+  }
+  if(!sb){
+    alertBox.textContent = "Sem conexão com o servidor da loja. Confira sua internet e tente de novo.";
+    alertBox.classList.add("show");
+    return;
+  }
+  alertBox.classList.remove("show");
+  var btn = ev.target.querySelector('button[type="submit"]');
+  if(btn) btn.disabled = true;
+  sb.from("perfis").update({
+    nome: d.nome, telefone: d.telefone, documento: d.documento,
+    endereco: d.endereco, referencia: d.referencia, cep: d.cep
+  }).eq("id", currentCustomer.id).select().single()
+    .then(function(res){
+      if(res.error) throw res.error;
+      currentCustomer = mapProfile(res.data);
+      accountEditFilledKey = "";
+      renderAccountUI();
+      fillCheckoutFromCustomer(true);
+      renderAccount();
+      toast("Cadastro da empresa atualizado: " + d.endereco);
+    })
+    .catch(function(error){
+      alertBox.textContent = serverErrorMessage(error, "Não foi possível salvar o cadastro no servidor. Tente de novo.");
+      alertBox.classList.add("show");
+    })
+    .then(function(){ if(btn) btn.disabled = false; });
 }
 function showAccount(){
   if(!currentCustomer){
@@ -3633,6 +3963,7 @@ function renderAdminCustomers(){
       || normalize(c.email).indexOf(term) !== -1
       || normalize(c.telefone).indexOf(term) !== -1
       || normalize(c.documento).indexOf(term) !== -1
+      || normalize(c.endereco).indexOf(term) !== -1
       || (termDigits.length >= 3 && (onlyDigits(c.telefone).indexOf(termDigits) !== -1
           || onlyDigits(c.documento).indexOf(termDigits) !== -1));
   });
@@ -3662,6 +3993,7 @@ function renderAdminCustomers(){
       .reduce(function(s, o){ return s + (o.total || 0); }, 0);
     var waNumber = whatsAppNumber(c.telefone);
     var waMsg = "Olá, " + (firstName(c.responsavel) || "") + "! Aqui é da Peça & Leve, sobre a conta da empresa " + (c.empresa || c.nome || "") + ".";
+    var addr = splitAddress(c.endereco);
     var fields = [
       ["Nome da empresa", c.empresa || c.nome || "(sem nome)"],
       ["Responsável", c.responsavel || "—"],
@@ -3669,6 +4001,9 @@ function renderAdminCustomers(){
       ["E-mail da empresa", c.email || "—"],
       ["Telefone / WhatsApp comercial", c.telefone || "—"],
       ["Endereço completo da empresa", c.endereco || "—"],
+      ["Número", c.numero || addr.numero || "—"],
+      ["Bairro", c.bairro || addr.bairro || "—"],
+      ["Cidade", c.cidade || addr.cidade || "—"],
       ["Ponto de referência", c.referencia || "—"],
       ["CEP", c.cep || "—"],
       ["Data do cadastro", dateLabel || "Não registrada"]
@@ -3712,7 +4047,15 @@ function startEditCustomer(id){
   $("ecEmail").title = "O e-mail de login não muda por esta tela";
   $("ecTelefone").value = c.telefone || "";
   $("ecDocumento").value = c.documento || "";
-  $("ecEndereco").value = c.endereco || "";
+  var addr = splitAddress(c.endereco);
+  if(c.rua) addr.rua = c.rua;
+  if(c.numero) addr.numero = c.numero;
+  if(c.bairro) addr.bairro = c.bairro;
+  if(c.cidade) addr.cidade = c.cidade;
+  $("ecEndereco").value = addr.rua || "";
+  $("ecNumero").value = addr.numero || "";
+  $("ecBairro").value = addr.bairro || "";
+  $("ecCidade").value = addr.cidade || "";
   $("ecReferencia").value = c.referencia || "";
   $("ecCep").value = c.cep || "";
   $("customerEditAlert").classList.remove("show");
@@ -3731,7 +4074,11 @@ function handleCustomerEdit(ev){
     email: c.email,
     telefone: $("ecTelefone").value.trim(),
     documento: $("ecDocumento").value.trim(),
-    endereco: $("ecEndereco").value.trim(),
+    rua: $("ecEndereco").value.trim(),
+    numero: normalizeNumero($("ecNumero").value),
+    bairro: $("ecBairro").value.trim(),
+    cidade: $("ecCidade").value.trim(),
+    endereco: combineAddress($("ecEndereco").value, $("ecNumero").value, $("ecBairro").value, $("ecCidade").value),
     referencia: $("ecReferencia").value.trim(),
     cep: $("ecCep").value.trim()
   };
@@ -4033,7 +4380,7 @@ function renderAdminOrders(){
       + '<label style="font-size:.8rem;font-weight:700;color:var(--muted)">Status<br>'
       + '<select class="status-select" data-status="'+esc(o.id)+'" aria-label="Status do pedido '+esc(o.number)+'">'+options+'</select></label></div>'
       + '<ul class="order-items">'+items
-      + '<li><span>Entrega</span><b>'+money(o.delivery)+'</b></li>'
+      + '<li><span>Entrega</span><b>'+deliveryLabel(o.delivery)+'</b></li>'
       + (o.interest > 0 ? '<li><span>Juros</span><b>'+money(o.interest)+'</b></li>' : '')
       + '</ul>'
       + '<div class="order-meta">'
@@ -4042,6 +4389,7 @@ function renderAdminOrders(){
       + '<b>CPF/CNPJ:</b> '+esc(formatDocument(c.documento))+'<br>'
       + '<b>Telefone/WhatsApp comercial:</b> '+esc(c.telefone)+telLink+'<br>'
       + '<b>Endereço da empresa:</b> '+esc(c.endereco)+'<br>'
+      + ((c.bairro || c.cidade) ? '<b>Bairro:</b> '+esc(c.bairro || "—")+' · <b>Cidade:</b> '+esc(c.cidade || "—")+'<br>' : '')
       + '<b>Ponto de referência:</b> '+esc(c.referencia)+' · <b>CEP:</b> '+esc(c.cep)+'<br>'
       + '<b>E-mail da empresa:</b> '+esc(c.email)+'<br>'
       + '<b>Pagamento:</b> '+esc(o.paymentLabel)
@@ -4429,11 +4777,19 @@ $("ecTelefone").addEventListener("input", function(){ this.value = maskPhone(thi
 $("ecCep").addEventListener("input", function(){ this.value = maskCep(this.value); });
 $("ecDocumento").addEventListener("input", function(){ this.value = maskDocument(this.value); });
 $("accountBackBtn").addEventListener("click", function(){ location.hash = ""; });
+$("accountEditForm").addEventListener("submit", handleAccountEdit);
+$("aeTelefone").addEventListener("input", function(){ this.value = maskPhone(this.value); });
+$("aeCep").addEventListener("input", function(){ this.value = maskCep(this.value); });
+$("aeDocumento").addEventListener("input", function(){ this.value = maskDocument(this.value); });
+["rgNumero","ckNumero","ecNumero","aeNumero"].forEach(function(id){
+  var input = $(id);
+  if(input) input.addEventListener("blur", function(){ this.value = normalizeNumero(this.value); });
+});
 $("accountLogoutBtn").addEventListener("click", logoutCustomer);
 $("rgTelefone").addEventListener("input", function(){ this.value = maskPhone(this.value); });
 $("rgCep").addEventListener("input", function(){ this.value = maskCep(this.value); });
 $("rgDocumento").addEventListener("input", function(){ this.value = maskDocument(this.value); });
-var authInputs = document.querySelectorAll("#registerForm input, #loginFormCustomer input, #accountPasswordForm input, #customerEditForm input, #resetForm input");
+var authInputs = document.querySelectorAll("#registerForm input, #loginFormCustomer input, #accountPasswordForm input, #accountEditForm input, #customerEditForm input, #resetForm input");
 for(var ai=0; ai<authInputs.length; ai++){
   authInputs[ai].addEventListener("input", function(){
     var field = this.closest(".field");
