@@ -1230,6 +1230,11 @@ html.pwa-installed .install-app-btn,html.pwa-installed .install-banner-wrap{disp
   .topbar .tb-right{display:block}
   .topbar-in{flex-direction:column;align-items:flex-start;gap:3px;padding-top:8px;padding-bottom:8px}
 }
+/* Faixa de informações no fim da página (rodapé) */
+footer .topbar{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.16);border-top:4px solid var(--orange);border-radius:14px;margin-top:26px;font-size:.92rem;line-height:1.6}
+footer .topbar-in{padding:16px 18px;gap:8px 22px}
+footer .topbar a{color:#fff}
+@media (max-width:640px){footer .topbar-in{padding:14px 16px;gap:5px}}
 .benefit small a{font-weight:800}
 .success-hours{background:var(--orange-soft);border:1.5px dashed var(--orange);border-radius:14px;padding:13px 15px;margin:0 0 16px;line-height:1.55;font-size:.92rem;text-align:left}
 .success-hours a{font-weight:800}
@@ -1246,10 +1251,6 @@ html.pwa-installed .install-app-btn,html.pwa-installed .install-banner-wrap{disp
 </head>
 <body>
 
-<div class="topbar"><div class="wrap topbar-in">
-  <span><b>VENDA EXCLUSIVA EM ATACADO</b> &nbsp;para empresas, comércios e MEI</span>
-  <span class="tb-right tb-hours">Entrega grátis · até 3 dias úteis · <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg> Atendimento pelo WhatsApp ou ligação: <b>das 08:00 às 17:00</b> · <a href="tel:+5521999212228">(21) 99921-2228</a> · <a href="https://wa.me/5521999212228" target="_blank" rel="noopener">WhatsApp</a></span>
-</div></div>
 <header id="siteHeader">
   <div class="wrap header-in">
     <a class="logo" href="#" id="logoLink" aria-label="Peça e Leve Atacado — voltar para a loja">
@@ -1411,6 +1412,10 @@ html.pwa-installed .install-app-btn,html.pwa-installed .install-banner-wrap{disp
         <span>Peça &amp; Leve Atacado — tudo em atacado para o seu comércio.</span>
         <span>Empresas · Comércios · MEI</span>
       </div>
+      <div class="topbar"><div class="topbar-in">
+        <span><b>VENDA EXCLUSIVA EM ATACADO</b> &nbsp;para empresas, comércios e MEI</span>
+        <span class="tb-right tb-hours">Entrega grátis · até 3 dias úteis · <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg> Atendimento pelo WhatsApp ou ligação: <b>das 08:00 às 17:00</b> · <a href="tel:+5521999212228">(21) 99921-2228</a> · <a href="https://wa.me/5521999212228" target="_blank" rel="noopener">WhatsApp</a></span>
+      </div></div>
     </div>
   </footer>
 </main>
