@@ -517,6 +517,10 @@ footer a{font-weight:700}
 .account-data dd{margin:3px 0 0;font-weight:700;line-height:1.45;word-break:break-word}
 
 /* Toast */
+.demo-badge{position:absolute;right:10px;top:10px;z-index:2;background:var(--orange);color:#fff;font-size:.68rem;font-weight:800;letter-spacing:.04em;text-transform:uppercase;padding:4px 9px;border-radius:999px}
+.btn:disabled{opacity:.55;cursor:not-allowed}
+.form-alert.success{background:var(--green-soft);border-color:var(--green);color:var(--green)}
+.sync-dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--wa);margin-right:6px;vertical-align:1px}
 .toast{
   position:fixed;left:50%;transform:translate(-50%,20px);z-index:100;background:var(--green-dark);color:#fff;
   padding:13px 20px;border-radius:999px;font-weight:700;font-size:.9rem;opacity:0;pointer-events:none;
@@ -599,7 +603,7 @@ footer a{font-weight:700}
         <p>Toque em “Adicionar” e monte seu carrinho.</p>
       </div>
     </div>
-    <div class="example-note"><b>Catálogo de exemplo:</b> estes produtos e preços são apenas de demonstração e serão trocados pelos produtos reais da loja.</div>
+    <div class="example-note" id="catalogNotice"><b>Carregando produtos…</b> Buscando o catálogo no servidor da loja.</div>
 
     <div class="search-row">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
@@ -650,12 +654,12 @@ footer a{font-weight:700}
       </div>
       <button type="submit" class="btn btn-green">Entrar no painel</button>
     </form>
-    <div class="login-hint">Use o e-mail e a senha da loja. Depois de entrar, você pode trocar os dois na aba <b>Acesso</b> do painel.</div>
+    <div class="login-hint">Use o e-mail <b>pecaleva26@gmail.com</b> e a senha que você definiu pelo convite enviado ao e-mail da loja. Depois de entrar, você pode trocar a senha na aba <b>Acesso</b>.</div>
+    <p class="auth-switch"><button type="button" id="adminForgotBtn">Esqueci a senha do administrador</button></p>
   </div>
 
   <div id="adminPanel" hidden>
-    <div class="notice" id="defaultPassNotice" hidden><b>Atenção:</b> você ainda está usando o acesso inicial do administrador. Troque o e-mail e a senha agora na aba <b>Acesso</b> para proteger o painel.</div>
-    <div class="notice info">Nesta versão, os pedidos dos clientes chegam também pelo <b>WhatsApp (21) 99921-2228</b>. Este painel guarda produtos, pedidos e senha <b>neste aparelho/navegador</b> — use sempre o mesmo aparelho para ver o histórico.</div>
+    <div class="notice info"><span class="sync-dot"></span><b>Loja ligada ao servidor:</b> produto com foto que você cadastrar aqui aparece para todos os clientes, e os pedidos deles aparecem neste painel (e também chegam pelo <b>WhatsApp (21) 99921-2228</b>).</div>
 
     <div class="stats">
       <div class="stat"><small>Produtos ativos</small><b id="statProducts">0</b></div>
@@ -674,6 +678,11 @@ footer a{font-weight:700}
 
     <!-- Produtos -->
     <div id="tab-produtos">
+      <div class="panel-card" id="importExamplesCard">
+        <h3>Começar o catálogo no servidor</h3>
+        <p style="color:var(--muted);font-size:.88rem;line-height:1.55;margin:-6px 0 14px">Se o servidor ainda estiver sem produtos, importe os produtos de exemplo para lá. Depois eles viram produtos de verdade: você edita nome, preço e foto, desativa ou exclui quando quiser.</p>
+        <button type="button" class="btn btn-green" id="importExamplesBtn">Importar produtos de exemplo para o servidor</button>
+      </div>
       <div class="panel-card">
         <h3 id="productFormTitle">Adicionar produto</h3>
         <form id="productForm" novalidate>
@@ -701,7 +710,7 @@ footer a{font-weight:700}
             </div>
           </div>
           <div class="field">
-            <label for="pfPhotoFile">Ou envie uma foto do aparelho</label>
+            <label for="pfPhotoFile">Ou envie uma foto do aparelho (aparece para o cliente)</label>
             <input type="file" id="pfPhotoFile" accept="image/*" />
             <img id="pfPhotoPreview" class="photo-preview" alt="Prévia da foto do produto" hidden />
           </div>
@@ -728,7 +737,7 @@ footer a{font-weight:700}
 
     <!-- Clientes -->
     <div id="tab-clientes" hidden>
-      <div class="notice info">Nesta versão, os cadastros dos clientes ficam salvos <b>neste aparelho/navegador</b>. O link para trocar a senha funciona no aparelho onde o cliente se cadastrou e vale por <b>24 horas</b>.</div>
+      <div class="notice info">Os cadastros ficam no <b>servidor da loja</b>: o cliente entra com e-mail e senha em qualquer aparelho. Para quem esqueceu a senha, envie o link de redefinição por <b>e-mail</b> ou avise pelo <b>WhatsApp</b>. O e-mail de login não muda por esta tela.</div>
       <div class="panel-card" id="customerEditCard" hidden>
         <h3>Editar cadastro do cliente</h3>
         <div class="form-alert" id="customerEditAlert" role="alert"></div>
@@ -804,12 +813,12 @@ footer a{font-weight:700}
             <input type="url" id="setCardLink" placeholder="https://link.mercadopago.com.br/…" />
             <span class="error">O link precisa começar com https:// (ou deixe o campo vazio).</span>
           </div>
-          <div class="field" id="set-storelink-wrap">
-            <label for="setStoreLink">Link público da loja</label>
-            <input type="url" id="setStoreLink" placeholder="https://…/loja.html" />
-            <span class="error">O link precisa começar com https:// (ou deixe o campo vazio).</span>
+          <div class="field" id="set-pixcode-wrap">
+            <label for="setPixCode">Código Pix copia e cola (QR Code da loja)</label>
+            <textarea id="setPixCode" rows="3" placeholder="Código completo do QR Code Pix enviado pela loja"></textarea>
+            <span class="error">Este código Pix está inválido (o código de conferência não bate). Confira se copiou o código inteiro, sem trocar nenhuma letra.</span>
           </div>
-          <p style="color:var(--muted);font-size:.82rem;line-height:1.5;margin:-4px 0 14px">Opcional: o link de redefinição de senha (aba Clientes) é gerado automaticamente a partir do endereço da loja. Preencha aqui só se quiser forçar outro endereço público da loja.</p>
+          <p style="color:var(--muted);font-size:.82rem;line-height:1.5;margin:-4px 0 14px">Estas configurações ficam salvas no <b>servidor</b> e valem para todos os clientes. O código acima é o do QR Code Pix da loja, usado exatamente como está (o cliente digita o total ao pagar).</p>
           <button type="submit" class="btn btn-green">Salvar configurações de pagamento</button>
         </form>
       </div>
@@ -819,11 +828,11 @@ footer a{font-weight:700}
     <div id="tab-senha" hidden>
       <div class="panel-card" style="max-width:520px">
         <h3>E-mail e senha do administrador</h3>
-        <p style="color:var(--muted);font-size:.88rem;line-height:1.55;margin:-6px 0 16px">Este é o acesso à área restrita da loja, separado do login do cliente. Para trocar o e-mail ou a senha, confirme a senha atual.</p>
+        <p style="color:var(--muted);font-size:.88rem;line-height:1.55;margin:-6px 0 16px">Este é o acesso à área restrita da loja, separado do login do cliente. O e-mail do administrador é fixo; para trocar a senha, confirme a senha atual.</p>
         <form id="passwordForm" novalidate>
           <div class="field" id="pw-email-wrap">
             <label for="pwEmail">E-mail do administrador <span class="req">*</span></label>
-            <input type="email" id="pwEmail" autocomplete="username" placeholder="E-mail da loja" />
+            <input type="email" id="pwEmail" autocomplete="username" value="pecaleva26@gmail.com" readonly />
             <span class="error">Informe um e-mail válido para o administrador.</span>
           </div>
           <div class="field" id="pw-current-wrap">
@@ -833,15 +842,15 @@ footer a{font-weight:700}
           </div>
           <div class="field" id="pw-new-wrap">
             <label for="pwNew">Nova senha</label>
-            <input type="password" id="pwNew" autocomplete="new-password" placeholder="Deixe vazio para manter a senha atual" />
-            <span class="error">A nova senha precisa ter pelo menos 4 caracteres.</span>
+            <input type="password" id="pwNew" autocomplete="new-password" placeholder="Mínimo de 8 caracteres" />
+            <span class="error">A nova senha precisa ter pelo menos 8 caracteres.</span>
           </div>
           <div class="field" id="pw-confirm-wrap">
             <label for="pwConfirm">Repita a nova senha</label>
             <input type="password" id="pwConfirm" autocomplete="new-password" placeholder="Só se for trocar a senha" />
             <span class="error">As senhas não conferem.</span>
           </div>
-          <button type="submit" class="btn btn-green">Salvar acesso do administrador</button>
+          <button type="submit" class="btn btn-green">Salvar nova senha do administrador</button>
         </form>
       </div>
     </div>
@@ -857,7 +866,7 @@ footer a{font-weight:700}
     </div>
     <button type="button" class="btn btn-ghost" id="accountBackBtn">← Voltar para a loja</button>
   </div>
-  <div class="notice info">Nesta versão, sua conta fica salva <b>neste aparelho/navegador</b>. Para entrar e ver seus pedidos, use sempre o mesmo aparelho.</div>
+  <div class="notice info"><span class="sync-dot"></span>Sua conta fica no <b>servidor da loja</b>: entre com seu e-mail e senha em qualquer aparelho para ver seus dados e pedidos.</div>
   <div class="account-grid">
     <div>
       <div class="panel-card">
@@ -1074,7 +1083,7 @@ footer a{font-weight:700}
       <p class="auth-switch">Já tem conta? <button type="button" id="goLoginBtn">Entrar</button></p>
     </form>
 
-    <div class="device-note">Nesta versão, sua conta fica salva neste aparelho/navegador. Use o mesmo aparelho para entrar e ver seus pedidos.</div>
+    <div class="device-note">Sua conta fica salva no servidor da loja, com senha protegida. Você entra com o mesmo e-mail e senha em qualquer aparelho.</div>
   </div>
 </div>
 
@@ -1102,7 +1111,7 @@ footer a{font-weight:700}
       </div>
       <button type="submit" class="btn btn-green auth-submit" id="resetSubmitBtn">Salvar nova senha</button>
     </form>
-    <div class="device-note">Nesta versão, os cadastros ficam neste aparelho e o link de redefinição funciona no aparelho onde você se cadastrou. O link vale por 24 horas e só pode ser usado uma vez.</div>
+    <div class="device-note">Este link chegou pelo seu e-mail e vale por tempo limitado. Depois de salvar, entre com seu e-mail e a nova senha em qualquer aparelho.</div>
   </div>
 </div>
 
@@ -1124,6 +1133,7 @@ footer a{font-weight:700}
  */
 var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],f={},c=function(t,r){o=function(t){for(var r=new Array(t),e=0;e<t;e+=1){r[e]=new Array(t);for(var n=0;n<t;n+=1)r[e][n]=null}return r}(i=4*e+17),l(0,0),l(i-7,0),l(0,i-7),s(),h(),d(t,r),e>=7&&v(t),null==a&&(a=p(e,n,u)),w(a,r)},l=function(t,r){for(var e=-1;e<=7;e+=1)if(!(t+e<=-1||i<=t+e))for(var n=-1;n<=7;n+=1)r+n<=-1||i<=r+n||(o[t+e][r+n]=0<=e&&e<=6&&(0==n||6==n)||0<=n&&n<=6&&(0==e||6==e)||2<=e&&e<=4&&2<=n&&n<=4)},h=function(){for(var t=8;t<i-8;t+=1)null==o[t][6]&&(o[t][6]=t%2==0);for(var r=8;r<i-8;r+=1)null==o[6][r]&&(o[6][r]=r%2==0)},s=function(){for(var t=B.getPatternPosition(e),r=0;r<t.length;r+=1)for(var n=0;n<t.length;n+=1){var i=t[r],a=t[n];if(null==o[i][a])for(var u=-2;u<=2;u+=1)for(var f=-2;f<=2;f+=1)o[i+u][a+f]=-2==u||2==u||-2==f||2==f||0==u&&0==f}},v=function(t){for(var r=B.getBCHTypeNumber(e),n=0;n<18;n+=1){var a=!t&&1==(r>>n&1);o[Math.floor(n/3)][n%3+i-8-3]=a}for(n=0;n<18;n+=1){a=!t&&1==(r>>n&1);o[n%3+i-8-3][Math.floor(n/3)]=a}},d=function(t,r){for(var e=n<<3|r,a=B.getBCHTypeInfo(e),u=0;u<15;u+=1){var f=!t&&1==(a>>u&1);u<6?o[u][8]=f:u<8?o[u+1][8]=f:o[i-15+u][8]=f}for(u=0;u<15;u+=1){f=!t&&1==(a>>u&1);u<8?o[8][i-u-1]=f:u<9?o[8][15-u-1+1]=f:o[8][15-u-1]=f}o[i-8][8]=!t},w=function(t,r){for(var e=-1,n=i-1,a=7,u=0,f=B.getMaskFunction(r),c=i-1;c>0;c-=2)for(6==c&&(c-=1);;){for(var g=0;g<2;g+=1)if(null==o[n][c-g]){var l=!1;u<t.length&&(l=1==(t[u]>>>a&1)),f(n,c-g)&&(l=!l),o[n][c-g]=l,-1==(a-=1)&&(u+=1,a=7)}if((n+=e)<0||i<=n){n-=e,e=-e;break}}},p=function(t,r,e){for(var n=A.getRSBlocks(t,r),o=b(),i=0;i<e.length;i+=1){var a=e[i];o.put(a.getMode(),4),o.put(a.getLength(),B.getLengthInBits(a.getMode(),t)),a.write(o)}var u=0;for(i=0;i<n.length;i+=1)u+=n[i].dataCount;if(o.getLengthInBits()>8*u)throw"code length overflow. ("+o.getLengthInBits()+">"+8*u+")";for(o.getLengthInBits()+4<=8*u&&o.put(0,4);o.getLengthInBits()%8!=0;)o.putBit(!1);for(;!(o.getLengthInBits()>=8*u||(o.put(236,8),o.getLengthInBits()>=8*u));)o.put(17,8);return function(t,r){for(var e=0,n=0,o=0,i=new Array(r.length),a=new Array(r.length),u=0;u<r.length;u+=1){var f=r[u].dataCount,c=r[u].totalCount-f;n=Math.max(n,f),o=Math.max(o,c),i[u]=new Array(f);for(var g=0;g<i[u].length;g+=1)i[u][g]=255&t.getBuffer()[g+e];e+=f;var l=B.getErrorCorrectPolynomial(c),h=k(i[u],l.getLength()-1).mod(l);for(a[u]=new Array(l.getLength()-1),g=0;g<a[u].length;g+=1){var s=g+h.getLength()-a[u].length;a[u][g]=s>=0?h.getAt(s):0}}var v=0;for(g=0;g<r.length;g+=1)v+=r[g].totalCount;var d=new Array(v),w=0;for(g=0;g<n;g+=1)for(u=0;u<r.length;u+=1)g<i[u].length&&(d[w]=i[u][g],w+=1);for(g=0;g<o;g+=1)for(u=0;u<r.length;u+=1)g<a[u].length&&(d[w]=a[u][g],w+=1);return d}(o,n)};f.addData=function(t,r){var e=null;switch(r=r||"Byte"){case"Numeric":e=M(t);break;case"Alphanumeric":e=x(t);break;case"Byte":e=m(t);break;case"Kanji":e=L(t);break;default:throw"mode:"+r}u.push(e),a=null},f.isDark=function(t,r){if(t<0||i<=t||r<0||i<=r)throw t+","+r;return o[t][r]},f.getModuleCount=function(){return i},f.make=function(){if(e<1){for(var t=1;t<40;t++){for(var r=A.getRSBlocks(t,n),o=b(),i=0;i<u.length;i++){var a=u[i];o.put(a.getMode(),4),o.put(a.getLength(),B.getLengthInBits(a.getMode(),t)),a.write(o)}var g=0;for(i=0;i<r.length;i++)g+=r[i].dataCount;if(o.getLengthInBits()<=8*g)break}e=t}c(!1,function(){for(var t=0,r=0,e=0;e<8;e+=1){c(!0,e);var n=B.getLostPoint(f);(0==e||t>n)&&(t=n,r=e)}return r}())},f.createTableTag=function(t,r){t=t||2;var e="";e+='<table style="',e+=" border-width: 0px; border-style: none;",e+=" border-collapse: collapse;",e+=" padding: 0px; margin: "+(r=void 0===r?4*t:r)+"px;",e+='">',e+="<tbody>";for(var n=0;n<f.getModuleCount();n+=1){e+="<tr>";for(var o=0;o<f.getModuleCount();o+=1)e+='<td style="',e+=" border-width: 0px; border-style: none;",e+=" border-collapse: collapse;",e+=" padding: 0px; margin: 0px;",e+=" width: "+t+"px;",e+=" height: "+t+"px;",e+=" background-color: ",e+=f.isDark(n,o)?"#000000":"#ffffff",e+=";",e+='"/>';e+="</tr>"}return e+="</tbody>",e+="</table>"},f.createSvgTag=function(t,r,e,n){var o={};"object"==typeof arguments[0]&&(t=(o=arguments[0]).cellSize,r=o.margin,e=o.alt,n=o.title),t=t||2,r=void 0===r?4*t:r,(e="string"==typeof e?{text:e}:e||{}).text=e.text||null,e.id=e.text?e.id||"qrcode-description":null,(n="string"==typeof n?{text:n}:n||{}).text=n.text||null,n.id=n.text?n.id||"qrcode-title":null;var i,a,u,c,g=f.getModuleCount()*t+2*r,l="";for(c="l"+t+",0 0,"+t+" -"+t+",0 0,-"+t+"z ",l+='<svg version="1.1" xmlns="http://www.w3.org/2000/svg"',l+=o.scalable?"":' width="'+g+'px" height="'+g+'px"',l+=' viewBox="0 0 '+g+" "+g+'" ',l+=' preserveAspectRatio="xMinYMin meet"',l+=n.text||e.text?' role="img" aria-labelledby="'+y([n.id,e.id].join(" ").trim())+'"':"",l+=">",l+=n.text?'<title id="'+y(n.id)+'">'+y(n.text)+"</title>":"",l+=e.text?'<description id="'+y(e.id)+'">'+y(e.text)+"</description>":"",l+='<rect width="100%" height="100%" fill="white" cx="0" cy="0"/>',l+='<path d="',a=0;a<f.getModuleCount();a+=1)for(u=a*t+r,i=0;i<f.getModuleCount();i+=1)f.isDark(a,i)&&(l+="M"+(i*t+r)+","+u+c);return l+='" stroke="transparent" fill="black"/>',l+="</svg>"},f.createDataURL=function(t,r){t=t||2,r=void 0===r?4*t:r;var e=f.getModuleCount()*t+2*r,n=r,o=e-r;return I(e,e,(function(r,e){if(n<=r&&r<o&&n<=e&&e<o){var i=Math.floor((r-n)/t),a=Math.floor((e-n)/t);return f.isDark(a,i)?0:1}return 1}))},f.createImgTag=function(t,r,e){t=t||2,r=void 0===r?4*t:r;var n=f.getModuleCount()*t+2*r,o="";return o+="<img",o+=' src="',o+=f.createDataURL(t,r),o+='"',o+=' width="',o+=n,o+='"',o+=' height="',o+=n,o+='"',e&&(o+=' alt="',o+=y(e),o+='"'),o+="/>"};var y=function(t){for(var r="",e=0;e<t.length;e+=1){var n=t.charAt(e);switch(n){case"<":r+="&lt;";break;case">":r+="&gt;";break;case"&":r+="&amp;";break;case'"':r+="&quot;";break;default:r+=n}}return r};return f.createASCII=function(t,r){if((t=t||1)<2)return function(t){t=void 0===t?2:t;var r,e,n,o,i,a=1*f.getModuleCount()+2*t,u=t,c=a-t,g={"██":"█","█ ":"▀"," █":"▄","  ":" "},l={"██":"▀","█ ":"▀"," █":" ","  ":" "},h="";for(r=0;r<a;r+=2){for(n=Math.floor((r-u)/1),o=Math.floor((r+1-u)/1),e=0;e<a;e+=1)i="█",u<=e&&e<c&&u<=r&&r<c&&f.isDark(n,Math.floor((e-u)/1))&&(i=" "),u<=e&&e<c&&u<=r+1&&r+1<c&&f.isDark(o,Math.floor((e-u)/1))?i+=" ":i+="█",h+=t<1&&r+1>=c?l[i]:g[i];h+="\n"}return a%2&&t>0?h.substring(0,h.length-a-1)+Array(a+1).join("▀"):h.substring(0,h.length-1)}(r);t-=1,r=void 0===r?2*t:r;var e,n,o,i,a=f.getModuleCount()*t+2*r,u=r,c=a-r,g=Array(t+1).join("██"),l=Array(t+1).join("  "),h="",s="";for(e=0;e<a;e+=1){for(o=Math.floor((e-u)/t),s="",n=0;n<a;n+=1)i=1,u<=n&&n<c&&u<=e&&e<c&&f.isDark(o,Math.floor((n-u)/t))&&(i=0),s+=i?g:l;for(o=0;o<t;o+=1)h+=s+"\n"}return h.substring(0,h.length-1)},f.renderTo2dContext=function(t,r){r=r||2;for(var e=f.getModuleCount(),n=0;n<e;n++)for(var o=0;o<e;o++)t.fillStyle=f.isDark(n,o)?"black":"white",t.fillRect(n*r,o*r,r,r)},f};t.stringToBytes=(t.stringToBytesFuncs={default:function(t){for(var r=[],e=0;e<t.length;e+=1){var n=t.charCodeAt(e);r.push(255&n)}return r}}).default,t.createStringToBytes=function(t,r){var e=function(){for(var e=S(t),n=function(){var t=e.read();if(-1==t)throw"eof";return t},o=0,i={};;){var a=e.read();if(-1==a)break;var u=n(),f=n()<<8|n();i[String.fromCharCode(a<<8|u)]=f,o+=1}if(o!=r)throw o+" != "+r;return i}(),n="?".charCodeAt(0);return function(t){for(var r=[],o=0;o<t.length;o+=1){var i=t.charCodeAt(o);if(i<128)r.push(i);else{var a=e[t.charAt(o)];"number"==typeof a?(255&a)==a?r.push(a):(r.push(a>>>8),r.push(255&a)):r.push(n)}}return r}};var r,e,n,o,i,a=1,u=2,f=4,c=8,g={L:1,M:0,Q:3,H:2},l=0,h=1,s=2,v=3,d=4,w=5,p=6,y=7,B=(r=[[],[6,18],[6,22],[6,26],[6,30],[6,34],[6,22,38],[6,24,42],[6,26,46],[6,28,50],[6,30,54],[6,32,58],[6,34,62],[6,26,46,66],[6,26,48,70],[6,26,50,74],[6,30,54,78],[6,30,56,82],[6,30,58,86],[6,34,62,90],[6,28,50,72,94],[6,26,50,74,98],[6,30,54,78,102],[6,28,54,80,106],[6,32,58,84,110],[6,30,58,86,114],[6,34,62,90,118],[6,26,50,74,98,122],[6,30,54,78,102,126],[6,26,52,78,104,130],[6,30,56,82,108,134],[6,34,60,86,112,138],[6,30,58,86,114,142],[6,34,62,90,118,146],[6,30,54,78,102,126,150],[6,24,50,76,102,128,154],[6,28,54,80,106,132,158],[6,32,58,84,110,136,162],[6,26,54,82,110,138,166],[6,30,58,86,114,142,170]],e=1335,n=7973,i=function(t){for(var r=0;0!=t;)r+=1,t>>>=1;return r},(o={}).getBCHTypeInfo=function(t){for(var r=t<<10;i(r)-i(e)>=0;)r^=e<<i(r)-i(e);return 21522^(t<<10|r)},o.getBCHTypeNumber=function(t){for(var r=t<<12;i(r)-i(n)>=0;)r^=n<<i(r)-i(n);return t<<12|r},o.getPatternPosition=function(t){return r[t-1]},o.getMaskFunction=function(t){switch(t){case l:return function(t,r){return(t+r)%2==0};case h:return function(t,r){return t%2==0};case s:return function(t,r){return r%3==0};case v:return function(t,r){return(t+r)%3==0};case d:return function(t,r){return(Math.floor(t/2)+Math.floor(r/3))%2==0};case w:return function(t,r){return t*r%2+t*r%3==0};case p:return function(t,r){return(t*r%2+t*r%3)%2==0};case y:return function(t,r){return(t*r%3+(t+r)%2)%2==0};default:throw"bad maskPattern:"+t}},o.getErrorCorrectPolynomial=function(t){for(var r=k([1],0),e=0;e<t;e+=1)r=r.multiply(k([1,C.gexp(e)],0));return r},o.getLengthInBits=function(t,r){if(1<=r&&r<10)switch(t){case a:return 10;case u:return 9;case f:case c:return 8;default:throw"mode:"+t}else if(r<27)switch(t){case a:return 12;case u:return 11;case f:return 16;case c:return 10;default:throw"mode:"+t}else{if(!(r<41))throw"type:"+r;switch(t){case a:return 14;case u:return 13;case f:return 16;case c:return 12;default:throw"mode:"+t}}},o.getLostPoint=function(t){for(var r=t.getModuleCount(),e=0,n=0;n<r;n+=1)for(var o=0;o<r;o+=1){for(var i=0,a=t.isDark(n,o),u=-1;u<=1;u+=1)if(!(n+u<0||r<=n+u))for(var f=-1;f<=1;f+=1)o+f<0||r<=o+f||0==u&&0==f||a==t.isDark(n+u,o+f)&&(i+=1);i>5&&(e+=3+i-5)}for(n=0;n<r-1;n+=1)for(o=0;o<r-1;o+=1){var c=0;t.isDark(n,o)&&(c+=1),t.isDark(n+1,o)&&(c+=1),t.isDark(n,o+1)&&(c+=1),t.isDark(n+1,o+1)&&(c+=1),0!=c&&4!=c||(e+=3)}for(n=0;n<r;n+=1)for(o=0;o<r-6;o+=1)t.isDark(n,o)&&!t.isDark(n,o+1)&&t.isDark(n,o+2)&&t.isDark(n,o+3)&&t.isDark(n,o+4)&&!t.isDark(n,o+5)&&t.isDark(n,o+6)&&(e+=40);for(o=0;o<r;o+=1)for(n=0;n<r-6;n+=1)t.isDark(n,o)&&!t.isDark(n+1,o)&&t.isDark(n+2,o)&&t.isDark(n+3,o)&&t.isDark(n+4,o)&&!t.isDark(n+5,o)&&t.isDark(n+6,o)&&(e+=40);var g=0;for(o=0;o<r;o+=1)for(n=0;n<r;n+=1)t.isDark(n,o)&&(g+=1);return e+=Math.abs(100*g/r/r-50)/5*10},o),C=function(){for(var t=new Array(256),r=new Array(256),e=0;e<8;e+=1)t[e]=1<<e;for(e=8;e<256;e+=1)t[e]=t[e-4]^t[e-5]^t[e-6]^t[e-8];for(e=0;e<255;e+=1)r[t[e]]=e;var n={glog:function(t){if(t<1)throw"glog("+t+")";return r[t]},gexp:function(r){for(;r<0;)r+=255;for(;r>=256;)r-=255;return t[r]}};return n}();function k(t,r){if(void 0===t.length)throw t.length+"/"+r;var e=function(){for(var e=0;e<t.length&&0==t[e];)e+=1;for(var n=new Array(t.length-e+r),o=0;o<t.length-e;o+=1)n[o]=t[o+e];return n}(),n={getAt:function(t){return e[t]},getLength:function(){return e.length},multiply:function(t){for(var r=new Array(n.getLength()+t.getLength()-1),e=0;e<n.getLength();e+=1)for(var o=0;o<t.getLength();o+=1)r[e+o]^=C.gexp(C.glog(n.getAt(e))+C.glog(t.getAt(o)));return k(r,0)},mod:function(t){if(n.getLength()-t.getLength()<0)return n;for(var r=C.glog(n.getAt(0))-C.glog(t.getAt(0)),e=new Array(n.getLength()),o=0;o<n.getLength();o+=1)e[o]=n.getAt(o);for(o=0;o<t.getLength();o+=1)e[o]^=C.gexp(C.glog(t.getAt(o))+r);return k(e,0).mod(t)}};return n}var A=function(){var t=[[1,26,19],[1,26,16],[1,26,13],[1,26,9],[1,44,34],[1,44,28],[1,44,22],[1,44,16],[1,70,55],[1,70,44],[2,35,17],[2,35,13],[1,100,80],[2,50,32],[2,50,24],[4,25,9],[1,134,108],[2,67,43],[2,33,15,2,34,16],[2,33,11,2,34,12],[2,86,68],[4,43,27],[4,43,19],[4,43,15],[2,98,78],[4,49,31],[2,32,14,4,33,15],[4,39,13,1,40,14],[2,121,97],[2,60,38,2,61,39],[4,40,18,2,41,19],[4,40,14,2,41,15],[2,146,116],[3,58,36,2,59,37],[4,36,16,4,37,17],[4,36,12,4,37,13],[2,86,68,2,87,69],[4,69,43,1,70,44],[6,43,19,2,44,20],[6,43,15,2,44,16],[4,101,81],[1,80,50,4,81,51],[4,50,22,4,51,23],[3,36,12,8,37,13],[2,116,92,2,117,93],[6,58,36,2,59,37],[4,46,20,6,47,21],[7,42,14,4,43,15],[4,133,107],[8,59,37,1,60,38],[8,44,20,4,45,21],[12,33,11,4,34,12],[3,145,115,1,146,116],[4,64,40,5,65,41],[11,36,16,5,37,17],[11,36,12,5,37,13],[5,109,87,1,110,88],[5,65,41,5,66,42],[5,54,24,7,55,25],[11,36,12,7,37,13],[5,122,98,1,123,99],[7,73,45,3,74,46],[15,43,19,2,44,20],[3,45,15,13,46,16],[1,135,107,5,136,108],[10,74,46,1,75,47],[1,50,22,15,51,23],[2,42,14,17,43,15],[5,150,120,1,151,121],[9,69,43,4,70,44],[17,50,22,1,51,23],[2,42,14,19,43,15],[3,141,113,4,142,114],[3,70,44,11,71,45],[17,47,21,4,48,22],[9,39,13,16,40,14],[3,135,107,5,136,108],[3,67,41,13,68,42],[15,54,24,5,55,25],[15,43,15,10,44,16],[4,144,116,4,145,117],[17,68,42],[17,50,22,6,51,23],[19,46,16,6,47,17],[2,139,111,7,140,112],[17,74,46],[7,54,24,16,55,25],[34,37,13],[4,151,121,5,152,122],[4,75,47,14,76,48],[11,54,24,14,55,25],[16,45,15,14,46,16],[6,147,117,4,148,118],[6,73,45,14,74,46],[11,54,24,16,55,25],[30,46,16,2,47,17],[8,132,106,4,133,107],[8,75,47,13,76,48],[7,54,24,22,55,25],[22,45,15,13,46,16],[10,142,114,2,143,115],[19,74,46,4,75,47],[28,50,22,6,51,23],[33,46,16,4,47,17],[8,152,122,4,153,123],[22,73,45,3,74,46],[8,53,23,26,54,24],[12,45,15,28,46,16],[3,147,117,10,148,118],[3,73,45,23,74,46],[4,54,24,31,55,25],[11,45,15,31,46,16],[7,146,116,7,147,117],[21,73,45,7,74,46],[1,53,23,37,54,24],[19,45,15,26,46,16],[5,145,115,10,146,116],[19,75,47,10,76,48],[15,54,24,25,55,25],[23,45,15,25,46,16],[13,145,115,3,146,116],[2,74,46,29,75,47],[42,54,24,1,55,25],[23,45,15,28,46,16],[17,145,115],[10,74,46,23,75,47],[10,54,24,35,55,25],[19,45,15,35,46,16],[17,145,115,1,146,116],[14,74,46,21,75,47],[29,54,24,19,55,25],[11,45,15,46,46,16],[13,145,115,6,146,116],[14,74,46,23,75,47],[44,54,24,7,55,25],[59,46,16,1,47,17],[12,151,121,7,152,122],[12,75,47,26,76,48],[39,54,24,14,55,25],[22,45,15,41,46,16],[6,151,121,14,152,122],[6,75,47,34,76,48],[46,54,24,10,55,25],[2,45,15,64,46,16],[17,152,122,4,153,123],[29,74,46,14,75,47],[49,54,24,10,55,25],[24,45,15,46,46,16],[4,152,122,18,153,123],[13,74,46,32,75,47],[48,54,24,14,55,25],[42,45,15,32,46,16],[20,147,117,4,148,118],[40,75,47,7,76,48],[43,54,24,22,55,25],[10,45,15,67,46,16],[19,148,118,6,149,119],[18,75,47,31,76,48],[34,54,24,34,55,25],[20,45,15,61,46,16]],r=function(t,r){var e={};return e.totalCount=t,e.dataCount=r,e},e={};return e.getRSBlocks=function(e,n){var o=function(r,e){switch(e){case g.L:return t[4*(r-1)+0];case g.M:return t[4*(r-1)+1];case g.Q:return t[4*(r-1)+2];case g.H:return t[4*(r-1)+3];default:return}}(e,n);if(void 0===o)throw"bad rs block @ typeNumber:"+e+"/errorCorrectionLevel:"+n;for(var i=o.length/3,a=[],u=0;u<i;u+=1)for(var f=o[3*u+0],c=o[3*u+1],l=o[3*u+2],h=0;h<f;h+=1)a.push(r(c,l));return a},e}(),b=function(){var t=[],r=0,e={getBuffer:function(){return t},getAt:function(r){var e=Math.floor(r/8);return 1==(t[e]>>>7-r%8&1)},put:function(t,r){for(var n=0;n<r;n+=1)e.putBit(1==(t>>>r-n-1&1))},getLengthInBits:function(){return r},putBit:function(e){var n=Math.floor(r/8);t.length<=n&&t.push(0),e&&(t[n]|=128>>>r%8),r+=1}};return e},M=function(t){var r=a,e=t,n={getMode:function(){return r},getLength:function(t){return e.length},write:function(t){for(var r=e,n=0;n+2<r.length;)t.put(o(r.substring(n,n+3)),10),n+=3;n<r.length&&(r.length-n==1?t.put(o(r.substring(n,n+1)),4):r.length-n==2&&t.put(o(r.substring(n,n+2)),7))}},o=function(t){for(var r=0,e=0;e<t.length;e+=1)r=10*r+i(t.charAt(e));return r},i=function(t){if("0"<=t&&t<="9")return t.charCodeAt(0)-"0".charCodeAt(0);throw"illegal char :"+t};return n},x=function(t){var r=u,e=t,n={getMode:function(){return r},getLength:function(t){return e.length},write:function(t){for(var r=e,n=0;n+1<r.length;)t.put(45*o(r.charAt(n))+o(r.charAt(n+1)),11),n+=2;n<r.length&&t.put(o(r.charAt(n)),6)}},o=function(t){if("0"<=t&&t<="9")return t.charCodeAt(0)-"0".charCodeAt(0);if("A"<=t&&t<="Z")return t.charCodeAt(0)-"A".charCodeAt(0)+10;switch(t){case" ":return 36;case"$":return 37;case"%":return 38;case"*":return 39;case"+":return 40;case"-":return 41;case".":return 42;case"/":return 43;case":":return 44;default:throw"illegal char :"+t}};return n},m=function(r){var e=f,n=t.stringToBytes(r),o={getMode:function(){return e},getLength:function(t){return n.length},write:function(t){for(var r=0;r<n.length;r+=1)t.put(n[r],8)}};return o},L=function(r){var e=c,n=t.stringToBytesFuncs.SJIS;if(!n)throw"sjis not supported.";!function(){var t=n("友");if(2!=t.length||38726!=(t[0]<<8|t[1]))throw"sjis not supported."}();var o=n(r),i={getMode:function(){return e},getLength:function(t){return~~(o.length/2)},write:function(t){for(var r=o,e=0;e+1<r.length;){var n=(255&r[e])<<8|255&r[e+1];if(33088<=n&&n<=40956)n-=33088;else{if(!(57408<=n&&n<=60351))throw"illegal char at "+(e+1)+"/"+n;n-=49472}n=192*(n>>>8&255)+(255&n),t.put(n,13),e+=2}if(e<r.length)throw"illegal char at "+(e+1)}};return i},D=function(){var t=[],r={writeByte:function(r){t.push(255&r)},writeShort:function(t){r.writeByte(t),r.writeByte(t>>>8)},writeBytes:function(t,e,n){e=e||0,n=n||t.length;for(var o=0;o<n;o+=1)r.writeByte(t[o+e])},writeString:function(t){for(var e=0;e<t.length;e+=1)r.writeByte(t.charCodeAt(e))},toByteArray:function(){return t},toString:function(){var r="";r+="[";for(var e=0;e<t.length;e+=1)e>0&&(r+=","),r+=t[e];return r+="]"}};return r},S=function(t){var r=t,e=0,n=0,o=0,i={read:function(){for(;o<8;){if(e>=r.length){if(0==o)return-1;throw"unexpected end of file./"+o}var t=r.charAt(e);if(e+=1,"="==t)return o=0,-1;t.match(/^\s$/)||(n=n<<6|a(t.charCodeAt(0)),o+=6)}var i=n>>>o-8&255;return o-=8,i}},a=function(t){if(65<=t&&t<=90)return t-65;if(97<=t&&t<=122)return t-97+26;if(48<=t&&t<=57)return t-48+52;if(43==t)return 62;if(47==t)return 63;throw"c:"+t};return i},I=function(t,r,e){for(var n=function(t,r){var e=t,n=r,o=new Array(t*r),i={setPixel:function(t,r,n){o[r*e+t]=n},write:function(t){t.writeString("GIF87a"),t.writeShort(e),t.writeShort(n),t.writeByte(128),t.writeByte(0),t.writeByte(0),t.writeByte(0),t.writeByte(0),t.writeByte(0),t.writeByte(255),t.writeByte(255),t.writeByte(255),t.writeString(","),t.writeShort(0),t.writeShort(0),t.writeShort(e),t.writeShort(n),t.writeByte(0);var r=a(2);t.writeByte(2);for(var o=0;r.length-o>255;)t.writeByte(255),t.writeBytes(r,o,255),o+=255;t.writeByte(r.length-o),t.writeBytes(r,o,r.length-o),t.writeByte(0),t.writeString(";")}},a=function(t){for(var r=1<<t,e=1+(1<<t),n=t+1,i=u(),a=0;a<r;a+=1)i.add(String.fromCharCode(a));i.add(String.fromCharCode(r)),i.add(String.fromCharCode(e));var f,c,g,l=D(),h=(f=l,c=0,g=0,{write:function(t,r){if(t>>>r!=0)throw"length over";for(;c+r>=8;)f.writeByte(255&(t<<c|g)),r-=8-c,t>>>=8-c,g=0,c=0;g|=t<<c,c+=r},flush:function(){c>0&&f.writeByte(g)}});h.write(r,n);var s=0,v=String.fromCharCode(o[s]);for(s+=1;s<o.length;){var d=String.fromCharCode(o[s]);s+=1,i.contains(v+d)?v+=d:(h.write(i.indexOf(v),n),i.size()<4095&&(i.size()==1<<n&&(n+=1),i.add(v+d)),v=d)}return h.write(i.indexOf(v),n),h.write(e,n),h.flush(),l.toByteArray()},u=function(){var t={},r=0,e={add:function(n){if(e.contains(n))throw"dup key:"+n;t[n]=r,r+=1},size:function(){return r},indexOf:function(r){return t[r]},contains:function(r){return void 0!==t[r]}};return e};return i}(t,r),o=0;o<r;o+=1)for(var i=0;i<t;i+=1)n.setPixel(i,o,e(i,o));var a=D();n.write(a);for(var u=function(){var t=0,r=0,e=0,n="",o={},i=function(t){n+=String.fromCharCode(a(63&t))},a=function(t){if(t<0);else{if(t<26)return 65+t;if(t<52)return t-26+97;if(t<62)return t-52+48;if(62==t)return 43;if(63==t)return 47}throw"n:"+t};return o.writeByte=function(n){for(t=t<<8|255&n,r+=8,e+=1;r>=6;)i(t>>>r-6),r-=6},o.flush=function(){if(r>0&&(i(t<<6-r),t=0,r=0),e%3!=0)for(var o=3-e%3,a=0;a<o;a+=1)n+="="},o.toString=function(){return n},o}(),f=a.toByteArray(),c=0;c<f.length;c+=1)u.writeByte(f[c]);return u.flush(),"data:image/gif;base64,"+u};return t}();qrcode.stringToBytesFuncs["UTF-8"]=function(t){return function(t){for(var r=[],e=0;e<t.length;e++){var n=t.charCodeAt(e);n<128?r.push(n):n<2048?r.push(192|n>>6,128|63&n):n<55296||n>=57344?r.push(224|n>>12,128|n>>6&63,128|63&n):(e++,n=65536+((1023&n)<<10|1023&t.charCodeAt(e)),r.push(240|n>>18,128|n>>12&63,128|n>>6&63,128|63&n))}return r}(t)},function(t){"function"==typeof define&&define.amd?define([],t):"object"==typeof exports&&(module.exports=t())}((function(){return qrcode}));
 </script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.1/dist/umd/supabase.js" integrity="sha384-FwcSWLQVADltHPNUvAcFYVAWQOxfo21+ooyn1d4/w2k41CctUzs4Fn9o3nO11RE7" crossorigin="anonymous"></script>
 <script>
 (function(){
 "use strict";
@@ -1141,14 +1151,15 @@ var PAYMENT_OPTIONS = [
   { key:"30dias", label:"Pagar em 30 dias", days:30, rate:0.30, tag:"+30% de juros", tagFree:false,
     desc:"Pagar no prazo: vencimento em 30 dias, com juros de 30% sobre o total." }
 ];
-var LS_PRODUCTS = "pecaLeve_products_v1";
-var LS_ORDERS = "pecaLeve_orders_v1";
-var LS_PASSWORD = "pecaLeve_adminPassword_v1";
-var LS_ADMIN_EMAIL = "pecaLeve_adminEmail_v1";
-var DEFAULT_ADMIN_EMAIL = "pecaleva26@gmail.com";
-var LS_SETTINGS = "pecaLeve_settings_v1";
-var LS_CUSTOMERS = "pecaLeve_customers_v1";
-var LS_SESSION = "pecaLeve_customerSession_v1";
+/* Servidor da loja (Supabase): produtos, fotos, contas, pedidos e
+   configurações sincronizados entre todos os aparelhos.
+   Só a chave pública (publishable) fica no site; nenhuma chave secreta. */
+var SUPABASE_URL = "https://kgpkcarvtwbjexbxdycp.supabase.co";
+var SUPABASE_KEY = "sb_publishable_exy7y-0KcSAXUMfCRu1M4w_tXsQodp1";
+var ADMIN_EMAIL = "pecaleva26@gmail.com";
+var sb = (window.supabase && window.supabase.createClient)
+  ? window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY)
+  : null;
 
 var ICONS = {
   bag:'<path d="M6 8h15l-1.6 9.2a2 2 0 0 1-2 1.8H8.7a2 2 0 0 1-2-1.6L4.6 4.6A2 2 0 0 0 2.6 3H1"/><circle cx="9" cy="21" r="1"/><circle cx="18" cy="21" r="1"/>',
@@ -1193,33 +1204,12 @@ var DEFAULT_PRODUCTS = [
   { id:"p16", name:"Ovos brancos 30 unidades", price:21.90, category:"Mercado", desc:"Bandeja com 30 ovos brancos selecionados.", photo:"", icon:"egg", color:"#d9a05b,#b57a35", active:true }
 ];
 
-function load(key, fallback){
-  try{
-    var raw = localStorage.getItem(key);
-    if(raw === null || raw === undefined) return fallback;
-    return JSON.parse(raw);
-  }catch(e){ return fallback; }
-}
-function save(key, value){
-  try{ localStorage.setItem(key, JSON.stringify(value)); return true; }
-  catch(e){ return false; }
-}
-
-var products = load(LS_PRODUCTS, null);
-if(!Array.isArray(products)){ products = DEFAULT_PRODUCTS.slice(); save(LS_PRODUCTS, products); }
-var orders = load(LS_ORDERS, []);
-if(!Array.isArray(orders)) orders = [];
-var adminPassword = load(LS_PASSWORD, "1234");
-if(typeof adminPassword !== "string" || !adminPassword) adminPassword = "1234";
-var adminEmail = load(LS_ADMIN_EMAIL, DEFAULT_ADMIN_EMAIL);
-if(typeof adminEmail !== "string" || !adminEmail.trim()) adminEmail = DEFAULT_ADMIN_EMAIL;
-adminEmail = adminEmail.trim().toLowerCase();
 var DEFAULT_SETTINGS = {
   pixKey: "dhyogoteixeira33@gmail.com",
   pixName: "DIOGO ROSA TEIXEIRA CARVALHO",
   pixCity: "CACHOEIRAS DE MACACU",
-  cardLink: "",
-  storeLink: ""
+  pixCode: "",
+  cardLink: ""
 };
 /* QR Code Pix enviado pelo administrador, usado exatamente como está (sem valor embutido)
    enquanto a chave cadastrada no painel for esta. Se o admin trocar a chave,
@@ -1229,37 +1219,219 @@ var FIXED_PIX_KEY = "dhyogoteixeira33@gmail.com";
    com "l" minúsculo); é a leitura que faz o CRC16 final 4AED validar, ou seja, é o
    código exato do QR Code enviado. */
 var FIXED_PIX_CODE = "00020126550014br.gov.bcb.pix0126dhyogoteixeira33@gmail.com0203Pix5204000053039865802BR5925DIOGO_ROSA_TEIXEIRA_CARVA6015CACHOEIRAS_DE_M62290525vakiLHdnVmIj06hx7eZrwNoDS63044AED";
-var settings = load(LS_SETTINGS, null);
-if(!settings || typeof settings !== "object") settings = {};
-settings.pixKey = settings.pixKey || DEFAULT_SETTINGS.pixKey;
-settings.pixName = settings.pixName || DEFAULT_SETTINGS.pixName;
-settings.pixCity = settings.pixCity || DEFAULT_SETTINGS.pixCity;
-settings.cardLink = settings.cardLink || "";
-settings.storeLink = settings.storeLink || "";
+var settings = {
+  pixKey: DEFAULT_SETTINGS.pixKey, pixName: DEFAULT_SETTINGS.pixName,
+  pixCity: DEFAULT_SETTINGS.pixCity, pixCode: "", cardLink: ""
+};
 
-/* Contas de clientes (neste aparelho). Senha nunca em texto puro:
-   guardamos só o hash SHA-256 (Web Crypto) com salt por usuário. */
-var customers = load(LS_CUSTOMERS, []);
-if(!Array.isArray(customers)) customers = [];
+/* Estado vindo do servidor (nada de produtos/pedidos/contas só neste aparelho) */
+var products = [];        // vitrine: produtos ativos do servidor (ou exemplos marcados)
+var adminProducts = [];   // painel: todos os produtos do servidor
+var orders = [];          // painel: pedidos do servidor
+var myOrders = [];        // minha conta: pedidos do cliente logado
+var customers = [];       // painel: perfis dos clientes
+var currentCustomer = null;
+var authUser = null;
+var adminAuthed = false;
+var catalogState = "loading"; // loading | ready | empty | error
+var demoMode = false;
+var pendingCheckout = false;
+var recoveryMode = false;
+
 function customerById(id){
   for(var i=0;i<customers.length;i++) if(customers[i].id === id) return customers[i];
   return null;
 }
-function customerByEmail(email){
-  var e = String(email || "").trim().toLowerCase();
-  for(var i=0;i<customers.length;i++) if(customers[i].email === e) return customers[i];
-  return null;
+function isAdminUser(user){
+  return !!(user && String(user.email || "").trim().toLowerCase() === ADMIN_EMAIL);
 }
-var currentCustomer = customerById(load(LS_SESSION, ""));
-var pendingCheckout = false;
+function serverErrorMessage(error, fallback){
+  var msg = String((error && (error.message || error.error_description)) || "");
+  if(/failed to fetch|network|load failed/i.test(msg))
+    return "Sem conexão com o servidor da loja. Confira sua internet e tente de novo.";
+  if(/invalid login credentials/i.test(msg))
+    return "E-mail ou senha incorretos. Confira e tente de novo.";
+  if(/email not confirmed/i.test(msg))
+    return "Confirme seu e-mail pelo link que enviamos e depois entre na sua conta.";
+  if(/user already registered|already been registered/i.test(msg))
+    return "Já existe uma conta com este e-mail. Toque em Entrar e use sua senha.";
+  if(/password should be at least|weak password/i.test(msg))
+    return "A senha precisa ter pelo menos 8 caracteres.";
+  if(/rate limit|too many/i.test(msg))
+    return "Muitas tentativas seguidas. Espere um minutinho e tente de novo.";
+  if(/row-level security|permission denied|not authorized/i.test(msg))
+    return "Você não tem permissão para fazer isso. Entre de novo e tente outra vez.";
+  return fallback || "Algo deu errado no servidor da loja. Tente de novo em instantes.";
+}
+function pixCodeValid(code){
+  code = String(code || "").trim();
+  if(code.length < 20 || code.slice(-8, -4) !== "6304") return false;
+  return crc16(code.slice(0, -4)) === code.slice(-4).toUpperCase();
+}
+var PRODUCT_COLORS = ["#0b6b4a,#083d2c","#f2620f,#c24e08","#5b9bd5,#3570ad","#9b6dd6,#7148b3","#3aa6a0,#247a75","#c23b3b,#932626","#d9a05b,#b57a35","#3aa6a0,#247a75"];
+function mapProduct(row){
+  var name = row.nome || "";
+  return {
+    id: row.id, name: name, price: Number(row.preco || 0),
+    category: row.categoria || "Outros", desc: row.descricao || "",
+    photo: row.foto_url || "", icon: "bag",
+    color: PRODUCT_COLORS[name.length % PRODUCT_COLORS.length],
+    active: row.ativo !== false, demo: false, createdAt: row.criado_em || ""
+  };
+}
+function demoProducts(){
+  return DEFAULT_PRODUCTS.map(function(p){
+    var copy = {};
+    Object.keys(p).forEach(function(k){ copy[k] = p[k]; });
+    copy.demo = true;
+    return copy;
+  });
+}
+function mapProfile(row){
+  if(!row) return null;
+  return {
+    id: row.id, nome: row.nome || "", email: String(row.email || "").toLowerCase(),
+    telefone: row.telefone || "", documento: row.documento || "",
+    endereco: row.endereco || "", referencia: row.referencia || "", cep: row.cep || ""
+  };
+}
+function mapOrder(row){
+  var created = row.criado_em ? new Date(row.criado_em) : new Date();
+  var opt = null;
+  PAYMENT_OPTIONS.forEach(function(o){ if(o.key === row.pagamento) opt = o; });
+  return {
+    id: row.id,
+    number: "PL-" + String(row.numero || 0).padStart(4, "0") + "-" + created.getFullYear(),
+    date: row.criado_em || "",
+    dateLabel: created.toLocaleString("pt-BR"),
+    customerId: row.cliente_id || "",
+    customer: {
+      nome: row.cliente_nome || "", email: row.cliente_email || "",
+      telefone: row.telefone || "", documento: row.documento || "",
+      endereco: row.endereco || "", referencia: row.referencia || "", cep: row.cep || ""
+    },
+    items: Array.isArray(row.itens) ? row.itens : [],
+    subtotal: Number(row.subtotal || 0), delivery: Number(row.entrega || 0),
+    paymentKey: opt ? opt.key : (row.pagamento || ""),
+    paymentLabel: opt ? paymentLabelFor(opt) : (row.pagamento || ""),
+    interest: Number(row.juros || 0), total: Number(row.total || 0),
+    status: row.status || "novo"
+  };
+}
+function loadCatalog(){
+  if(!sb){
+    catalogState = "error"; demoMode = true; products = demoProducts();
+    renderProducts(); renderCart();
+    return Promise.resolve(false);
+  }
+  return sb.from("produtos").select("*").eq("ativo", true)
+    .order("criado_em", { ascending: true })
+    .then(function(res){
+      if(res.error) throw res.error;
+      var rows = res.data || [];
+      if(rows.length){
+        catalogState = "ready"; demoMode = false;
+        products = rows.map(mapProduct);
+      }else{
+        catalogState = "empty"; demoMode = true;
+        products = demoProducts();
+        cart = {};
+      }
+      renderProducts(); renderCart();
+      return true;
+    })
+    .catch(function(){
+      catalogState = "error"; demoMode = true;
+      if(!products.length || demoMode) products = demoProducts();
+      renderProducts(); renderCart();
+      return false;
+    });
+}
+function loadSettings(){
+  if(!sb) return Promise.resolve(false);
+  return sb.from("configuracoes").select("*").eq("id", 1).maybeSingle()
+    .then(function(res){
+      if(res.error) throw res.error;
+      var row = res.data;
+      if(row){
+        settings.pixKey = row.pix_chave || DEFAULT_SETTINGS.pixKey;
+        settings.pixName = row.pix_recebedor || DEFAULT_SETTINGS.pixName;
+        settings.pixCity = row.pix_cidade || DEFAULT_SETTINGS.pixCity;
+        settings.cardLink = row.link_cartao || "";
+        /* Se o código gravado tiver alguma letra trocada (CRC não bate),
+           usa o código exato do QR enviado enquanto a chave for a mesma. */
+        settings.pixCode = pixCodeValid(row.pix_codigo)
+          ? String(row.pix_codigo).trim()
+          : (String(settings.pixKey).trim().toLowerCase() === FIXED_PIX_KEY ? FIXED_PIX_CODE : "");
+      }
+      renderCart();
+      fillSettingsForm();
+      return true;
+    })
+    .catch(function(){ return false; });
+}
+function loadAdminData(){
+  if(!sb || !adminAuthed) return Promise.resolve(false);
+  return Promise.all([
+    sb.from("produtos").select("*").order("criado_em", { ascending: true }),
+    sb.from("pedidos").select("*").order("criado_em", { ascending: false }),
+    sb.from("perfis").select("*").order("nome", { ascending: true })
+  ]).then(function(results){
+    results.forEach(function(r){ if(r.error) throw r.error; });
+    adminProducts = (results[0].data || []).map(mapProduct);
+    orders = (results[1].data || []).map(mapOrder);
+    customers = (results[2].data || []).map(mapProfile)
+      .filter(function(c){ return c && c.email !== ADMIN_EMAIL; });
+    renderAdminStats(); renderAdminProducts(); renderAdminOrders();
+    renderAdminCustomers(); renderCategories();
+    return true;
+  }).catch(function(error){
+    toast(serverErrorMessage(error, "Não foi possível carregar os dados do servidor."));
+    return false;
+  });
+}
+function loadMyOrders(){
+  if(!sb || !currentCustomer) { myOrders = []; return Promise.resolve(false); }
+  return sb.from("pedidos").select("*").eq("cliente_id", currentCustomer.id)
+    .order("criado_em", { ascending: false })
+    .then(function(res){
+      if(res.error) throw res.error;
+      myOrders = (res.data || []).map(mapOrder);
+      renderAccount();
+      return true;
+    })
+    .catch(function(){
+      renderAccount();
+      return false;
+    });
+}
+function fetchProfile(user){
+  if(!sb || !user) return Promise.resolve(null);
+  return sb.from("perfis").select("*").eq("id", user.id).maybeSingle()
+    .then(function(res){
+      if(res.error) throw res.error;
+      if(res.data) return mapProfile(res.data);
+      var meta = user.user_metadata || {};
+      if(meta.nome){
+        var row = {
+          id: user.id, nome: meta.nome, email: user.email,
+          telefone: meta.telefone || "", documento: meta.documento || "",
+          endereco: meta.endereco || "", referencia: meta.referencia || "", cep: meta.cep || ""
+        };
+        return sb.from("perfis").upsert(row).select().single()
+          .then(function(r2){ return r2.error ? mapProfile(row) : mapProfile(r2.data); });
+      }
+      return null;
+    })
+    .catch(function(){ return null; });
+}
 
 var cart = {};            // id -> qty
 var activeCategory = "Todos";
 var searchTerm = "";
 var paymentKey = "pix";
-var adminAuthed = false;
 var editingId = null;
-var uploadedPhoto = "";   // dataURL aguardando salvar
+var uploadedPhoto = "";   // dataURL da foto escolhida, aguardando enviar ao servidor
 
 /* ---------- helpers ---------- */
 function $(id){ return document.getElementById(id); }
@@ -1276,6 +1448,7 @@ function normalize(s){
 }
 function productById(id){
   for(var i=0;i<products.length;i++) if(products[i].id === id) return products[i];
+  for(var j=0;j<adminProducts.length;j++) if(adminProducts[j].id === id) return adminProducts[j];
   return null;
 }
 function cartEntries(){
@@ -1336,12 +1509,33 @@ function renderCategories(){
   var dl = $("categoryList");
   if(dl){
     var all = {};
-    products.forEach(function(p){ if(p.category) all[p.category] = true; });
+    products.concat(adminProducts).forEach(function(p){ if(p.category) all[p.category] = true; });
     dl.innerHTML = Object.keys(all).map(function(c){ return '<option value="'+esc(c)+'"></option>'; }).join("");
+  }
+}
+function renderCatalogNotice(){
+  var note = $("catalogNotice");
+  if(!note) return;
+  if(catalogState === "loading"){
+    note.hidden = false;
+    note.innerHTML = "<b>Carregando produtos…</b> Buscando o catálogo no servidor da loja.";
+  }else if(catalogState === "empty"){
+    note.hidden = false;
+    note.innerHTML = "<b>Catálogo sendo atualizado:</b> os produtos abaixo são <b>exemplos</b> de como a loja vai ficar. Assim que a loja cadastrar os produtos reais, eles aparecem aqui para comprar.";
+  }else if(catalogState === "error"){
+    note.hidden = false;
+    note.innerHTML = "<b>Não foi possível carregar o catálogo agora.</b> Confira sua internet e toque em tentar de novo. Os produtos abaixo são apenas exemplos.";
+  }else{
+    note.hidden = true;
   }
 }
 function renderProducts(){
   renderCategories();
+  renderCatalogNotice();
+  if(catalogState === "loading"){
+    $("productGrid").innerHTML = '<div class="empty"><b>Carregando produtos…</b>Um instante, buscando no servidor da loja.</div>';
+    return;
+  }
   var term = normalize(searchTerm);
   var list = products.filter(function(p){
     if(!p.active) return false;
@@ -1351,12 +1545,16 @@ function renderProducts(){
   });
   var grid = $("productGrid");
   if(!list.length){
-    grid.innerHTML = '<div class="empty"><b>Nenhum produto encontrado</b>Tente outra busca ou categoria. Se a loja ainda não cadastrou produtos, fale com a loja pelo WhatsApp.</div>';
+    grid.innerHTML = '<div class="empty"><b>Nenhum produto encontrado</b>Tente outra busca ou categoria.'
+      + (catalogState === "error" ? '<br><br><button type="button" class="btn btn-green" data-retry-catalog="1">Tentar de novo</button>' : '')
+      + '</div>';
     return;
   }
   grid.innerHTML = list.map(function(p){
     var qty = cart[p.id] || 0;
-    var action = qty > 0
+    var action = p.demo
+      ? '<button type="button" class="btn btn-ghost add-btn" disabled>Exemplo — catálogo em atualização</button>'
+      : qty > 0
       ? '<div class="stepper" aria-label="Quantidade de '+esc(p.name)+' no carrinho">'
         + '<button type="button" data-dec="'+esc(p.id)+'" aria-label="Diminuir quantidade">−</button>'
         + '<span class="qty">'+qty+'</span>'
@@ -1365,6 +1563,7 @@ function renderProducts(){
     return '<article class="card">'
       + '<div class="card-media">'+mediaHtml(p)
       + (p.category ? '<span class="card-cat">'+esc(p.category)+'</span>' : '')
+      + (p.demo ? '<span class="demo-badge">Exemplo</span>' : '')
       + '</div>'
       + '<div class="card-body"><h3>'+esc(p.name)+'</h3>'
       + '<p class="card-desc">'+esc(p.desc||"")+'</p>'
@@ -1484,9 +1683,11 @@ function buildPixPayload(amount){
   return payload + crc16(payload);
 }
 function usingFixedPix(){
-  return String(settings.pixKey || "").trim().toLowerCase() === FIXED_PIX_KEY;
+  return pixCodeValid(settings.pixCode)
+    || String(settings.pixKey || "").trim().toLowerCase() === FIXED_PIX_KEY;
 }
 function currentPixPayload(amount){
+  if(pixCodeValid(settings.pixCode)) return String(settings.pixCode).trim();
   return usingFixedPix() ? FIXED_PIX_CODE : buildPixPayload(amount);
 }
 function pixAmountAlertHtml(amount){
@@ -1579,7 +1780,7 @@ function copyText(text, message){
   }
 }
 function copyPixKey(){
-  copyText(usingFixedPix() ? FIXED_PIX_KEY : settings.pixKey, "Chave Pix copiada");
+  copyText(settings.pixKey || FIXED_PIX_KEY, "Chave Pix copiada");
 }
 function fallbackCopy(text){
   var ta = document.createElement("textarea");
@@ -1748,6 +1949,11 @@ function finalizeOrder(){
     $("drawerBody").scrollTo({ top:0, behavior:"smooth" });
     return;
   }
+  if(demoMode){
+    alertBox.textContent = "O catálogo ainda está sendo atualizado e os produtos de exemplo não estão à venda. Fale com a loja pelo WhatsApp (21) 99921-2228.";
+    alertBox.classList.add("show");
+    return;
+  }
   if(!currentCustomer){
     pendingCheckout = true;
     openAuth("cadastrar", "Para finalizar a compra, cadastre-se com seu e-mail e crie sua senha — ou toque em Entrar se já tiver conta. Depois você volta ao checkout com seus dados preenchidos.");
@@ -1767,42 +1973,82 @@ function finalizeOrder(){
     }
     return;
   }
+  if(!sb){
+    alertBox.textContent = "Sem conexão com o servidor da loja. Confira sua internet e tente de novo.";
+    alertBox.classList.add("show");
+    return;
+  }
   alertBox.classList.remove("show");
 
   var t = totals();
-  var now = new Date();
-  var number = "PL-" + String(orders.length + 1).padStart(4,"0") + "-" + now.getFullYear();
-  var order = {
-    id: "o" + now.getTime(),
-    number: number,
-    date: now.toISOString(),
-    dateLabel: now.toLocaleString("pt-BR"),
-    customerId: currentCustomer ? currentCustomer.id : "",
-    customer: v.data,
-    items: entries.map(function(e){
-      return { id:e.product.id, name:e.product.name, price:e.product.price, qty:e.qty };
-    }),
+  var items = entries.map(function(e){
+    return { id:e.product.id, name:e.product.name, price:e.product.price, qty:e.qty };
+  });
+  var btn = $("checkoutBtn");
+  var label = $("checkoutBtnLabel");
+  btn.disabled = true;
+  label.textContent = "Registrando seu pedido no servidor…";
+
+  /* Atualiza o perfil com os dados conferidos no checkout (sem travar o pedido) */
+  var profileRow = {
+    id: currentCustomer.id, nome: v.data.nome, email: currentCustomer.email,
+    telefone: v.data.telefone, documento: v.data.documento,
+    endereco: v.data.endereco, referencia: v.data.referencia, cep: v.data.cep
+  };
+  sb.from("perfis").upsert(profileRow).then(function(){
+    currentCustomer.nome = v.data.nome;
+    currentCustomer.telefone = v.data.telefone;
+    currentCustomer.documento = v.data.documento;
+    currentCustomer.endereco = v.data.endereco;
+    currentCustomer.referencia = v.data.referencia;
+    currentCustomer.cep = v.data.cep;
+    renderAccountUI();
+  }).catch(function(){});
+
+  var orderRow = {
+    cliente_id: currentCustomer.id,
+    cliente_nome: v.data.nome,
+    cliente_email: v.data.email,
+    telefone: v.data.telefone,
+    documento: v.data.documento,
+    endereco: v.data.endereco,
+    referencia: v.data.referencia,
+    cep: v.data.cep,
+    itens: items,
     subtotal: t.subtotal,
-    delivery: t.delivery,
-    paymentKey: t.option.key,
-    paymentLabel: paymentLabelFor(t.option),
-    interest: t.interest,
+    entrega: t.delivery,
+    pagamento: t.option.key,
+    juros: t.interest,
     total: t.total,
-    pixCode: t.option.key === "pix" ? currentPixPayload(t.total) : "",
-    pixFixed: t.option.key === "pix" && usingFixedPix(),
     status: "novo"
   };
-  orders.unshift(order);
-  save(LS_ORDERS, orders);
-
-  var waUrl = "https://wa.me/" + WHATS_NUMBER + "?text=" + encodeURIComponent(buildWhatsMessage(order));
-
-  cart = {};
-  renderProducts();
-  renderCart();
-  closeCart();
-  showSuccess(order, waUrl);
-  window.open(waUrl, "_blank");
+  sb.from("pedidos").insert(orderRow).select().single()
+    .then(function(res){
+      if(res.error) throw res.error;
+      var order = mapOrder(res.data);
+      order.customer = v.data;
+      order.paymentLabel = paymentLabelFor(t.option);
+      order.pixCode = t.option.key === "pix" ? currentPixPayload(t.total) : "";
+      order.pixFixed = t.option.key === "pix" && usingFixedPix();
+      myOrders.unshift(order);
+      var waUrl = "https://wa.me/" + WHATS_NUMBER + "?text=" + encodeURIComponent(buildWhatsMessage(order));
+      cart = {};
+      renderProducts();
+      renderCart();
+      closeCart();
+      showSuccess(order, waUrl);
+      window.open(waUrl, "_blank");
+    })
+    .catch(function(error){
+      alertBox.textContent = serverErrorMessage(error,
+        "Não foi possível registrar o pedido no servidor. Confira sua internet e toque em finalizar de novo — seu carrinho continua aqui.");
+      alertBox.classList.add("show");
+      alertBox.scrollIntoView({ behavior:"smooth", block:"center" });
+    })
+    .then(function(){
+      btn.disabled = false;
+      label.textContent = "Finalizar e enviar pedido pelo WhatsApp";
+    });
 }
 function showSuccess(order, waUrl){
   var itemsHtml = order.items.map(function(it){
@@ -1825,7 +2071,7 @@ function showSuccess(order, waUrl){
           ? 'Escaneie o QR Code, copie o código Pix ou copie só a chave. Como este QR Code não tem valor embutido, <b>digite o total do pedido ao pagar</b>.'
           : 'QR Code com o valor exato do pedido.')
       + (settings.pixName ? '<br>Recebedor: <b>' + esc(settings.pixName) + '</b>' : '')
-      + '<br>Chave Pix: <b>' + esc(orderFixed ? FIXED_PIX_KEY : settings.pixKey) + '</b>'
+      + '<br>Chave Pix: <b>' + esc(settings.pixKey || FIXED_PIX_KEY) + '</b>'
       + '</p>'
       + pixBoxHtml(order.total, order.pixCode, "successPix", orderFixed)
       + '<p>Depois de pagar, <b>envie o comprovante no WhatsApp</b> junto com o pedido.</p></div>';
@@ -1846,21 +2092,33 @@ function hideSuccess(){
 }
 
 /* ---------- Conta do cliente ---------- */
-function makeSalt(){
-  var bytes = new Uint8Array(16);
-  if(window.crypto && crypto.getRandomValues) crypto.getRandomValues(bytes);
-  else for(var i=0;i<bytes.length;i++) bytes[i] = Math.floor(Math.random()*256);
-  return Array.prototype.map.call(bytes, function(b){ return b.toString(16).padStart(2,"0"); }).join("");
+var STORE_PUBLIC_URL = "https://dhyogoteixeira.github.io/codefixer/loja.html";
+function storeBaseLink(){
+  return STORE_PUBLIC_URL;
 }
-function hashPassword(salt, password){
-  if(!(window.crypto && crypto.subtle && crypto.subtle.digest)){
-    return Promise.reject(new Error("sem-web-crypto"));
+var authApplySeq = 0;
+function applyAuthUser(user){
+  var seq = ++authApplySeq;
+  authUser = user || null;
+  adminAuthed = isAdminUser(user);
+  if(!user || adminAuthed){
+    currentCustomer = null;
+    renderAccountUI();
+    if(adminAuthed && !$("adminView").hidden){ renderAdmin(); loadAdminData(); }
+    if(!user && !$("adminView").hidden) renderAdmin();
+    renderCartBadge();
+    return Promise.resolve();
   }
-  var data = new TextEncoder().encode(salt + ":" + password);
-  return crypto.subtle.digest("SHA-256", data).then(function(buf){
-    return Array.prototype.map.call(new Uint8Array(buf), function(b){
-      return b.toString(16).padStart(2,"0");
-    }).join("");
+  return fetchProfile(user).then(function(profile){
+    if(seq !== authApplySeq) return;
+    currentCustomer = profile || {
+      id: user.id, nome: "", email: String(user.email || "").toLowerCase(),
+      telefone: "", documento: "", endereco: "", referencia: "", cep: ""
+    };
+    renderAccountUI();
+    fillCheckoutFromCustomer(false);
+    if(location.hash === "#conta"){ renderAccount(); loadMyOrders(); }
+    renderCartBadge();
   });
 }
 function firstName(nome){ return String(nome || "").trim().split(/\s+/)[0] || ""; }
@@ -1869,7 +2127,7 @@ function renderAccountUI(){
   if(currentCustomer){
     box.innerHTML = '<button type="button" class="btn btn-ghost" id="myAccountBtn" title="Minha conta — ' + esc(currentCustomer.nome) + '">'
       + '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5"/></svg>'
-      + 'Olá, ' + esc(firstName(currentCustomer.nome)) + '</button>'
+      + (firstName(currentCustomer.nome) ? 'Olá, ' + esc(firstName(currentCustomer.nome)) : 'Minha conta') + '</button>'
       + '<button type="button" class="btn btn-ghost" id="customerLogoutBtn">Sair</button>';
     $("myAccountBtn").addEventListener("click", function(){ location.hash = "conta"; });
     $("customerLogoutBtn").addEventListener("click", logoutCustomer);
@@ -1881,7 +2139,7 @@ function renderAccountUI(){
   }
   var notice = $("checkoutAuthNotice");
   if(currentCustomer){
-    notice.innerHTML = '<div class="checkout-auth logged"><b>Comprando como ' + esc(currentCustomer.nome) + '</b>'
+    notice.innerHTML = '<div class="checkout-auth logged"><b>Comprando como ' + esc(currentCustomer.nome || currentCustomer.email) + '</b>'
       + esc(currentCustomer.email) + ' · Seus dados do cadastro já estão preenchidos abaixo — confira e edite se precisar.</div>';
     $("checkoutBtnLabel").textContent = "Finalizar e enviar pedido pelo WhatsApp";
   }else{
@@ -1925,6 +2183,7 @@ function setAuthTab(tab){
 function openAuth(tab, message){
   setAuthTab(tab || "entrar");
   var alertBox = $("authAlert");
+  alertBox.classList.remove("success");
   if(message){ alertBox.textContent = message; alertBox.classList.add("show"); }
   else { alertBox.textContent = ""; alertBox.classList.remove("show"); }
   $("authBackdrop").classList.add("open");
@@ -1955,23 +2214,28 @@ function afterCustomerAuth(message){
     }, 80);
   }else if(location.hash === "#conta"){
     renderAccount();
+    loadMyOrders();
   }
   renderCartBadge();
 }
 function loginCustomer(customer, message){
   currentCustomer = customer;
-  save(LS_SESSION, customer.id);
-  afterCustomerAuth(message || ("Bem-vindo(a) de volta, " + firstName(customer.nome) + "!"));
+  afterCustomerAuth(message || ("Bem-vindo(a) de volta" + (firstName(customer.nome) ? ", " + firstName(customer.nome) : "") + "!"));
 }
 function logoutCustomer(){
-  currentCustomer = null;
-  pendingCheckout = false;
-  try{ localStorage.removeItem(LS_SESSION); }catch(e){}
-  clearCheckoutFields();
-  renderAccountUI();
-  if(location.hash === "#conta") location.hash = "";
-  toast("Você saiu da sua conta");
-  renderCartBadge();
+  var done = function(){
+    authUser = null;
+    currentCustomer = null;
+    myOrders = [];
+    pendingCheckout = false;
+    clearCheckoutFields();
+    renderAccountUI();
+    if(location.hash === "#conta") location.hash = "";
+    toast("Você saiu da sua conta");
+    renderCartBadge();
+  };
+  if(sb) sb.auth.signOut().then(done).catch(done);
+  else done();
 }
 function markAuthFields(attr, errors){
   var first = null;
@@ -1984,9 +2248,10 @@ function markAuthFields(attr, errors){
   }
   return first;
 }
-function authError(message){
+function authError(message, success){
   var alertBox = $("authAlert");
   alertBox.textContent = message;
+  alertBox.classList.toggle("success", !!success);
   alertBox.classList.add("show");
   alertBox.scrollIntoView({ behavior:"smooth", block:"center" });
 }
@@ -2006,37 +2271,56 @@ function handleRegister(ev){
   var errors = customerDataErrors(d);
   if(senha.length < 8) errors.senha = true;
   if(senha2 !== senha || !senha2) errors.senha2 = true;
-  var duplicate = !errors.email && !!customerByEmail(d.email);
-  if(duplicate) errors.email = true;
   var first = markAuthFields("data-rfield", errors);
   if(Object.keys(errors).length){
-    authError(duplicate
-      ? "Já existe uma conta com este e-mail neste aparelho. Toque em Entrar e use sua senha."
-      : "Confira os campos marcados: todos são obrigatórios e a senha precisa ter pelo menos 8 caracteres.");
+    authError("Confira os campos marcados: todos são obrigatórios e a senha precisa ter pelo menos 8 caracteres.");
     if(first) first.focus({ preventScroll:true });
     return;
   }
+  if(d.email === ADMIN_EMAIL){
+    authError("Este e-mail é do administrador da loja. Use outro e-mail para se cadastrar como cliente.");
+    return;
+  }
+  if(!sb){ authError("Sem conexão com o servidor da loja. Confira sua internet e tente de novo."); return; }
   var btn = $("registerSubmitBtn");
   btn.disabled = true;
-  var salt = makeSalt();
-  hashPassword(salt, senha).then(function(hash){
-    var customer = {
-      id: "c" + Date.now().toString(36) + Math.floor(Math.random()*1e6).toString(36),
-      nome: d.nome, email: d.email, telefone: d.telefone, documento: d.documento,
-      endereco: d.endereco, referencia: d.referencia, cep: d.cep,
-      salt: salt, passHash: hash, createdAt: new Date().toISOString()
-    };
-    customers.push(customer);
-    if(!save(LS_CUSTOMERS, customers)){
-      customers.pop();
-      authError("Não foi possível salvar sua conta neste aparelho. Libere espaço e tente de novo.");
-      return;
+  btn.textContent = "Criando sua conta…";
+  sb.auth.signUp({
+    email: d.email, password: senha,
+    options: { data: {
+      nome: d.nome, telefone: d.telefone, documento: d.documento,
+      endereco: d.endereco, referencia: d.referencia, cep: d.cep
+    } }
+  }).then(function(res){
+    if(res.error) throw res.error;
+    var user = res.data && res.data.user;
+    var session = res.data && res.data.session;
+    if(user && Array.isArray(user.identities) && user.identities.length === 0){
+      authError("Já existe uma conta com este e-mail. Toque em Entrar e use sua senha.");
+      return null;
     }
-    $("registerForm").reset();
-    loginCustomer(customer, "Conta criada! Bem-vindo(a), " + firstName(customer.nome) + "!");
-  }).catch(function(){
-    authError("Este navegador não conseguiu proteger sua senha. Tente em um navegador atualizado.");
-  }).then(function(){ btn.disabled = false; });
+    if(!user || !session){
+      authError("Conta criada! Confira seu e-mail para confirmar o cadastro e depois entre com seu e-mail e senha.", true);
+      setAuthTab("entrar");
+      $("lgEmail").value = d.email;
+      return null;
+    }
+    authUser = user;
+    var row = {
+      id: user.id, nome: d.nome, email: d.email, telefone: d.telefone,
+      documento: d.documento, endereco: d.endereco, referencia: d.referencia, cep: d.cep
+    };
+    return sb.from("perfis").upsert(row).select().single().then(function(r2){
+      if(r2.error) throw r2.error;
+      $("registerForm").reset();
+      loginCustomer(mapProfile(r2.data), "Conta criada! Bem-vindo(a), " + firstName(d.nome) + "!");
+    });
+  }).catch(function(error){
+    authError(serverErrorMessage(error, "Não foi possível criar sua conta agora. Tente de novo em instantes."));
+  }).then(function(){
+    btn.disabled = false;
+    btn.textContent = "Criar minha conta";
+  });
 }
 function handleCustomerLogin(ev){
   ev.preventDefault();
@@ -2051,31 +2335,37 @@ function handleCustomerLogin(ev){
     if(first) first.focus({ preventScroll:true });
     return;
   }
-  var customer = customerByEmail(email);
-  if(!customer){
-    /* Erro genérico: não revelar se o e-mail existe. */
-    authError("E-mail ou senha incorretos. Confira e tente de novo, ou cadastre-se.");
+  if(email === ADMIN_EMAIL){
+    authError("Este e-mail é do administrador da loja. Entre pelo link do administrador, separado da loja do cliente.");
     return;
   }
+  if(!sb){ authError("Sem conexão com o servidor da loja. Confira sua internet e tente de novo."); return; }
   var btn = $("loginSubmitBtn");
   btn.disabled = true;
-  hashPassword(customer.salt, senha).then(function(hash){
-    if(hash !== customer.passHash){
-      authError("E-mail ou senha incorretos. Confira e tente de novo, ou cadastre-se.");
-      return;
-    }
-    $("loginFormCustomer").reset();
-    loginCustomer(customer);
-  }).catch(function(){
-    authError("Este navegador não conseguiu verificar sua senha. Tente em um navegador atualizado.");
-  }).then(function(){ btn.disabled = false; });
+  btn.textContent = "Entrando…";
+  sb.auth.signInWithPassword({ email: email, password: senha })
+    .then(function(res){
+      if(res.error) throw res.error;
+      var user = res.data && res.data.user;
+      authUser = user;
+      return fetchProfile(user).then(function(profile){
+        $("loginFormCustomer").reset();
+        loginCustomer(profile || {
+          id: user.id, nome: "", email: email, telefone: "", documento: "",
+          endereco: "", referencia: "", cep: ""
+        });
+      });
+    })
+    .catch(function(error){
+      authError(serverErrorMessage(error, "E-mail ou senha incorretos. Confira e tente de novo, ou cadastre-se."));
+    })
+    .then(function(){
+      btn.disabled = false;
+      btn.textContent = "Entrar";
+    });
 }
 function customerOrders(){
-  if(!currentCustomer) return [];
-  return orders.filter(function(o){
-    if(o.customerId) return o.customerId === currentCustomer.id;
-    return o.customer && String(o.customer.email || "").trim().toLowerCase() === currentCustomer.email;
-  });
+  return myOrders;
 }
 function renderAccount(){
   if(!currentCustomer) return;
@@ -2095,7 +2385,7 @@ function renderAccount(){
   var mine = customerOrders();
   var box = $("accountOrderList");
   if(!mine.length){
-    box.innerHTML = '<div class="empty"><b>Você ainda não fez pedidos neste aparelho</b>Quando finalizar uma compra, o pedido aparece aqui com o status.</div>';
+    box.innerHTML = '<div class="empty"><b>Você ainda não fez pedidos</b>Quando finalizar uma compra, o pedido aparece aqui com o status, em qualquer aparelho.</div>';
     return;
   }
   box.innerHTML = mine.map(function(o){
@@ -2128,39 +2418,34 @@ function showAccount(){
   $("siteHeader").hidden = false;
   closeCart();
   renderAccount();
+  loadMyOrders();
   window.scrollTo(0,0);
   renderCartBadge();
 }
 
 /* ---------- Admin: clientes e redefinição de senha ---------- */
 var editingCustomerId = null;
-var resetCustomerId = null;
 function renderAdminCustomers(){
   var box = $("adminCustomerList");
   if(!box) return;
   if(!customers.length){
-    box.innerHTML = '<div class="empty"><b>Nenhum cliente cadastrado neste aparelho</b>Quando um cliente se cadastrar na loja neste aparelho, o cadastro aparece aqui para você editar e enviar link de nova senha.</div>';
+    box.innerHTML = '<div class="empty"><b>Nenhum cliente cadastrado ainda</b>Quando um cliente se cadastrar na loja, o cadastro aparece aqui — de qualquer aparelho — para você editar e enviar link de nova senha.</div>';
     return;
   }
   box.innerHTML = customers.map(function(c){
-    var telDigits = onlyDigits(c.telefone);
-    var created = c.createdAt ? new Date(c.createdAt).toLocaleDateString("pt-BR") : "";
-    var resetInfo = (c.resetExpires && c.resetExpires > Date.now())
-      ? '<br><b>Link de nova senha ativo</b> até ' + esc(new Date(c.resetExpires).toLocaleString("pt-BR"))
-      : "";
     return '<article class="order-card">'
       + '<div class="order-top"><div><b>' + esc(c.nome) + '</b>'
-      + '<small>' + esc(c.email) + (created ? ' · cadastrado em ' + esc(created) : '') + '</small></div></div>'
+      + '<small>' + esc(c.email) + '</small></div></div>'
       + '<div class="order-meta">'
       + '<b>Telefone/WhatsApp:</b> ' + esc(c.telefone) + '<br>'
       + '<b>CPF/CNPJ:</b> ' + esc(c.documento) + '<br>'
       + '<b>Endereço:</b> ' + esc(c.endereco) + '<br>'
       + '<b>Ponto de referência:</b> ' + esc(c.referencia) + ' · <b>CEP:</b> ' + esc(c.cep)
-      + resetInfo
       + '</div>'
       + '<div style="display:flex;gap:9px;flex-wrap:wrap;margin-top:13px">'
       + '<button type="button" class="btn btn-ghost" data-edit-customer="' + esc(c.id) + '">Editar cadastro</button>'
-      + '<button type="button" class="btn btn-wa" data-reset-customer="' + esc(c.id) + '">Enviar link para trocar a senha</button>'
+      + '<button type="button" class="btn btn-green" data-reset-customer="' + esc(c.id) + '">Enviar link de nova senha por e-mail</button>'
+      + '<button type="button" class="btn btn-wa" data-reset-wa="' + esc(c.id) + '">Avisar no WhatsApp</button>'
       + '</div></article>';
   }).join("");
 }
@@ -2170,6 +2455,8 @@ function startEditCustomer(id){
   editingCustomerId = id;
   $("ecNome").value = c.nome || "";
   $("ecEmail").value = c.email || "";
+  $("ecEmail").readOnly = true;
+  $("ecEmail").title = "O e-mail de login não muda por esta tela";
   $("ecTelefone").value = c.telefone || "";
   $("ecDocumento").value = c.documento || "";
   $("ecEndereco").value = c.endereco || "";
@@ -2184,10 +2471,10 @@ function startEditCustomer(id){
 function handleCustomerEdit(ev){
   ev.preventDefault();
   var c = customerById(editingCustomerId);
-  if(!c) return;
+  if(!c || !sb) return;
   var d = {
     nome: $("ecNome").value.trim(),
-    email: $("ecEmail").value.trim().toLowerCase(),
+    email: c.email,
     telefone: $("ecTelefone").value.trim(),
     documento: $("ecDocumento").value.trim(),
     endereco: $("ecEndereco").value.trim(),
@@ -2195,66 +2482,56 @@ function handleCustomerEdit(ev){
     cep: $("ecCep").value.trim()
   };
   var errors = customerDataErrors(d);
-  var duplicate = !errors.email && customers.some(function(x){
-    return x.id !== c.id && x.email === d.email;
-  });
-  if(duplicate) errors.email = true;
   var first = markAuthFields("data-efield", errors);
   if(Object.keys(errors).length){
     var alertBox = $("customerEditAlert");
-    alertBox.textContent = duplicate
-      ? "Este e-mail já é de outro cliente cadastrado neste aparelho."
-      : "Confira os campos marcados: todos são obrigatórios.";
+    alertBox.textContent = "Confira os campos marcados: todos são obrigatórios.";
     alertBox.classList.add("show");
     if(first) first.focus({ preventScroll:true });
     return;
   }
-  c.nome = d.nome; c.email = d.email; c.telefone = d.telefone; c.documento = d.documento;
-  c.endereco = d.endereco; c.referencia = d.referencia; c.cep = d.cep;
-  save(LS_CUSTOMERS, customers);
-  editingCustomerId = null;
-  $("customerEditCard").hidden = true;
-  renderAdminCustomers();
-  if(currentCustomer && currentCustomer.id === c.id){
-    renderAccountUI();
-    fillCheckoutFromCustomer(true);
-    renderAccount();
-  }
-  toast("Cadastro de " + firstName(c.nome) + " atualizado");
+  var btn = ev.target.querySelector('button[type="submit"]');
+  if(btn) btn.disabled = true;
+  sb.from("perfis").update({
+    nome: d.nome, telefone: d.telefone, documento: d.documento,
+    endereco: d.endereco, referencia: d.referencia, cep: d.cep
+  }).eq("id", c.id).select().single()
+    .then(function(res){
+      if(res.error) throw res.error;
+      var updated = mapProfile(res.data);
+      customers = customers.map(function(x){ return x.id === c.id ? updated : x; });
+      editingCustomerId = null;
+      $("customerEditCard").hidden = true;
+      renderAdminCustomers();
+      toast("Cadastro de " + firstName(updated.nome) + " atualizado no servidor");
+    })
+    .catch(function(error){
+      var alertBox = $("customerEditAlert");
+      alertBox.textContent = serverErrorMessage(error, "Não foi possível salvar o cadastro no servidor. Tente de novo.");
+      alertBox.classList.add("show");
+    })
+    .then(function(){ if(btn) btn.disabled = false; });
 }
-function storeBaseLink(){
-  if(settings.storeLink) return settings.storeLink.replace(/[?#].*$/, "");
-  /* Gera automaticamente a partir do endereço atual da loja, removendo
-     admin.html/#admin quando o painel foi aberto pelo link do administrador. */
-  var path = location.pathname || "";
-  if(/admin\.html$/i.test(path)) path = path.replace(/admin\.html$/i, "loja.html");
-  return location.origin + path;
-}
-function sendResetLink(id){
+function sendResetLink(id, viaWhats){
   var c = customerById(id);
-  if(!c) return;
-  var bytes = new Uint8Array(16);
-  if(window.crypto && crypto.getRandomValues) crypto.getRandomValues(bytes);
-  else for(var i=0;i<bytes.length;i++) bytes[i] = Math.floor(Math.random()*256);
-  var code = Array.prototype.map.call(bytes, function(b){
-    return b.toString(16).padStart(2,"0");
-  }).join("");
-  hashPassword("redefinir", code).then(function(hash){
-    c.resetHash = hash;
-    c.resetExpires = Date.now() + 24 * 60 * 60 * 1000;
-    save(LS_CUSTOMERS, customers);
-    renderAdminCustomers();
-    var link = storeBaseLink() + "?redefinir=" + code;
-    var msg = "Olá, " + firstName(c.nome) + "! Aqui é da Peça & Leve.\n"
-      + "Para criar uma nova senha da sua conta, toque neste link (válido por 24 horas):\n"
-      + link + "\n\nSe você não pediu a troca de senha, ignore esta mensagem.";
-    var tel = onlyDigits(c.telefone);
-    var waUrl = "https://wa.me/" + (tel.length >= 12 ? tel : "55" + tel) + "?text=" + encodeURIComponent(msg);
-    window.open(waUrl, "_blank");
-    toast("Link de nova senha gerado para " + firstName(c.nome) + " (válido por 24h)");
-  }).catch(function(){
-    toast("Este navegador não conseguiu gerar o link. Tente em um navegador atualizado.");
-  });
+  if(!c || !sb) return;
+  sb.auth.resetPasswordForEmail(c.email, { redirectTo: storeBaseLink() })
+    .then(function(res){
+      if(res.error) throw res.error;
+      toast("Link de nova senha enviado para " + c.email);
+      if(viaWhats){
+        var msg = "Olá, " + firstName(c.nome) + "! Aqui é da Peça & Leve.\n"
+          + "Enviei para o seu e-mail (" + c.email + ") um link para você criar uma nova senha da sua conta na loja. "
+          + "É só abrir o e-mail, tocar no link e escolher a nova senha.\n\n"
+          + "Se você não pediu a troca de senha, ignore esta mensagem.";
+        var tel = onlyDigits(c.telefone);
+        var waUrl = "https://wa.me/" + (tel.length >= 12 ? tel : "55" + tel) + "?text=" + encodeURIComponent(msg);
+        window.open(waUrl, "_blank");
+      }
+    })
+    .catch(function(error){
+      toast(serverErrorMessage(error, "Não foi possível enviar o link agora. Tente de novo em instantes."));
+    });
 }
 function closeReset(){
   $("resetBackdrop").classList.remove("open");
@@ -2264,6 +2541,7 @@ function closeReset(){
 }
 function openReset(message, valid){
   var alertBox = $("resetAlert");
+  alertBox.classList.remove("success");
   if(message){ alertBox.textContent = message; alertBox.classList.add("show"); }
   else { alertBox.textContent = ""; alertBox.classList.remove("show"); }
   $("resetForm").hidden = !valid;
@@ -2272,38 +2550,27 @@ function openReset(message, valid){
   if(valid) setTimeout(function(){ $("rsSenha").focus({ preventScroll:true }); }, 60);
 }
 function checkResetLink(){
-  var code = "";
-  try{ code = new URLSearchParams(location.search).get("redefinir") || ""; }catch(e){}
-  if(!code) return;
-  try{ history.replaceState(null, "", "?" + (location.hash || "")); }catch(e){}
-  var candidates = customers.filter(function(c){
-    return c.resetHash && c.resetExpires && c.resetExpires > Date.now();
-  });
-  if(!candidates.length){
-    openReset("Este link de redefinição é inválido ou já expirou. Peça um novo link pelo WhatsApp da loja: (21) 99921-2228.", false);
-    return;
+  var hash = location.hash || "";
+  var isRecovery = /type=recovery/.test(hash);
+  var isInvite = /type=invite/.test(hash);
+  if(/error=/.test(hash) && (isRecovery || isInvite || /otp_expired|access_denied/.test(hash))){
+    recoveryMode = false;
+    openReset("Este link é inválido ou já expirou. Peça um novo link: na tela de entrar, toque em “Esqueci minha senha”, ou fale com a loja pelo WhatsApp (21) 99921-2228.", false);
+    return true;
   }
-  hashPassword("redefinir", code).then(function(hash){
-    var found = null;
-    candidates.forEach(function(c){ if(c.resetHash === hash) found = c; });
-    if(!found){
-      openReset("Este link de redefinição é inválido ou já expirou. Peça um novo link pelo WhatsApp da loja: (21) 99921-2228.", false);
-      return;
-    }
-    resetCustomerId = found.id;
-    $("resetSubtitle").textContent = "Olá, " + firstName(found.nome) + "! Escolha uma nova senha para a sua conta (" + found.email + ").";
+  if(isRecovery || isInvite){
+    recoveryMode = true;
+    $("resetTitle").textContent = isInvite ? "Definir sua senha" : "Criar nova senha";
+    $("resetSubtitle").textContent = isInvite
+      ? "Bem-vindo(a) à Peça & Leve! Escolha a senha de acesso da sua conta."
+      : "Escolha uma nova senha para a sua conta na Peça & Leve.";
     openReset("", true);
-  }).catch(function(){
-    openReset("Este navegador não conseguiu validar o link. Tente em um navegador atualizado.", false);
-  });
+    return true;
+  }
+  return false;
 }
 function handleResetSubmit(ev){
   ev.preventDefault();
-  var c = customerById(resetCustomerId);
-  if(!c || !c.resetHash || !c.resetExpires || c.resetExpires <= Date.now()){
-    openReset("Este link de redefinição é inválido ou já expirou. Peça um novo link pelo WhatsApp da loja: (21) 99921-2228.", false);
-    return;
-  }
   var senha = $("rsSenha").value;
   var senha2 = $("rsSenha2").value;
   var errors = {};
@@ -2314,24 +2581,42 @@ function handleResetSubmit(ev){
     if(first) first.focus({ preventScroll:true });
     return;
   }
+  if(!sb){ openReset("Sem conexão com o servidor da loja. Confira sua internet e tente de novo.", true); return; }
   var btn = $("resetSubmitBtn");
   btn.disabled = true;
-  var salt = makeSalt();
-  hashPassword(salt, senha).then(function(hash){
-    c.salt = salt;
-    c.passHash = hash;
-    delete c.resetHash;
-    delete c.resetExpires;
-    save(LS_CUSTOMERS, customers);
-    resetCustomerId = null;
-    $("resetForm").reset();
-    closeReset();
-    renderAdminCustomers();
-    openAuth("entrar", "Senha atualizada com sucesso! Entre com seu e-mail e a nova senha.");
-    toast("Nova senha salva");
-  }).catch(function(){
-    openReset("Este navegador não conseguiu proteger sua senha. Tente em um navegador atualizado.", true);
-  }).then(function(){ btn.disabled = false; });
+  btn.textContent = "Salvando nova senha…";
+  sb.auth.updateUser({ password: senha })
+    .then(function(res){
+      if(res.error) throw res.error;
+      var user = res.data && res.data.user;
+      recoveryMode = false;
+      $("resetForm").reset();
+      closeReset();
+      try{ history.replaceState(null, "", location.pathname + location.search); }catch(e){}
+      toast("Nova senha salva");
+      if(isAdminUser(user)){
+        authUser = user;
+        adminAuthed = true;
+        location.hash = "admin";
+        showAdmin();
+        loadAdminData();
+      }else if(user){
+        return fetchProfile(user).then(function(profile){
+          loginCustomer(profile || {
+            id: user.id, nome: "", email: String(user.email || "").toLowerCase(),
+            telefone: "", documento: "", endereco: "", referencia: "", cep: ""
+          }, "Senha atualizada! Você já está na sua conta.");
+        });
+      }
+    })
+    .catch(function(error){
+      openReset(serverErrorMessage(error,
+        "Não foi possível salvar a nova senha. O link pode ter expirado: peça um novo em “Esqueci minha senha”."), true);
+    })
+    .then(function(){
+      btn.disabled = false;
+      btn.textContent = "Salvar nova senha";
+    });
 }
 
 /* ---------- Administrador ---------- */
@@ -2370,25 +2655,40 @@ function route(){
   else if(location.hash === "#conta") showAccount();
   else showStore();
 }
+function fillSettingsForm(){
+  var ids = ["setPixKey","setPixName","setPixCity","setPixCode","setCardLink"];
+  for(var i=0;i<ids.length;i++){
+    if(document.activeElement && document.activeElement.id === ids[i]) return;
+  }
+  if(!$("setPixKey")) return;
+  $("setPixKey").value = settings.pixKey;
+  $("setPixName").value = settings.pixName;
+  $("setPixCity").value = settings.pixCity;
+  $("setPixCode").value = settings.pixCode;
+  $("setCardLink").value = settings.cardLink;
+}
 function renderAdmin(){
   $("adminLogin").hidden = adminAuthed;
   $("adminPanel").hidden = !adminAuthed;
-  if(!adminAuthed) return;
-  $("defaultPassNotice").hidden = !(adminPassword === "1234" && adminEmail === DEFAULT_ADMIN_EMAIL);
-  $("pwEmail").value = adminEmail;
+  if(!adminAuthed){
+    if(!$("loginEmail").value) $("loginEmail").value = ADMIN_EMAIL;
+    if(authUser && !isAdminUser(authUser)){
+      var alertBox = $("adminLoginAlert");
+      alertBox.textContent = "A conta " + (authUser.email || "") + " não é a do administrador. Entre com pecaleva26@gmail.com para abrir o painel.";
+      alertBox.classList.add("show");
+    }
+    return;
+  }
+  $("pwEmail").value = ADMIN_EMAIL;
+  fillSettingsForm();
   renderAdminStats();
   renderAdminProducts();
   renderAdminOrders();
   renderAdminCustomers();
   renderCategories();
-  $("setPixKey").value = settings.pixKey;
-  $("setPixName").value = settings.pixName;
-  $("setPixCity").value = settings.pixCity;
-  $("setCardLink").value = settings.cardLink;
-  $("setStoreLink").value = settings.storeLink;
 }
 function renderAdminStats(){
-  $("statProducts").textContent = products.filter(function(p){ return p.active; }).length;
+  $("statProducts").textContent = adminProducts.filter(function(p){ return p.active; }).length;
   $("statOrders").textContent = orders.length;
   var revenue = orders.filter(function(o){ return o.status !== "cancelado"; })
     .reduce(function(s,o){ return s + (o.total || 0); }, 0);
@@ -2396,11 +2696,11 @@ function renderAdminStats(){
 }
 function renderAdminProducts(){
   var box = $("adminProductList");
-  if(!products.length){
-    box.innerHTML = '<div class="empty"><b>Nenhum produto cadastrado</b>Use o formulário acima para adicionar o primeiro produto da loja.</div>';
+  if(!adminProducts.length){
+    box.innerHTML = '<div class="empty"><b>Nenhum produto no servidor ainda</b>Adicione o primeiro produto no formulário acima, com foto, ou importe os produtos de exemplo para começar. O que você salvar aqui aparece para todos os clientes.</div>';
     return;
   }
-  box.innerHTML = products.map(function(p){
+  box.innerHTML = adminProducts.map(function(p){
     var thumbInner = p.photo ? '<img src="'+esc(p.photo)+'" alt="" />' : iconSvg(p.icon || "bag");
     var colors = (p.color || "#0b6b4a,#083d2c").split(",");
     var thumbStyle = p.photo ? "" : ' style="background:linear-gradient(135deg,'+esc(colors[0])+','+esc(colors[1]||colors[0])+')"';
@@ -2421,7 +2721,7 @@ var armedDeleteOrderId = null;
 function renderAdminOrders(){
   var box = $("adminOrderList");
   if(!orders.length){
-    box.innerHTML = '<div class="empty"><b>Nenhum pedido ainda</b>Quando um cliente finalizar uma compra neste aparelho, o pedido aparece aqui. Os pedidos também chegam pelo WhatsApp da loja.</div>';
+    box.innerHTML = '<div class="empty"><b>Nenhum pedido ainda</b>Quando um cliente finalizar uma compra, o pedido aparece aqui na hora — e também chega pelo WhatsApp da loja.</div>';
     return;
   }
   box.innerHTML = orders.map(function(o){
@@ -2455,7 +2755,7 @@ function renderAdminOrders(){
       + (armedDeleteOrderId === o.id
         ? '<div class="order-delete-confirm"><b>Excluir este pedido?</b><br>'
           + 'Pedido <b>'+esc(o.number)+'</b> de <b>'+esc(c.nome)+'</b>, total de <b>'+money(o.total)+'</b> (status: '+esc(STATUS_LABELS[o.status]||o.status)+'). '
-          + 'Ele some da lista do painel e do histórico do cliente neste aparelho. Não dá para desfazer.'
+          + 'Ele some da lista do painel e do histórico do cliente. Não dá para desfazer.'
           + '<span class="auth-row"><button type="button" class="btn btn-danger-solid" data-confirm-delete-order="'+esc(o.id)+'">Confirmar exclusão</button>'
           + '<button type="button" class="btn btn-ghost" data-cancel-delete-order="1">Cancelar</button></span></div>'
         : '<div class="order-delete-row"><button type="button" class="btn btn-danger" data-delete-order="'+esc(o.id)+'">Excluir pedido</button></div>')
@@ -2530,8 +2830,20 @@ document.addEventListener("click", function(ev){
     var el = t.closest ? t.closest("[" + name + "]") : null;
     return el ? el.getAttribute(name) : null;
   }
+  if(closestAttr("data-retry-catalog")){
+    catalogState = "loading";
+    renderProducts();
+    loadCatalog();
+    loadSettings();
+    return;
+  }
   var add = closestAttr("data-add");
   if(add){
+    var addProduct = productById(add);
+    if(addProduct && addProduct.demo){
+      toast("Produto de exemplo: o catálogo real ainda está sendo atualizado");
+      return;
+    }
     cart[add] = (cart[add] || 0) + 1;
     renderProducts(); renderCart();
     var p = productById(add);
@@ -2558,16 +2870,24 @@ document.addEventListener("click", function(ev){
       setTimeout(function(){
         if(delBtn.isConnected){ delBtn.removeAttribute("data-armed"); delBtn.textContent = "Excluir"; }
       }, 4000);
-      toast("Toque de novo em \"Confirmar exclusão?\" para excluir " + prod.name);
+      toast("Toque de novo em \"Confirmar exclusão?\" para excluir " + prod.name + " do servidor");
       return;
     }
-    if(prod){
-      products = products.filter(function(x){ return x.id !== del; });
-      delete cart[del];
-      save(LS_PRODUCTS, products);
-      if(editingId === del) resetProductForm();
-      renderAdminProducts(); renderAdminStats(); renderProducts(); renderCart();
-      toast("Produto excluído");
+    if(prod && sb){
+      delBtn.disabled = true;
+      delBtn.textContent = "Excluindo…";
+      sb.from("produtos").delete().eq("id", del).then(function(res){
+        if(res.error) throw res.error;
+        adminProducts = adminProducts.filter(function(x){ return x.id !== del; });
+        delete cart[del];
+        if(editingId === del) resetProductForm();
+        renderAdminProducts(); renderAdminStats(); renderCart();
+        loadCatalog();
+        toast("Produto excluído do servidor");
+      }).catch(function(error){
+        toast(serverErrorMessage(error, "Não foi possível excluir o produto. Tente de novo."));
+        renderAdminProducts();
+      });
     }
     return;
   }
@@ -2576,21 +2896,36 @@ document.addEventListener("change", function(ev){
   var t = ev.target;
   if(t.hasAttribute && t.hasAttribute("data-toggle")){
     var p = productById(t.getAttribute("data-toggle"));
-    if(p){
-      p.active = t.checked;
-      save(LS_PRODUCTS, products);
-      renderAdminProducts(); renderAdminStats(); renderProducts();
-      toast(p.active ? "Produto ativado na loja" : "Produto desativado");
+    if(p && sb){
+      var wanted = t.checked;
+      t.disabled = true;
+      sb.from("produtos").update({ ativo: wanted }).eq("id", p.id).then(function(res){
+        if(res.error) throw res.error;
+        p.active = wanted;
+        renderAdminProducts(); renderAdminStats();
+        loadCatalog();
+        toast(wanted ? "Produto ativado: já aparece para o cliente" : "Produto desativado da loja");
+      }).catch(function(error){
+        toast(serverErrorMessage(error, "Não foi possível mudar o produto. Tente de novo."));
+        renderAdminProducts();
+      });
     }
   }
   if(t.hasAttribute && t.hasAttribute("data-status")){
     var id = t.getAttribute("data-status");
-    for(var i=0;i<orders.length;i++){
-      if(orders[i].id === id){ orders[i].status = t.value; break; }
+    var wantedStatus = t.value;
+    if(sb){
+      t.disabled = true;
+      sb.from("pedidos").update({ status: wantedStatus }).eq("id", id).then(function(res){
+        if(res.error) throw res.error;
+        orders.forEach(function(o){ if(o.id === id) o.status = wantedStatus; });
+        renderAdminOrders(); renderAdminStats();
+        toast("Status do pedido atualizado");
+      }).catch(function(error){
+        toast(serverErrorMessage(error, "Não foi possível atualizar o status. Tente de novo."));
+        renderAdminOrders();
+      });
     }
-    save(LS_ORDERS, orders);
-    renderAdminOrders(); renderAdminStats();
-    toast("Status do pedido atualizado");
   }
 });
 
@@ -2612,7 +2947,7 @@ $("logoLink").addEventListener("click", function(ev){
 $("backToStoreBtn").addEventListener("click", function(){ location.hash = ""; });
 window.addEventListener("hashchange", route);
 document.addEventListener("keydown", function(ev){
-  if(ev.key === "Escape"){ closeAuth(); closeCart(); hideSuccess(); }
+  if(ev.key === "Escape"){ closeAuth(); closeReset(); closeCart(); hideSuccess(); }
 });
 
 $("ckTelefone").addEventListener("input", function(){ this.value = maskPhone(this.value); });
@@ -2638,11 +2973,25 @@ $("goLoginBtn").addEventListener("click", function(){ setAuthTab("entrar"); });
 $("registerForm").addEventListener("submit", handleRegister);
 $("loginFormCustomer").addEventListener("submit", handleCustomerLogin);
 $("forgotPasswordBtn").addEventListener("click", function(){
-  var email = $("lgEmail").value.trim();
-  var msg = "Olá! Esqueci minha senha da loja Peça & Leve."
-    + (email ? " Meu e-mail de cadastro é: " + email + "." : "")
-    + " Pode me enviar o link para trocar a senha?";
-  window.open("https://wa.me/" + WHATS_NUMBER + "?text=" + encodeURIComponent(msg), "_blank");
+  var email = $("lgEmail").value.trim().toLowerCase();
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)){
+    markAuthFields("data-lfield", { email:true });
+    authError("Digite seu e-mail de cadastro acima e toque de novo em “Esqueci minha senha” para receber o link de troca.");
+    $("lgEmail").focus({ preventScroll:true });
+    return;
+  }
+  if(!sb){ authError("Sem conexão com o servidor da loja. Confira sua internet e tente de novo."); return; }
+  var btn = this;
+  btn.disabled = true;
+  sb.auth.resetPasswordForEmail(email, { redirectTo: storeBaseLink() })
+    .then(function(res){
+      if(res.error) throw res.error;
+      authError("Enviamos um link para " + email + ". Abra seu e-mail, toque no link e crie uma nova senha. Se não encontrar, confira a caixa de spam.", true);
+    })
+    .catch(function(error){
+      authError(serverErrorMessage(error, "Não foi possível enviar o link agora. Tente de novo em instantes."));
+    })
+    .then(function(){ btn.disabled = false; });
 });
 $("resetCloseBtn").addEventListener("click", closeReset);
 $("resetBackdrop").addEventListener("click", function(ev){
@@ -2653,7 +3002,9 @@ $("adminCustomerList").addEventListener("click", function(ev){
   var editBtn = ev.target.closest ? ev.target.closest("[data-edit-customer]") : null;
   if(editBtn){ startEditCustomer(editBtn.getAttribute("data-edit-customer")); return; }
   var resetBtn = ev.target.closest ? ev.target.closest("[data-reset-customer]") : null;
-  if(resetBtn) sendResetLink(resetBtn.getAttribute("data-reset-customer"));
+  if(resetBtn){ sendResetLink(resetBtn.getAttribute("data-reset-customer"), false); return; }
+  var resetWaBtn = ev.target.closest ? ev.target.closest("[data-reset-wa]") : null;
+  if(resetWaBtn) sendResetLink(resetWaBtn.getAttribute("data-reset-wa"), true);
 });
 $("adminOrderList").addEventListener("click", function(ev){
   var delBtn = ev.target.closest ? ev.target.closest("[data-delete-order]") : null;
@@ -2673,13 +3024,21 @@ $("adminOrderList").addEventListener("click", function(ev){
     var id = confirmBtn.getAttribute("data-confirm-delete-order");
     var order = null;
     orders.forEach(function(o){ if(o.id === id) order = o; });
-    orders = orders.filter(function(o){ return o.id !== id; });
-    armedDeleteOrderId = null;
-    save(LS_ORDERS, orders);
-    renderAdminOrders();
-    renderAdminStats();
-    renderAccount();
-    toast(order ? ("Pedido " + order.number + " excluído") : "Pedido excluído");
+    if(!sb) return;
+    confirmBtn.disabled = true;
+    confirmBtn.textContent = "Excluindo…";
+    sb.from("pedidos").delete().eq("id", id).then(function(res){
+      if(res.error) throw res.error;
+      orders = orders.filter(function(o){ return o.id !== id; });
+      myOrders = myOrders.filter(function(o){ return o.id !== id; });
+      armedDeleteOrderId = null;
+      renderAdminOrders();
+      renderAdminStats();
+      toast(order ? ("Pedido " + order.number + " excluído") : "Pedido excluído");
+    }).catch(function(error){
+      toast(serverErrorMessage(error, "Não foi possível excluir o pedido. Tente de novo."));
+      renderAdminOrders();
+    });
   }
 });
 $("customerEditForm").addEventListener("submit", handleCustomerEdit);
@@ -2704,7 +3063,7 @@ for(var ai=0; ai<authInputs.length; ai++){
 }
 $("accountPasswordForm").addEventListener("submit", function(ev){
   ev.preventDefault();
-  if(!currentCustomer) return;
+  if(!currentCustomer || !sb) return;
   var atual = $("acSenhaAtual").value;
   var nova = $("acSenhaNova").value;
   var confirmar = $("acSenhaConfirm").value;
@@ -2715,48 +3074,110 @@ $("accountPasswordForm").addEventListener("submit", function(ev){
   markAuthFields("data-afield", errors);
   if(Object.keys(errors).length){ toast("Confira os campos da nova senha"); return; }
   var form = this;
-  hashPassword(currentCustomer.salt, atual).then(function(hash){
-    if(hash !== currentCustomer.passHash){
-      markAuthFields("data-afield", { atual:true });
-      toast("A senha atual está incorreta");
-      return null;
-    }
-    var salt = makeSalt();
-    return hashPassword(salt, nova).then(function(newHash){
-      currentCustomer.salt = salt;
-      currentCustomer.passHash = newHash;
-      save(LS_CUSTOMERS, customers);
-      form.reset();
-      toast("Senha alterada com sucesso");
-    });
-  }).catch(function(){
-    toast("Este navegador não conseguiu proteger sua senha. Tente em um navegador atualizado.");
-  });
+  var btn = form.querySelector('button[type="submit"]');
+  if(btn) btn.disabled = true;
+  sb.auth.signInWithPassword({ email: currentCustomer.email, password: atual })
+    .then(function(res){
+      if(res.error){
+        markAuthFields("data-afield", { atual:true });
+        toast("A senha atual está incorreta");
+        return null;
+      }
+      return sb.auth.updateUser({ password: nova }).then(function(r2){
+        if(r2.error) throw r2.error;
+        form.reset();
+        toast("Senha alterada com sucesso");
+      });
+    })
+    .catch(function(error){
+      toast(serverErrorMessage(error, "Não foi possível trocar a senha agora. Tente de novo."));
+    })
+    .then(function(){ if(btn) btn.disabled = false; });
 });
 
-/* Login do administrador (e-mail + senha da loja, separado do cliente) */
+/* Login do administrador (Supabase Auth, separado do cliente) */
 $("loginForm").addEventListener("submit", function(ev){
   ev.preventDefault();
   var email = $("loginEmail").value.trim().toLowerCase();
+  var password = $("loginPassword").value;
   var alertBox = $("adminLoginAlert");
   $("loginEmailField").classList.toggle("invalid", !email);
-  $("loginField").classList.toggle("invalid", !$("loginPassword").value);
-  if(email === adminEmail && $("loginPassword").value === adminPassword){
-    adminAuthed = true;
-    alertBox.classList.remove("show");
-    $("loginPassword").value = "";
-    renderAdmin();
-    toast("Bem-vindo ao painel do administrador");
-  }else{
-    alertBox.textContent = "E-mail ou senha do administrador incorretos. Confira e tente de novo.";
+  $("loginField").classList.toggle("invalid", !password);
+  if(!email || !password){
+    alertBox.textContent = "Informe o e-mail e a senha do administrador.";
     alertBox.classList.add("show");
-    $("loginPassword").focus();
+    return;
   }
+  if(email !== ADMIN_EMAIL){
+    alertBox.textContent = "Este painel é só do administrador da loja (pecaleva26@gmail.com). Clientes entram pela loja.";
+    alertBox.classList.add("show");
+    return;
+  }
+  if(!sb){
+    alertBox.textContent = "Sem conexão com o servidor da loja. Confira sua internet e tente de novo.";
+    alertBox.classList.add("show");
+    return;
+  }
+  var btn = ev.target.querySelector('button[type="submit"]');
+  if(btn){ btn.disabled = true; btn.textContent = "Entrando…"; }
+  sb.auth.signInWithPassword({ email: email, password: password })
+    .then(function(res){
+      if(res.error) throw res.error;
+      var user = res.data && res.data.user;
+      if(!isAdminUser(user)){
+        return sb.auth.signOut().then(function(){
+          throw new Error("conta-nao-admin");
+        });
+      }
+      authUser = user;
+      adminAuthed = true;
+      currentCustomer = null;
+      alertBox.classList.remove("show");
+      $("loginPassword").value = "";
+      renderAccountUI();
+      renderAdmin();
+      loadAdminData();
+      loadCatalog();
+      toast("Bem-vindo ao painel do administrador");
+    })
+    .catch(function(error){
+      alertBox.textContent = error && error.message === "conta-nao-admin"
+        ? "Esta conta não é a do administrador. Entre com pecaleva26@gmail.com."
+        : serverErrorMessage(error, "E-mail ou senha do administrador incorretos. Confira e tente de novo.");
+      alertBox.classList.add("show");
+      $("loginPassword").focus();
+    })
+    .then(function(){
+      if(btn){ btn.disabled = false; btn.textContent = "Entrar no painel"; }
+    });
+});
+$("adminForgotBtn").addEventListener("click", function(){
+  if(!sb){ toast("Sem conexão com o servidor da loja"); return; }
+  var btn = this;
+  btn.disabled = true;
+  sb.auth.resetPasswordForEmail(ADMIN_EMAIL, { redirectTo: storeBaseLink() })
+    .then(function(res){
+      if(res.error) throw res.error;
+      var alertBox = $("adminLoginAlert");
+      alertBox.textContent = "Enviamos um link para pecaleva26@gmail.com. Abra o e-mail, toque no link e defina uma nova senha do administrador.";
+      alertBox.classList.add("show", "success");
+    })
+    .catch(function(error){
+      toast(serverErrorMessage(error, "Não foi possível enviar o link agora. Tente de novo."));
+    })
+    .then(function(){ btn.disabled = false; });
 });
 $("logoutBtn").addEventListener("click", function(){
-  adminAuthed = false;
-  renderAdmin();
-  toast("Você saiu do painel");
+  var done = function(){
+    authUser = null;
+    adminAuthed = false;
+    adminProducts = []; orders = []; customers = [];
+    renderAdmin();
+    renderAccountUI();
+    toast("Você saiu do painel");
+  };
+  if(sb) sb.auth.signOut().then(done).catch(done);
+  else done();
 });
 
 /* Abas do painel */
@@ -2772,10 +3193,11 @@ for(var tb=0; tb<tabBtns.length; tb++){
     $("tab-senha").hidden = tab !== "senha";
     if(tab === "pedidos") renderAdminOrders();
     if(tab === "clientes") renderAdminCustomers();
+    loadAdminData();
   });
 }
 
-/* Foto do produto: upload com redução para caber no aparelho */
+/* Foto do produto: reduz no aparelho e envia ao servidor ao salvar */
 $("pfPhotoFile").addEventListener("change", function(){
   var file = this.files && this.files[0];
   if(!file) return;
@@ -2792,7 +3214,7 @@ $("pfPhotoFile").addEventListener("change", function(){
       uploadedPhoto = canvas.toDataURL("image/jpeg", 0.82);
       $("pfPhotoPreview").src = uploadedPhoto;
       $("pfPhotoPreview").hidden = false;
-      toast("Foto carregada. Salve o produto para aplicar.");
+      toast("Foto pronta. Salve o produto para ela aparecer para o cliente.");
     };
     img.src = reader.result;
   };
@@ -2808,7 +3230,26 @@ $("pfPhotoUrl").addEventListener("input", function(){
   }
 });
 
-/* Salvar produto (novo ou edição) */
+/* Salvar produto no servidor (novo ou edição), com foto no Storage */
+function dataUrlToBlob(dataUrl){
+  var parts = dataUrl.split(",");
+  var mime = (parts[0].match(/:(.*?);/) || [])[1] || "image/jpeg";
+  var binary = atob(parts[1]);
+  var bytes = new Uint8Array(binary.length);
+  for(var i=0;i<binary.length;i++) bytes[i] = binary.charCodeAt(i);
+  return new Blob([bytes], { type: mime });
+}
+function uploadProductPhoto(){
+  if(!uploadedPhoto) return Promise.resolve("");
+  var path = "produto-" + Date.now() + "-" + Math.floor(Math.random()*1e6) + ".jpg";
+  return sb.storage.from("produtos")
+    .upload(path, dataUrlToBlob(uploadedPhoto), { contentType: "image/jpeg", upsert: false })
+    .then(function(res){
+      if(res.error) throw res.error;
+      var pub = sb.storage.from("produtos").getPublicUrl(path);
+      return pub && pub.data ? pub.data.publicUrl : "";
+    });
+}
 $("productForm").addEventListener("submit", function(ev){
   ev.preventDefault();
   var name = $("pfName").value.trim();
@@ -2819,91 +3260,167 @@ $("productForm").addEventListener("submit", function(ev){
   $("pf-price-wrap").classList.toggle("invalid", !(price > 0));
   if(!(price > 0)) ok = false;
   if(!ok){ toast("Confira o nome e o preço do produto"); return; }
+  if(!sb || !adminAuthed){ toast("Entre no painel para salvar produtos"); return; }
 
-  var photo = uploadedPhoto || $("pfPhotoUrl").value.trim();
-  if(editingId){
-    var p = productById(editingId);
-    if(p){
-      p.name = name;
-      p.price = price;
-      p.category = $("pfCategory").value.trim() || "Outros";
-      p.desc = $("pfDesc").value.trim();
-      if(photo) p.photo = photo;
-      p.active = $("pfActive").checked;
-      toast("Produto atualizado");
+  var existing = editingId ? productById(editingId) : null;
+  var urlPhoto = $("pfPhotoUrl").value.trim();
+  var btn = $("pfSubmitBtn");
+  btn.disabled = true;
+  btn.textContent = uploadedPhoto ? "Enviando foto e salvando…" : "Salvando no servidor…";
+
+  uploadProductPhoto().then(function(uploadedUrl){
+    var photo = uploadedUrl || urlPhoto;
+    var row = {
+      nome: name, preco: price,
+      categoria: $("pfCategory").value.trim() || "Outros",
+      descricao: $("pfDesc").value.trim(),
+      foto_url: photo || null,
+      ativo: $("pfActive").checked
+    };
+    var query = editingId
+      ? sb.from("produtos").update(row).eq("id", editingId)
+      : sb.from("produtos").insert(row);
+    return query.select().single();
+  }).then(function(res){
+    if(res.error) throw res.error;
+    var saved = mapProduct(res.data);
+    var wasEditing = !!editingId;
+    if(wasEditing){
+      adminProducts = adminProducts.map(function(x){ return x.id === saved.id ? saved : x; });
+    }else{
+      adminProducts.push(saved);
     }
-  }else{
-    var palette = ["#0b6b4a,#083d2c","#f2620f,#c24e08","#5b9bd5,#3570ad","#9b6dd6,#7148b3","#3aa6a0,#247a75","#c23b3b,#932626"];
-    products.unshift({
-      id: "p" + Date.now(),
-      name: name,
-      price: price,
-      category: $("pfCategory").value.trim() || "Outros",
-      desc: $("pfDesc").value.trim(),
-      photo: photo,
-      icon: "bag",
-      color: palette[Math.floor(Math.random() * palette.length)],
-      active: $("pfActive").checked
-    });
-    toast("Produto adicionado à loja");
-  }
-  if(!save(LS_PRODUCTS, products)){
-    toast("A foto é muito grande para salvar neste aparelho. Tente uma foto menor.");
-  }
-  resetProductForm();
-  renderAdminProducts(); renderAdminStats(); renderProducts(); renderCart();
+    resetProductForm();
+    renderAdminProducts(); renderAdminStats(); renderCategories();
+    loadCatalog();
+    toast(wasEditing
+      ? "Produto atualizado: já aparece assim para o cliente"
+      : "Produto adicionado: já aparece para o cliente");
+  }).catch(function(error){
+    toast(serverErrorMessage(error,
+      "Não foi possível salvar o produto no servidor. Confira sua internet e tente de novo."));
+  }).then(function(){
+    btn.disabled = false;
+    btn.textContent = editingId ? "Salvar alterações" : "Adicionar produto";
+  });
 });
 $("pfCancelBtn").addEventListener("click", resetProductForm);
+$("importExamplesBtn").addEventListener("click", function(){
+  if(!sb || !adminAuthed){ toast("Entre no painel para importar"); return; }
+  var btn = this;
+  btn.disabled = true;
+  btn.textContent = "Importando para o servidor…";
+  sb.from("produtos").select("nome").then(function(res){
+    if(res.error) throw res.error;
+    var existingNames = {};
+    (res.data || []).forEach(function(r){ existingNames[normalize(r.nome)] = true; });
+    var rows = DEFAULT_PRODUCTS
+      .filter(function(p){ return !existingNames[normalize(p.name)]; })
+      .map(function(p){
+        return {
+          nome: p.name, descricao: p.desc, preco: p.price,
+          categoria: p.category, foto_url: null, ativo: true
+        };
+      });
+    if(!rows.length){
+      toast("Os produtos de exemplo já estão no servidor");
+      return null;
+    }
+    return sb.from("produtos").insert(rows).select().then(function(r2){
+      if(r2.error) throw r2.error;
+      toast(rows.length + " produtos de exemplo importados. Agora edite preços e fotos como quiser.");
+      return loadAdminData().then(function(){ return loadCatalog(); });
+    });
+  }).catch(function(error){
+    toast(serverErrorMessage(error, "Não foi possível importar agora. Tente de novo."));
+  }).then(function(){
+    btn.disabled = false;
+    btn.textContent = "Importar produtos de exemplo para o servidor";
+  });
+});
 
-/* Configurações de pagamento */
+/* Configurações de pagamento no servidor */
 $("settingsForm").addEventListener("submit", function(ev){
   ev.preventDefault();
   var link = $("setCardLink").value.trim();
   var linkOk = link === "" || /^https:\/\/.+/i.test(link);
   $("set-cardlink-wrap").classList.toggle("invalid", !linkOk);
-  var storeLink = $("setStoreLink").value.trim();
-  var storeLinkOk = storeLink === "" || /^https:\/\/.+/i.test(storeLink);
-  $("set-storelink-wrap").classList.toggle("invalid", !storeLinkOk);
-  if(!linkOk || !storeLinkOk){ toast("Confira os links (precisam começar com https://)"); return; }
-  settings.pixKey = $("setPixKey").value.trim();
-  settings.pixName = $("setPixName").value.trim();
-  settings.pixCity = $("setPixCity").value.trim();
-  settings.cardLink = link;
-  settings.storeLink = storeLink;
-  save(LS_SETTINGS, settings);
-  renderCart();
-  toast("Configurações de pagamento salvas");
+  var pixCode = $("setPixCode").value.trim();
+  var pixCodeOk = pixCode === "" || pixCodeValid(pixCode);
+  $("set-pixcode-wrap").classList.toggle("invalid", !pixCodeOk);
+  if(!linkOk || !pixCodeOk){
+    toast(!pixCodeOk
+      ? "O código Pix está inválido: confira se copiou inteiro, sem trocar nenhuma letra"
+      : "Confira o link de pagamento (precisa começar com https://)");
+    return;
+  }
+  if(!sb || !adminAuthed){ toast("Entre no painel para salvar"); return; }
+  var row = {
+    id: 1,
+    pix_chave: $("setPixKey").value.trim(),
+    pix_recebedor: $("setPixName").value.trim(),
+    pix_cidade: $("setPixCity").value.trim(),
+    pix_codigo: pixCode,
+    link_cartao: link
+  };
+  var btn = ev.target.querySelector('button[type="submit"]');
+  if(btn) btn.disabled = true;
+  sb.from("configuracoes").upsert(row).select().single()
+    .then(function(res){
+      if(res.error) throw res.error;
+      settings.pixKey = row.pix_chave;
+      settings.pixName = row.pix_recebedor;
+      settings.pixCity = row.pix_cidade;
+      settings.pixCode = pixCode;
+      settings.cardLink = link;
+      renderCart();
+      toast("Configurações salvas no servidor para todos os clientes");
+    })
+    .catch(function(error){
+      toast(serverErrorMessage(error, "Não foi possível salvar as configurações. Tente de novo."));
+    })
+    .then(function(){ if(btn) btn.disabled = false; });
 });
 
-/* Alterar e-mail e senha do administrador (exige a senha atual) */
+/* Alterar senha do administrador (exige a senha atual) */
 $("passwordForm").addEventListener("submit", function(ev){
   ev.preventDefault();
-  var email = $("pwEmail").value.trim().toLowerCase();
   var current = $("pwCurrent").value;
   var next = $("pwNew").value;
   var confirm = $("pwConfirm").value;
   var ok = true;
-  var emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email);
-  $("pw-email-wrap").classList.toggle("invalid", !emailOk);
-  if(!emailOk) ok = false;
-  $("pw-current-wrap").classList.toggle("invalid", current !== adminPassword);
-  if(current !== adminPassword) ok = false;
-  var newOk = next === "" || next.length >= 4;
+  $("pw-email-wrap").classList.remove("invalid");
+  $("pw-current-wrap").classList.toggle("invalid", !current);
+  if(!current) ok = false;
+  var newOk = next.length >= 8;
   $("pw-new-wrap").classList.toggle("invalid", !newOk);
   if(!newOk) ok = false;
-  var confirmOk = next === "" ? confirm === "" : confirm === next;
+  var confirmOk = confirm === next && !!confirm;
   $("pw-confirm-wrap").classList.toggle("invalid", !confirmOk);
   if(!confirmOk) ok = false;
-  if(!ok){ toast("Confira o e-mail, a senha atual e a nova senha"); return; }
-  adminEmail = email;
-  save(LS_ADMIN_EMAIL, adminEmail);
-  if(next){
-    adminPassword = next;
-    save(LS_PASSWORD, adminPassword);
-  }
-  this.reset();
-  renderAdmin();
-  toast(next ? "E-mail e senha do administrador atualizados" : "E-mail do administrador atualizado");
+  if(!ok){ toast("Confira a senha atual e a nova senha (mínimo de 8 caracteres)"); return; }
+  if(!sb){ toast("Sem conexão com o servidor da loja"); return; }
+  var form = this;
+  var btn = form.querySelector('button[type="submit"]');
+  if(btn) btn.disabled = true;
+  sb.auth.signInWithPassword({ email: ADMIN_EMAIL, password: current })
+    .then(function(res){
+      if(res.error){
+        $("pw-current-wrap").classList.add("invalid");
+        toast("A senha atual está incorreta");
+        return null;
+      }
+      return sb.auth.updateUser({ password: next }).then(function(r2){
+        if(r2.error) throw r2.error;
+        form.reset();
+        $("pwEmail").value = ADMIN_EMAIL;
+        toast("Senha do administrador atualizada");
+      });
+    })
+    .catch(function(error){
+      toast(serverErrorMessage(error, "Não foi possível trocar a senha agora. Tente de novo."));
+    })
+    .then(function(){ if(btn) btn.disabled = false; });
 });
 
 /* Mostrar/esconder senha nos campos do cliente */
@@ -2929,13 +3446,69 @@ $("passwordForm").addEventListener("submit", function(ev){
   wrap.appendChild(btn);
 });
 
-/* Início */
+/* Início: carrega catálogo e configurações do servidor e retoma a sessão */
 renderAccountUI();
-fillCheckoutFromCustomer(false);
 renderProducts();
 renderCart();
+var cameFromEmailLink = checkResetLink();
 route();
-checkResetLink();
+loadCatalog();
+loadSettings();
+if(sb){
+  sb.auth.getSession().then(function(res){
+    var session = res.data && res.data.session;
+    return applyAuthUser(session ? session.user : null);
+  }).catch(function(){});
+  sb.auth.onAuthStateChange(function(event, session){
+    setTimeout(function(){
+      if(event === "PASSWORD_RECOVERY"){
+        recoveryMode = true;
+        $("resetTitle").textContent = "Criar nova senha";
+        openReset("", true);
+      }
+      applyAuthUser(session ? session.user : null);
+    }, 0);
+  });
+  /* Sincronização ao vivo quando o servidor avisar mudança */
+  try{
+    sb.channel("loja-sync")
+      .on("postgres_changes", { event: "*", schema: "public", table: "produtos" }, function(){
+        loadCatalog();
+        if(adminAuthed) loadAdminData();
+      })
+      .on("postgres_changes", { event: "*", schema: "public", table: "pedidos" }, function(){
+        if(adminAuthed) loadAdminData();
+        if(currentCustomer && location.hash === "#conta") loadMyOrders();
+      })
+      .on("postgres_changes", { event: "*", schema: "public", table: "configuracoes" }, function(){
+        loadSettings();
+      })
+      .subscribe();
+  }catch(e){}
+  /* E uma conferência periódica, para aparecer mesmo sem aviso ao vivo */
+  setInterval(function(){
+    if(document.hidden) return;
+    loadCatalog();
+    if(adminAuthed && !$("adminView").hidden && !armedDeleteOrderId){
+      var active = document.activeElement;
+      var typing = active && /^(INPUT|TEXTAREA|SELECT)$/.test(active.tagName || "")
+        && $("adminPanel").contains(active);
+      if(!typing) loadAdminData();
+    }
+  }, 30000);
+  document.addEventListener("visibilitychange", function(){
+    if(!document.hidden){
+      loadCatalog();
+      if(adminAuthed && !$("adminView").hidden) loadAdminData();
+    }
+  });
+}else{
+  catalogState = "error";
+  demoMode = true;
+  products = demoProducts();
+  renderProducts();
+  renderCart();
+}
 })();
 </script>
 </body>
