@@ -330,6 +330,16 @@ footer a{font-weight:700}
 .pix-amount-alert span{display:block;font-weight:800;font-size:1rem;line-height:1.4}
 .pix-amount-alert p{margin:6px 0 0!important;font-size:.84rem!important}
 .success-qr{margin:0 auto 16px}
+.pix-steps{margin:0 0 14px;padding:0;list-style:none;display:flex;flex-direction:column;gap:8px}
+.pix-steps li{display:flex;gap:10px;align-items:flex-start;font-size:.9rem;line-height:1.45}
+.pix-steps .n{width:24px;height:24px;border-radius:50%;background:var(--green);color:#fff;font-size:.8rem;font-weight:800;display:grid;place-items:center;flex:none;margin-top:1px}
+.pix-steps li.done{color:var(--muted)}
+.pix-steps li.done .n{background:var(--green-soft);color:var(--green)}
+.pix-confirm-btn{width:100%;padding:16px;font-size:1.02rem;border-radius:15px;line-height:1.3}
+.pix-confirmed-box{background:var(--green-soft);border:2px solid var(--green);border-radius:16px;padding:15px 16px;text-align:center;margin-bottom:11px;line-height:1.5}
+.pix-confirmed-box b{display:block;font-size:1.02rem}
+.pix-changed-note{background:var(--orange-soft);border:1.5px dashed var(--orange);border-radius:13px;padding:11px 14px;font-size:.87rem;line-height:1.5;margin-bottom:13px}
+.checkout-btn.waiting{background:var(--orange);box-shadow:0 10px 24px rgba(242,98,15,.35)}
 
 /* Summary */
 .summary{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:15px 16px;margin-top:14px}
@@ -794,7 +804,7 @@ footer a{font-weight:700}
     <div id="tab-pagamentos" hidden>
       <div class="panel-card" style="max-width:560px">
         <h3>Configurações de pagamento</h3>
-        <p style="color:var(--muted);font-size:.88rem;line-height:1.55;margin:-6px 0 16px">Com a chave <b>dhyogoteixeira33@gmail.com</b>, a loja mostra o QR Code Pix enviado pelo administrador, do jeito que está, com botões para copiar o código e a chave — o cliente digita o total do pedido ao pagar. Se você trocar a chave Pix aqui, o QR Code volta a ser gerado a partir da nova chave, já com o valor do pedido. O link de pagamento (Mercado Pago, PagSeguro etc.) aparece como botão “Pagar com cartão”. Sem link, o cartão é cobrado na entrega, na maquininha.</p>
+        <p style="color:var(--muted);font-size:.88rem;line-height:1.55;margin:-6px 0 16px">No Pix, a loja gera um <b>QR Code novo para cada pedido, já com o valor exato</b> (produtos + entrega de R$ 30,00), usando a chave, o recebedor e a cidade abaixo. O cliente paga primeiro, confirma na tela e só então envia o pedido pelo WhatsApp, com o comprovante. O link de pagamento (Mercado Pago, PagSeguro etc.) aparece como botão “Pagar com cartão”. Sem link, o cartão é cobrado na entrega, na maquininha.</p>
         <form id="settingsForm" novalidate>
           <div class="field">
             <label for="setPixKey">Chave Pix da loja</label>
@@ -814,11 +824,11 @@ footer a{font-weight:700}
             <span class="error">O link precisa começar com https:// (ou deixe o campo vazio).</span>
           </div>
           <div class="field" id="set-pixcode-wrap">
-            <label for="setPixCode">Código Pix copia e cola (QR Code da loja)</label>
+            <label for="setPixCode">Código Pix fixo antigo (só referência — não é usado no pagamento)</label>
             <textarea id="setPixCode" rows="3" placeholder="Código completo do QR Code Pix enviado pela loja"></textarea>
             <span class="error">Este código Pix está inválido (o código de conferência não bate). Confira se copiou o código inteiro, sem trocar nenhuma letra.</span>
           </div>
-          <p style="color:var(--muted);font-size:.82rem;line-height:1.5;margin:-4px 0 14px">Estas configurações ficam salvas no <b>servidor</b> e valem para todos os clientes. O código acima é o do QR Code Pix da loja, usado exatamente como está (o cliente digita o total ao pagar).</p>
+          <p style="color:var(--muted);font-size:.82rem;line-height:1.5;margin:-4px 0 14px">Estas configurações ficam salvas no <b>servidor</b> e valem para todos os clientes. O código fixo acima fica só como referência: ele <b>não</b> é mais mostrado ao cliente, porque não tem valor. O QR Code de pagamento é gerado na hora, com o total de cada pedido.</p>
           <button type="submit" class="btn btn-green">Salvar configurações de pagamento</button>
         </form>
       </div>
@@ -967,6 +977,7 @@ footer a{font-weight:700}
         <span class="error">Informe um e-mail válido.</span>
       </div>
     </form>
+    <div id="pixStep"></div>
   </div>
 
   <div class="drawer-foot">
@@ -1141,7 +1152,7 @@ var WHATS_NUMBER = "5521999212228";
 var DELIVERY_FEE = 30;
 var PAYMENT_OPTIONS = [
   { key:"pix", label:"Pix à vista", days:0, rate:0, tag:"sem juros", tagFree:true,
-    desc:"Pague agora pelo Pix e envie o comprovante no WhatsApp." },
+    desc:"Pague primeiro pelo QR Code já com o valor exato do pedido; depois confirme e envie o pedido com o comprovante." },
   { key:"credito", label:"Cartão de crédito à vista", days:0, rate:0, tag:"sem juros", tagFree:true,
     desc:"Cartão na entrega, na maquininha. Não pedimos o número do cartão neste site." },
   { key:"debito", label:"Cartão de débito à vista", days:0, rate:0, tag:"sem juros", tagFree:true,
@@ -1211,9 +1222,8 @@ var DEFAULT_SETTINGS = {
   pixCode: "",
   cardLink: ""
 };
-/* QR Code Pix enviado pelo administrador, usado exatamente como está (sem valor embutido)
-   enquanto a chave cadastrada no painel for esta. Se o admin trocar a chave,
-   o QR volta a ser gerado a partir da chave cadastrada, com o valor do pedido. */
+/* QR Code Pix fixo antigo (sem valor): fica só como referência no painel.
+   O QR Code de pagamento é gerado para cada pedido, já com o valor exato. */
 var FIXED_PIX_KEY = "dhyogoteixeira33@gmail.com";
 /* Obs.: no identificador "...VmIj..." a letra é "I" maiúsculo (na imagem ela se confunde
    com "l" minúsculo); é a leitura que faz o CRC16 final 4AED validar, ou seja, é o
@@ -1315,6 +1325,7 @@ function mapOrder(row){
     paymentKey: opt ? opt.key : (row.pagamento || ""),
     paymentLabel: opt ? paymentLabelFor(opt) : (row.pagamento || ""),
     interest: Number(row.juros || 0), total: Number(row.total || 0),
+    observation: row.observacao || "",
     status: row.status || "novo"
   };
 }
@@ -1358,11 +1369,9 @@ function loadSettings(){
         settings.pixName = row.pix_recebedor || DEFAULT_SETTINGS.pixName;
         settings.pixCity = row.pix_cidade || DEFAULT_SETTINGS.pixCity;
         settings.cardLink = row.link_cartao || "";
-        /* Se o código gravado tiver alguma letra trocada (CRC não bate),
-           usa o código exato do QR enviado enquanto a chave for a mesma. */
+        /* Código fixo antigo: só referência no painel, nunca é o QR de pagamento. */
         settings.pixCode = pixCodeValid(row.pix_codigo)
-          ? String(row.pix_codigo).trim()
-          : (String(settings.pixKey).trim().toLowerCase() === FIXED_PIX_KEY ? FIXED_PIX_CODE : "");
+          ? String(row.pix_codigo).trim() : FIXED_PIX_CODE;
       }
       renderCart();
       fillSettingsForm();
@@ -1430,6 +1439,8 @@ var cart = {};            // id -> qty
 var activeCategory = "Todos";
 var searchTerm = "";
 var paymentKey = "pix";
+/* Pix pago antes do envio: QR gerado para o total atual, confirmação do cliente */
+var pixState = { signature:"", txid:"", payload:"", amount:0, confirmed:false, changedNotice:false };
 var editingId = null;
 var uploadedPhoto = "";   // dataURL da foto escolhida, aguardando enviar ao servidor
 
@@ -1613,6 +1624,7 @@ function renderCart(){
   }
   renderPaymentOptions();
   renderSummary();
+  renderPixStep();
   renderCartBadge();
 }
 function renderPaymentOptions(){
@@ -1635,6 +1647,7 @@ function renderPaymentOptions(){
       paymentKey = this.value;
       renderPaymentOptions();
       renderSummary();
+      renderPixStep();
     });
   }
   renderPayExtra(t);
@@ -1667,39 +1680,44 @@ function crc16(payload){
   }
   return crc.toString(16).toUpperCase().padStart(4, "0");
 }
-function buildPixPayload(amount){
-  if(!settings.pixKey) return "";
-  var merchantAccount = pixField("00", "br.gov.bcb.pix") + pixField("01", settings.pixKey.trim());
+function newPixTxid(){
+  var rand = "";
+  var chars = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789";
+  for(var i=0;i<8;i++) rand += chars.charAt(Math.floor(Math.random()*chars.length));
+  return ("PL" + Date.now().toString(36).toUpperCase() + rand).slice(0, 25);
+}
+function buildPixPayload(amount, txid){
+  var key = String(settings.pixKey || "").trim() || FIXED_PIX_KEY;
+  var name = String(settings.pixName || "").trim() || DEFAULT_SETTINGS.pixName;
+  var city = String(settings.pixCity || "").trim() || DEFAULT_SETTINGS.pixCity;
+  var merchantAccount = pixField("00", "br.gov.bcb.pix") + pixField("01", key);
   var payload = pixField("00", "01")
     + pixField("26", merchantAccount)
     + pixField("52", "0000")
     + pixField("53", "986");
-  if(amount > 0) payload += pixField("54", amount.toFixed(2));
+  if(amount > 0) payload += pixField("54", Number(amount).toFixed(2));
   payload += pixField("58", "BR")
-    + pixField("59", pixClean(settings.pixName || "PECA E LEVE", 25) || "PECA E LEVE")
-    + pixField("60", pixClean(settings.pixCity || "BRASIL", 15) || "BRASIL")
-    + pixField("62", pixField("05", "***"))
+    + pixField("59", pixClean(name, 25) || "PECA E LEVE")
+    + pixField("60", pixClean(city, 15) || "BRASIL")
+    + pixField("62", pixField("05", txid || "***"))
     + "6304";
   return payload + crc16(payload);
 }
-function usingFixedPix(){
-  return pixCodeValid(settings.pixCode)
-    || String(settings.pixKey || "").trim().toLowerCase() === FIXED_PIX_KEY;
-}
-function currentPixPayload(amount){
-  if(pixCodeValid(settings.pixCode)) return String(settings.pixCode).trim();
-  return usingFixedPix() ? FIXED_PIX_CODE : buildPixPayload(amount);
+function pixSignature(t){
+  return JSON.stringify({
+    items: cartEntries().map(function(e){ return [e.product.id, e.qty, e.product.price]; }),
+    total: Number(t.total.toFixed(2)),
+    customer: currentCustomer ? currentCustomer.id : "",
+    key: String(settings.pixKey || "").trim(),
+    name: String(settings.pixName || "").trim(),
+    city: String(settings.pixCity || "").trim()
+  });
 }
 function pixAmountAlertHtml(amount){
-  if(amount > 0){
-    return '<div class="pix-amount-alert"><small>Total do pedido</small>'
-      + '<strong>' + money(amount) + '</strong>'
-      + '<span>Digite este valor ao pagar</span>'
-      + '<p>Este QR Code não tem o valor embutido: escaneie ou copie o código e informe exatamente o total acima no app do banco.</p></div>';
-  }
-  return '<div class="pix-amount-alert"><small>Total do pedido</small>'
-    + '<span>Adicione produtos ao carrinho</span>'
-    + '<p>O total do pedido aparece aqui em destaque. Ao pagar pelo Pix, digite exatamente esse valor no app do banco.</p></div>';
+  return '<div class="pix-amount-alert"><small>Valor já incluído no QR Code</small>'
+    + '<strong>' + money(amount) + '</strong>'
+    + '<span>Produtos + entrega de ' + money(DELIVERY_FEE) + ', sem juros</span>'
+    + '<p>Confira no app do banco: o valor já vem preenchido. Não precisa digitar nada.</p></div>';
 }
 function pixQrSvg(payload){
   try{
@@ -1711,12 +1729,8 @@ function pixQrSvg(payload){
     return "";
   }
 }
-function pixBoxHtml(amount, payload, idPrefix, fixed){
-  var caption = fixed
-    ? (amount > 0
-        ? 'Aponte a câmera do banco para o QR Code<br>e digite <b>' + money(amount) + '</b> ao pagar'
-        : 'Aponte a câmera do banco para o QR Code<br>e digite o total do pedido ao pagar')
-    : 'Aponte a câmera do banco para pagar<br>' + money(amount) + ' no Pix';
+function pixBoxHtml(amount, payload, idPrefix){
+  var caption = 'Aponte a câmera do banco para pagar<br><b>' + money(amount) + '</b> no Pix';
   return '<div class="qr-box">' + pixQrSvg(payload)
     + '<small>' + caption + '</small></div>'
     + '<div class="pix-code" id="' + idPrefix + 'Code">' + esc(payload) + '</div>'
@@ -1735,25 +1749,11 @@ function renderPayExtra(t){
   var box = $("payExtra");
   if(!box) return;
   if(paymentKey === "pix"){
-    if(settings.pixKey){
-      var fixed = usingFixedPix();
-      var payload = currentPixPayload(t.total);
-      var intro = fixed
-        ? '<p>Escaneie o QR Code, copie o código Pix ou copie só a chave. Como este QR Code não tem valor embutido, <b>digite o total do pedido ao pagar</b> (produtos + entrega de ' + money(DELIVERY_FEE) + ', sem juros).'
-        : '<p>QR Code já com o <b>valor exato do pedido</b> (produtos + entrega de ' + money(DELIVERY_FEE) + ', sem juros).';
-      box.innerHTML = '<div class="pay-extra"><h4>Pague pelo Pix' + (t.total > 0 ? ': ' + money(t.total) : '') + '</h4>'
-        + (fixed ? pixAmountAlertHtml(t.total) : '')
-        + intro
-        + (settings.pixName ? '<br>Recebedor: <b>' + esc(settings.pixName) + '</b>' : '')
-        + '<br>Chave Pix: <b>' + esc(settings.pixKey) + '</b></p>'
-        + pixBoxHtml(t.total, payload, "pix", fixed)
-        + '<p>Depois de pagar, <b>envie o comprovante no WhatsApp</b> junto com o pedido para a loja confirmar.</p></div>';
-      wirePixButtons("pix", payload);
-    }else{
-      box.innerHTML = '<div class="pay-extra"><h4>Pagar pelo Pix: ' + money(t.total) + '</h4>'
-        + '<div class="pix-key-row"><span class="pix-key empty">Chave Pix da loja ainda não cadastrada</span></div>'
-        + '<p>A chave Pix da loja ainda não foi cadastrada. Finalize o pedido pelo WhatsApp e a loja passa a chave para você pagar e enviar o comprovante.</p></div>';
-    }
+    box.innerHTML = '<div class="pay-extra"><h4>Pague o Pix antes de enviar o pedido</h4>'
+      + '<p>O QR Code é gerado <b>já com o valor exato</b> (produtos + entrega de ' + money(DELIVERY_FEE) + ', sem juros'
+      + (t.total > 0 ? ': <b>' + money(t.total) + '</b>' : '') + '). '
+      + 'Confira os itens e seus dados de entrega abaixo: o QR Code aparece no passo <b>4</b>, '
+      + 'você paga, confirma o pagamento e só então o botão de enviar pelo WhatsApp é liberado.</p></div>';
     return;
   }
   if(paymentKey === "credito" || paymentKey === "debito"){
@@ -1771,6 +1771,143 @@ function renderPayExtra(t){
   box.innerHTML = '<div class="pay-extra"><h4>Pagar no prazo: ' + money(t.total) + '</h4>'
     + '<p>Vencimento em <b>' + t.option.days + ' dias</b>, já com juros de <b>' + money(t.interest) + '</b> incluídos no total. A loja confirma as condições no WhatsApp.</p></div>';
 }
+/* ---------- Passo do Pix: pagar antes de enviar ---------- */
+function resetPixState(){
+  pixState = { signature:"", txid:"", payload:"", amount:0, confirmed:false, changedNotice:false };
+}
+function ensurePixPayload(t){
+  var sig = pixSignature(t);
+  if(pixState.signature !== sig || !pixState.payload){
+    pixState.changedNotice = !!pixState.payload;
+    pixState.signature = sig;
+    pixState.txid = newPixTxid();
+    pixState.amount = Number(t.total.toFixed(2));
+    pixState.payload = buildPixPayload(pixState.amount, pixState.txid);
+    pixState.confirmed = false;
+  }
+  return pixState;
+}
+function pixConfirmedForCurrentCart(){
+  var t = totals();
+  return paymentKey === "pix" && pixState.confirmed && !!pixState.payload
+    && pixState.signature === pixSignature(t)
+    && Math.abs(pixState.amount - t.total) < 0.005;
+}
+function updateCheckoutButton(){
+  var btn = $("checkoutBtn"), label = $("checkoutBtnLabel");
+  if(!btn || !label || btn.disabled) return;
+  if(!currentCustomer && cartCount() > 0){
+    label.textContent = "Entrar para finalizar a compra";
+    btn.classList.remove("waiting");
+  }else if(paymentKey === "pix" && cartCount() > 0 && !pixConfirmedForCurrentCart()){
+    label.textContent = "Pague o Pix e confirme para finalizar";
+    btn.classList.add("waiting");
+  }else{
+    label.textContent = "Finalizar e enviar pedido pelo WhatsApp";
+    btn.classList.remove("waiting");
+  }
+}
+function pixStepsHtml(stage){
+  /* stage: "dados" (ainda revisando) | "pagar" | "confirmado" */
+  var items = [
+    "Revise os itens do pedido e seus dados de entrega acima.",
+    "Pague o Pix pelo QR Code ou pelo código copia e cola — o valor já vem preenchido.",
+    "Toque em <b>“Já fiz o pagamento Pix”</b>. Só depois disso o envio pelo WhatsApp é liberado."
+  ];
+  return '<ol class="pix-steps">' + items.map(function(text, i){
+    var done = stage === "confirmado" || (stage === "pagar" && i === 0);
+    return '<li class="' + (done ? "done" : "") + '"><span class="n">' + (done ? "✓" : (i+1)) + '</span><span>' + text + '</span></li>';
+  }).join("") + '</ol>';
+}
+function renderPixStep(){
+  var box = $("pixStep");
+  if(!box) return;
+  if(paymentKey !== "pix"){
+    box.innerHTML = "";
+    updateCheckoutButton();
+    return;
+  }
+  var t = totals();
+  var head = '<h3 class="section-title"><span class="step">4</span> Pague o Pix antes de enviar</h3>';
+  if(!cartEntries().length || demoMode){
+    if(!cartEntries().length) resetPixState();
+    box.innerHTML = head + '<div class="pay-extra"><h4>Pix com o valor do pedido</h4>'
+      + '<p>Adicione produtos ao carrinho: o QR Code Pix aparece aqui já com o total (produtos + entrega de '
+      + money(DELIVERY_FEE) + '), para você pagar antes de enviar o pedido pelo WhatsApp.</p></div>';
+    updateCheckoutButton();
+    return;
+  }
+  if(!currentCustomer){
+    box.innerHTML = head + '<div class="pay-extra"><h4>Primeiro entre na sua conta</h4>'
+      + pixStepsHtml("dados")
+      + '<p>Entre ou cadastre-se e confira seus dados de entrega acima. Depois o QR Code Pix de <b>'
+      + money(t.total) + '</b> aparece aqui, já com o valor preenchido.</p></div>';
+    updateCheckoutButton();
+    return;
+  }
+  var dataOk = Object.keys(customerDataErrors(checkoutData())).length === 0;
+  if(!dataOk){
+    box.innerHTML = head + '<div class="pay-extra"><h4>Confira seus dados para gerar o Pix</h4>'
+      + pixStepsHtml("dados")
+      + '<p>Complete ou corrija os dados de entrega acima (todos os campos são obrigatórios). '
+      + 'Com os dados certos, o QR Code de <b>' + money(t.total) + '</b> é gerado aqui, já com o valor.</p>'
+      + (pixState.confirmed ? '<p><b>Seu pagamento Pix já foi confirmado</b> — corrija os dados e finalize o envio, sem pagar de novo.</p>' : '')
+      + '<button type="button" class="btn btn-orange pix-confirm-btn" id="pixGenerateBtn">Gerar QR Code Pix de ' + money(t.total) + '</button></div>';
+    var genBtn = $("pixGenerateBtn");
+    if(genBtn) genBtn.addEventListener("click", function(){
+      var v = validateCheckout();
+      var alertBox = $("checkoutAlert");
+      if(!v.ok){
+        alertBox.textContent = "Confira os dados de entrega: todos os campos são obrigatórios para gerar o Pix e finalizar a compra.";
+        alertBox.classList.add("show");
+        if(v.firstInvalid){
+          v.firstInvalid.scrollIntoView({ behavior:"smooth", block:"center" });
+          setTimeout(function(){ v.firstInvalid.focus({ preventScroll:true }); }, 350);
+        }
+        return;
+      }
+      alertBox.classList.remove("show");
+      renderPixStep();
+      box.scrollIntoView({ behavior:"smooth", block:"start" });
+    });
+    updateCheckoutButton();
+    return;
+  }
+  ensurePixPayload(t);
+  var key = String(settings.pixKey || "").trim() || FIXED_PIX_KEY;
+  var name = String(settings.pixName || "").trim() || DEFAULT_SETTINGS.pixName;
+  var confirmHtml = pixState.confirmed
+    ? '<div class="pix-confirmed-box"><b>✓ Pagamento Pix confirmado por você</b>'
+      + 'Agora toque em <b>“Finalizar e enviar pedido pelo WhatsApp”</b> aqui embaixo e envie o comprovante na conversa para a loja conferir.</div>'
+      + '<button type="button" class="btn btn-ghost" id="pixUndoBtn" style="width:100%">Ainda não paguei — desfazer confirmação</button>'
+    : '<button type="button" class="btn btn-orange pix-confirm-btn" id="pixConfirmBtn">Já fiz o pagamento Pix de ' + money(pixState.amount) + '</button>'
+      + '<p style="text-align:center;margin-top:9px">Sem confirmar o pagamento, o pedido <b>não</b> é finalizado nem enviado.</p>';
+  box.innerHTML = head + '<div class="pay-extra"><h4>Pague pelo Pix: ' + money(pixState.amount) + '</h4>'
+    + pixAmountAlertHtml(pixState.amount)
+    + (pixState.changedNotice && !pixState.confirmed
+        ? '<div class="pix-changed-note"><b>O pedido mudou:</b> geramos um QR Code novo com o valor atualizado. Pague este novo valor e confirme de novo — a confirmação anterior não vale para o novo total.</div>' : '')
+    + pixStepsHtml(pixState.confirmed ? "confirmado" : "pagar")
+    + '<p>Recebedor: <b>' + esc(name) + '</b><br>Chave Pix: <b>' + esc(key) + '</b>'
+    + '<br>Identificador do pagamento: <b>' + esc(pixState.txid) + '</b></p>'
+    + pixBoxHtml(pixState.amount, pixState.payload, "pix")
+    + confirmHtml
+    + '</div>';
+  wirePixButtons("pix", pixState.payload);
+  var confirmBtn = $("pixConfirmBtn");
+  if(confirmBtn) confirmBtn.addEventListener("click", function(){
+    pixState.confirmed = true;
+    pixState.changedNotice = false;
+    renderPixStep();
+    toast("Pagamento Pix confirmado. Agora finalize e envie pelo WhatsApp");
+  });
+  var undoBtn = $("pixUndoBtn");
+  if(undoBtn) undoBtn.addEventListener("click", function(){
+    pixState.confirmed = false;
+    renderPixStep();
+  });
+  updateCheckoutButton();
+}
+
 function copyText(text, message){
   function done(){ toast(message); }
   if(navigator.clipboard && navigator.clipboard.writeText){
@@ -1921,9 +2058,11 @@ function buildWhatsMessage(order){
   lines.push("Subtotal: " + money(order.subtotal));
   lines.push("Entrega: " + money(order.delivery));
   lines.push("*Pagamento:* " + order.paymentLabel);
-  if(order.paymentKey === "pix" && settings.pixKey){
-    lines.push("Chave Pix da loja: " + settings.pixKey + (settings.pixName ? " (" + settings.pixName + ")" : ""));
-    lines.push("Vou enviar o comprovante do Pix por aqui.");
+  if(order.paymentKey === "pix"){
+    lines.push("*Pix pago antes do envio (declarado pelo cliente): " + money(order.total) + "*");
+    if(order.pixTxid) lines.push("Identificador do pagamento Pix: " + order.pixTxid);
+    lines.push("Chave Pix da loja: " + (settings.pixKey || FIXED_PIX_KEY) + (settings.pixName ? " (" + settings.pixName + ")" : ""));
+    lines.push("Vou enviar o comprovante do Pix por aqui para a loja conferir.");
   }
   if(order.interest > 0) lines.push("Juros: " + money(order.interest));
   lines.push("*TOTAL FINAL: " + money(order.total) + "*");
@@ -1971,6 +2110,13 @@ function finalizeOrder(){
       v.firstInvalid.scrollIntoView({ behavior:"smooth", block:"center" });
       setTimeout(function(){ v.firstInvalid.focus({ preventScroll:true }); }, 350);
     }
+    return;
+  }
+  if(paymentKey === "pix" && !pixConfirmedForCurrentCart()){
+    renderPixStep();
+    alertBox.textContent = "Falta pagar o Pix: pague " + money(totals().total) + " pelo QR Code do passo 4 (o valor já vem preenchido) e toque em \u201cJá fiz o pagamento Pix\u201d. Só depois o pedido é finalizado e enviado pelo WhatsApp.";
+    alertBox.classList.add("show");
+    $("pixStep").scrollIntoView({ behavior:"smooth", block:"start" });
     return;
   }
   if(!sb){
@@ -2022,17 +2168,36 @@ function finalizeOrder(){
     total: t.total,
     status: "novo"
   };
-  sb.from("pedidos").insert(orderRow).select().single()
+  var pixObservation = "";
+  if(t.option.key === "pix"){
+    pixObservation = "Cliente declarou ter pago o Pix de " + money(pixState.amount)
+      + " antes de enviar o pedido (identificador " + pixState.txid + "). "
+      + "Aguardando o comprovante no WhatsApp para conferir.";
+    orderRow.observacao = pixObservation;
+  }
+  function insertOrder(row){
+    return sb.from("pedidos").insert(row).select().single().then(function(res){
+      if(res.error && row.observacao
+        && /observacao|schema cache|column/i.test(String(res.error.message || ""))){
+        var retry = {};
+        Object.keys(row).forEach(function(k){ if(k !== "observacao") retry[k] = row[k]; });
+        return sb.from("pedidos").insert(retry).select().single();
+      }
+      return res;
+    });
+  }
+  insertOrder(orderRow)
     .then(function(res){
       if(res.error) throw res.error;
       var order = mapOrder(res.data);
       order.customer = v.data;
       order.paymentLabel = paymentLabelFor(t.option);
-      order.pixCode = t.option.key === "pix" ? currentPixPayload(t.total) : "";
-      order.pixFixed = t.option.key === "pix" && usingFixedPix();
+      order.observation = order.observation || pixObservation;
+      order.pixTxid = t.option.key === "pix" ? pixState.txid : "";
       myOrders.unshift(order);
       var waUrl = "https://wa.me/" + WHATS_NUMBER + "?text=" + encodeURIComponent(buildWhatsMessage(order));
       cart = {};
+      resetPixState();
       renderProducts();
       renderCart();
       closeCart();
@@ -2047,7 +2212,7 @@ function finalizeOrder(){
     })
     .then(function(){
       btn.disabled = false;
-      label.textContent = "Finalizar e enviar pedido pelo WhatsApp";
+      updateCheckoutButton();
     });
 }
 function showSuccess(order, waUrl){
@@ -2063,20 +2228,12 @@ function showSuccess(order, waUrl){
     + '</ul>'
     + '<div class="ob-total"><span>Total final</span><b>'+money(order.total)+'</b></div>';
   var successPix = $("successPix");
-  if(order.paymentKey === "pix" && order.pixCode){
-    var orderFixed = order.pixFixed || order.pixCode === FIXED_PIX_CODE;
-    successPix.innerHTML = '<div class="pay-extra success-qr" style="text-align:left"><h4>Pague pelo Pix: ' + money(order.total) + '</h4>'
-      + (orderFixed ? pixAmountAlertHtml(order.total) : '')
-      + '<p>' + (orderFixed
-          ? 'Escaneie o QR Code, copie o código Pix ou copie só a chave. Como este QR Code não tem valor embutido, <b>digite o total do pedido ao pagar</b>.'
-          : 'QR Code com o valor exato do pedido.')
-      + (settings.pixName ? '<br>Recebedor: <b>' + esc(settings.pixName) + '</b>' : '')
-      + '<br>Chave Pix: <b>' + esc(settings.pixKey || FIXED_PIX_KEY) + '</b>'
-      + '</p>'
-      + pixBoxHtml(order.total, order.pixCode, "successPix", orderFixed)
-      + '<p>Depois de pagar, <b>envie o comprovante no WhatsApp</b> junto com o pedido.</p></div>';
+  if(order.paymentKey === "pix"){
+    successPix.innerHTML = '<div class="pix-confirmed-box"><b>✓ Pix de ' + money(order.total) + ' declarado como pago</b>'
+      + 'Envie o <b>comprovante do Pix</b> na conversa do WhatsApp para a loja conferir e confirmar seu pedido.'
+      + (order.pixTxid ? '<br>Identificador do pagamento: <b>' + esc(order.pixTxid) + '</b>' : '')
+      + '</div>';
     successPix.hidden = false;
-    wirePixButtons("successPix", order.pixCode);
   }else{
     successPix.innerHTML = "";
     successPix.hidden = true;
@@ -2141,7 +2298,6 @@ function renderAccountUI(){
   if(currentCustomer){
     notice.innerHTML = '<div class="checkout-auth logged"><b>Comprando como ' + esc(currentCustomer.nome || currentCustomer.email) + '</b>'
       + esc(currentCustomer.email) + ' · Seus dados do cadastro já estão preenchidos abaixo — confira e edite se precisar.</div>';
-    $("checkoutBtnLabel").textContent = "Finalizar e enviar pedido pelo WhatsApp";
   }else{
     notice.innerHTML = '<div class="checkout-auth"><b>Entre ou cadastre-se para finalizar a compra</b>'
       + 'Para comprar, você precisa ter uma conta na loja. É rapidinho e seus dados já preenchem a entrega.'
@@ -2149,8 +2305,8 @@ function renderAccountUI(){
       + '<button type="button" class="btn btn-orange" id="drawerRegisterBtn">Cadastrar</button></span></div>';
     $("drawerLoginBtn").addEventListener("click", function(){ pendingCheckout = true; openAuth("entrar"); });
     $("drawerRegisterBtn").addEventListener("click", function(){ pendingCheckout = true; openAuth("cadastrar"); });
-    $("checkoutBtnLabel").textContent = "Entrar para finalizar a compra";
   }
+  renderPixStep();
 }
 function fillCheckoutFromCustomer(force){
   if(!currentCustomer) return;
@@ -2750,6 +2906,7 @@ function renderAdminOrders(){
       + '<b>Ponto de referência:</b> '+esc(c.referencia)+' · <b>CEP:</b> '+esc(c.cep)+'<br>'
       + '<b>CPF/CNPJ:</b> '+esc(c.documento)+' · <b>E-mail:</b> '+esc(c.email)+'<br>'
       + '<b>Pagamento:</b> '+esc(o.paymentLabel)
+      + (o.observation ? '<br><b>Observação:</b> '+esc(o.observation) : '')
       + '</div>'
       + '<div class="order-total-line"><span>Total final</span><b>'+money(o.total)+'</b></div>'
       + (armedDeleteOrderId === o.id
@@ -2954,10 +3111,11 @@ $("ckTelefone").addEventListener("input", function(){ this.value = maskPhone(thi
 $("ckCep").addEventListener("input", function(){ this.value = maskCep(this.value); });
 $("ckDocumento").addEventListener("input", function(){ this.value = maskDocument(this.value); });
 var checkoutInputs = document.querySelectorAll("#checkoutForm input");
-for(var ci=0; ci<checkoutInputs.length; ci++){
+  for(var ci=0; ci<checkoutInputs.length; ci++){
   checkoutInputs[ci].addEventListener("input", function(){
     var field = this.closest(".field");
     if(field) field.classList.remove("invalid");
+    renderPixStep();
   });
 }
 
