@@ -50,7 +50,10 @@ header{
   position:sticky;top:0;z-index:40;background:color-mix(in srgb,var(--surface) 92%,transparent);
   backdrop-filter:blur(12px);border-bottom:1px solid var(--line);
 }
-.header-in{display:flex;align-items:center;gap:10px;padding:10px 0}
+.header-in{display:flex;align-items:center;gap:10px;padding:10px 0;flex-wrap:wrap}
+.account-actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+#headerLoginBtn{border:2px solid var(--green);color:var(--green);font-weight:800}
+#headerRegisterBtn{font-weight:800;box-shadow:0 8px 20px rgba(11,107,74,.35)}
 .logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);min-height:44px}
 .logo-badge{
   width:44px;height:44px;border-radius:13px;flex:none;display:grid;place-items:center;color:#fff;
@@ -314,6 +317,18 @@ footer a{font-weight:700}
 }
 .pix-actions{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:11px}
 .pix-actions .btn{flex:1;min-width:150px}
+.pix-amount-alert{
+  background:var(--orange-soft);border:2px solid var(--orange);border-radius:16px;
+  padding:15px 16px;margin:0 0 14px;text-align:center;
+}
+.pix-amount-alert small{
+  display:block;font-weight:800;font-size:.8rem;letter-spacing:.04em;text-transform:uppercase;color:var(--orange-dark);
+}
+.pix-amount-alert strong{
+  display:block;font-family:"Sora",sans-serif;font-weight:800;font-size:2rem;line-height:1.15;margin:4px 0 2px;color:var(--ink);
+}
+.pix-amount-alert span{display:block;font-weight:800;font-size:1rem;line-height:1.4}
+.pix-amount-alert p{margin:6px 0 0!important;font-size:.84rem!important}
 .success-qr{margin:0 auto 16px}
 
 /* Summary */
@@ -439,6 +454,14 @@ footer a{font-weight:700}
 .order-items li b{color:var(--ink)}
 .order-meta{font-size:.88rem;line-height:1.65;color:var(--muted);word-break:break-word}
 .order-meta b{color:var(--ink)}
+.order-delete-row{display:flex;justify-content:flex-end;margin-top:12px}
+.order-delete-confirm{
+  margin-top:12px;background:var(--red-soft);border:1.5px dashed var(--red);border-radius:14px;
+  padding:13px 14px;line-height:1.55;font-size:.9rem;
+}
+.order-delete-confirm .auth-row{display:flex;gap:9px;flex-wrap:wrap;margin-top:11px}
+.order-delete-confirm .auth-row .btn{flex:1;min-width:140px}
+.btn-danger-solid{background:var(--red);color:#fff}
 .order-total-line{display:flex;justify-content:space-between;gap:12px;border-top:1.5px dashed var(--line);margin-top:11px;padding-top:11px;font-weight:800}
 .order-total-line b{font-family:"Sora",sans-serif;color:var(--green);font-size:1.12rem}
 .badge{display:inline-block;padding:3px 10px;border-radius:999px;font-size:.72rem;font-weight:800;letter-spacing:.02em}
@@ -448,9 +471,54 @@ footer a{font-weight:700}
 .badge-cancelado{background:var(--red-soft);color:var(--red)}
 @media (prefers-color-scheme: dark){.badge-preparo{background:#1c2c47;color:#9dbfec}}
 
+/* ---------- Conta do cliente ---------- */
+.auth-backdrop{
+  position:fixed;inset:0;z-index:90;background:rgba(6,25,18,.6);backdrop-filter:blur(4px);
+  display:none;place-items:start center;padding:16px;overflow-y:auto;
+}
+.auth-backdrop.open{display:grid}
+.auth-card{
+  background:var(--surface);border-radius:26px;max-width:560px;width:100%;padding:26px 24px;
+  box-shadow:var(--shadow-lg);margin:auto;
+}
+.auth-head{display:flex;align-items:flex-start;gap:12px;margin-bottom:6px}
+.auth-head h2{margin:0;font-size:1.45rem;letter-spacing:-.02em}
+.auth-head p{margin:5px 0 0;color:var(--muted);font-size:.9rem;line-height:1.5}
+.auth-tabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:var(--surface2);border:1px solid var(--line);border-radius:15px;padding:5px;margin:16px 0 18px}
+.auth-tab{border:none;background:transparent;border-radius:11px;padding:12px;font-weight:800;font-size:.95rem;min-height:46px;color:var(--muted)}
+.auth-tab.active{background:var(--green);color:#fff;box-shadow:0 6px 16px rgba(11,107,74,.3)}
+.auth-submit{width:100%;padding:15px;font-size:1rem;border-radius:14px;margin-top:4px}
+.auth-switch{text-align:center;color:var(--muted);font-size:.9rem;margin:14px 0 0;line-height:1.5}
+.auth-switch button{background:none;border:none;color:var(--green);font-weight:800;padding:8px 4px;min-height:40px}
+.pw-wrap{display:block;position:relative}
+.pw-wrap input{padding-right:96px}
+.pw-toggle{
+  position:absolute;right:6px;top:50%;transform:translateY(-50%);border:none;background:var(--surface2);
+  color:var(--green);font-weight:800;font-size:.8rem;border-radius:9px;padding:8px 11px;min-height:36px;
+}
+.device-note{
+  margin-top:16px;background:var(--surface2);border:1px solid var(--line);border-radius:12px;
+  padding:10px 13px;color:var(--muted);font-size:.8rem;line-height:1.55;text-align:center;
+}
+.checkout-auth{
+  border-radius:16px;padding:15px 16px;margin-bottom:14px;line-height:1.55;font-size:.9rem;
+  background:var(--orange-soft);border:1.5px dashed var(--orange);
+}
+.checkout-auth.logged{background:var(--green-soft);border:1px solid var(--line)}
+.checkout-auth b{display:block;font-size:.96rem;margin-bottom:3px}
+.checkout-auth .auth-row{display:flex;gap:9px;flex-wrap:wrap;margin-top:11px}
+.checkout-auth .auth-row .btn{flex:1;min-width:130px}
+.account-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}
+@media (max-width:820px){.account-grid{grid-template-columns:1fr}}
+.account-data{margin:0;display:grid;gap:11px}
+.account-data div{border-bottom:1px solid var(--line);padding-bottom:9px}
+.account-data div:last-child{border-bottom:none;padding-bottom:0}
+.account-data dt{color:var(--muted);font-size:.76rem;font-weight:800;text-transform:uppercase;letter-spacing:.05em}
+.account-data dd{margin:3px 0 0;font-weight:700;line-height:1.45;word-break:break-word}
+
 /* Toast */
 .toast{
-  position:fixed;left:50%;transform:translate(-50%,20px);z-index:80;background:var(--green-dark);color:#fff;
+  position:fixed;left:50%;transform:translate(-50%,20px);z-index:100;background:var(--green-dark);color:#fff;
   padding:13px 20px;border-radius:999px;font-weight:700;font-size:.9rem;opacity:0;pointer-events:none;
   transition:all .28s ease;box-shadow:var(--shadow-lg);max-width:calc(100vw - 32px);text-align:center;
   bottom:calc(92px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
@@ -463,7 +531,7 @@ footer a{font-weight:700}
 </head>
 <body>
 
-<header>
+<header id="siteHeader">
   <div class="wrap header-in">
     <a class="logo" href="#" id="logoLink" aria-label="Peça e Leve — voltar para a loja">
       <span class="logo-badge" aria-hidden="true">
@@ -475,10 +543,7 @@ footer a{font-weight:700}
       </span>
     </a>
     <div class="header-actions">
-      <button type="button" class="btn btn-ghost" id="adminBtn">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5"/></svg>
-        <span class="btn-admin-label">Administrador</span>
-      </button>
+      <span class="account-actions" id="accountActions"></span>
       <button type="button" class="btn btn-orange cart-btn" id="cartBtn" aria-label="Abrir carrinho">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8h15l-1.6 9.2a2 2 0 0 1-2 1.8H8.7a2 2 0 0 1-2-1.6L4.6 4.6A2 2 0 0 0 2.6 3H1"/><circle cx="9" cy="21" r="1"/><circle cx="18" cy="21" r="1"/></svg>
         <span class="btn-admin-label">Carrinho</span>
@@ -534,7 +599,7 @@ footer a{font-weight:700}
         <p>Toque em “Adicionar” e monte seu carrinho.</p>
       </div>
     </div>
-    <div class="example-note"><b>Catálogo de exemplo:</b> estes produtos e preços são modelos para demonstração. O administrador pode trocar, editar e adicionar os produtos reais no botão <b>Administrador</b> no topo da página.</div>
+    <div class="example-note"><b>Catálogo de exemplo:</b> estes produtos e preços são apenas de demonstração e serão trocados pelos produtos reais da loja.</div>
 
     <div class="search-row">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
@@ -551,8 +616,7 @@ footer a{font-weight:700}
         Entrega R$ 30,00 · prazo de até 3 dias úteis após a confirmação.
       </div>
       <div>
-        Pedidos pelo WhatsApp: <a href="https://wa.me/5521999212228" target="_blank" rel="noopener">(21) 99921-2228</a><br>
-        <a href="#admin" id="footerAdmin">Área do administrador</a>
+        Pedidos pelo WhatsApp: <a href="https://wa.me/5521999212228" target="_blank" rel="noopener">(21) 99921-2228</a>
       </div>
     </div>
   </footer>
@@ -570,21 +634,27 @@ footer a{font-weight:700}
 
   <div id="adminLogin" class="login-card">
     <span class="lock-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span>
-    <h3>Área restrita</h3>
-    <p>Digite a senha do administrador para editar produtos e ver os pedidos.</p>
+    <h3>Área restrita da loja</h3>
+    <p>Acesso do <b>administrador</b> da Peça &amp; Leve, separado do login do cliente. Entre com o e-mail e a senha da loja para editar produtos, ver pedidos e configurar pagamentos.</p>
+    <div class="form-alert" id="adminLoginAlert" role="alert"></div>
     <form id="loginForm" novalidate>
+      <div class="field" id="loginEmailField">
+        <label for="loginEmail">E-mail do administrador</label>
+        <input type="email" id="loginEmail" autocomplete="username" placeholder="E-mail da loja" />
+        <span class="error">Informe o e-mail do administrador.</span>
+      </div>
       <div class="field" id="loginField">
         <label for="loginPassword">Senha</label>
-        <input type="password" id="loginPassword" autocomplete="current-password" placeholder="Digite a senha" />
-        <span class="error">Senha incorreta. Tente de novo.</span>
+        <input type="password" id="loginPassword" autocomplete="current-password" placeholder="Digite a senha da loja" />
+        <span class="error">Informe a senha do administrador.</span>
       </div>
       <button type="submit" class="btn btn-green">Entrar no painel</button>
     </form>
-    <div class="login-hint">Senha inicial: <b>1234</b>. Entre e troque a senha na aba <b>Senha</b> do painel.</div>
+    <div class="login-hint">Use o e-mail e a senha da loja. Depois de entrar, você pode trocar os dois na aba <b>Acesso</b> do painel.</div>
   </div>
 
   <div id="adminPanel" hidden>
-    <div class="notice" id="defaultPassNotice" hidden><b>Atenção:</b> você ainda está usando a senha inicial <b>1234</b>. Troque agora na aba <b>Senha</b> para proteger o painel.</div>
+    <div class="notice" id="defaultPassNotice" hidden><b>Atenção:</b> você ainda está usando o acesso inicial do administrador. Troque o e-mail e a senha agora na aba <b>Acesso</b> para proteger o painel.</div>
     <div class="notice info">Nesta versão, os pedidos dos clientes chegam também pelo <b>WhatsApp (21) 99921-2228</b>. Este painel guarda produtos, pedidos e senha <b>neste aparelho/navegador</b> — use sempre o mesmo aparelho para ver o histórico.</div>
 
     <div class="stats">
@@ -596,8 +666,9 @@ footer a{font-weight:700}
     <div class="tabs" role="tablist" aria-label="Seções do painel">
       <button type="button" class="tab-btn active" data-tab="produtos">Produtos</button>
       <button type="button" class="tab-btn" data-tab="pedidos">Pedidos</button>
+      <button type="button" class="tab-btn" data-tab="clientes">Clientes</button>
       <button type="button" class="tab-btn" data-tab="pagamentos">Pagamentos</button>
-      <button type="button" class="tab-btn" data-tab="senha">Senha</button>
+      <button type="button" class="tab-btn" data-tab="senha">Acesso</button>
       <button type="button" class="tab-btn" id="logoutBtn">Sair</button>
     </div>
 
@@ -655,11 +726,66 @@ footer a{font-weight:700}
       <div id="adminOrderList"></div>
     </div>
 
+    <!-- Clientes -->
+    <div id="tab-clientes" hidden>
+      <div class="notice info">Nesta versão, os cadastros dos clientes ficam salvos <b>neste aparelho/navegador</b>. O link para trocar a senha funciona no aparelho onde o cliente se cadastrou e vale por <b>24 horas</b>.</div>
+      <div class="panel-card" id="customerEditCard" hidden>
+        <h3>Editar cadastro do cliente</h3>
+        <div class="form-alert" id="customerEditAlert" role="alert"></div>
+        <form id="customerEditForm" novalidate>
+          <div class="field" data-efield="nome">
+            <label for="ecNome">Nome completo <span class="req">*</span></label>
+            <input type="text" id="ecNome" autocomplete="name" />
+            <span class="error">Informe o nome completo.</span>
+          </div>
+          <div class="form-2col">
+            <div class="field" data-efield="email">
+              <label for="ecEmail">E-mail <span class="req">*</span></label>
+              <input type="email" id="ecEmail" autocomplete="email" />
+              <span class="error">Informe um e-mail válido (e que não seja de outro cliente).</span>
+            </div>
+            <div class="field" data-efield="telefone">
+              <label for="ecTelefone">Telefone / WhatsApp <span class="req">*</span></label>
+              <input type="tel" id="ecTelefone" autocomplete="tel" inputmode="tel" />
+              <span class="error">Informe um telefone válido com DDD.</span>
+            </div>
+          </div>
+          <div class="field" data-efield="documento">
+            <label for="ecDocumento">CPF ou CNPJ <span class="req">*</span></label>
+            <input type="text" id="ecDocumento" inputmode="numeric" />
+            <span class="error">Informe um CPF ou CNPJ válido.</span>
+          </div>
+          <div class="field" data-efield="endereco">
+            <label for="ecEndereco">Endereço completo <span class="req">*</span></label>
+            <input type="text" id="ecEndereco" autocomplete="street-address" />
+            <span class="error">Informe o endereço completo.</span>
+          </div>
+          <div class="form-2col">
+            <div class="field" data-efield="referencia">
+              <label for="ecReferencia">Ponto de referência <span class="req">*</span></label>
+              <input type="text" id="ecReferencia" />
+              <span class="error">Informe um ponto de referência.</span>
+            </div>
+            <div class="field" data-efield="cep">
+              <label for="ecCep">CEP <span class="req">*</span></label>
+              <input type="text" id="ecCep" autocomplete="postal-code" inputmode="numeric" />
+              <span class="error">Informe um CEP válido (8 dígitos).</span>
+            </div>
+          </div>
+          <div style="display:flex;gap:9px;flex-wrap:wrap;margin-top:4px">
+            <button type="submit" class="btn btn-green">Salvar cadastro</button>
+            <button type="button" class="btn btn-ghost" id="customerEditCancelBtn">Cancelar</button>
+          </div>
+        </form>
+      </div>
+      <div id="adminCustomerList"></div>
+    </div>
+
     <!-- Pagamentos -->
     <div id="tab-pagamentos" hidden>
       <div class="panel-card" style="max-width:560px">
         <h3>Configurações de pagamento</h3>
-        <p style="color:var(--muted);font-size:.88rem;line-height:1.55;margin:-6px 0 16px">A chave Pix aparece para o cliente no checkout, com botão para copiar. O link de pagamento (Mercado Pago, PagSeguro etc.) aparece como botão “Pagar com cartão”. Sem link, o cartão é cobrado na entrega, na maquininha.</p>
+        <p style="color:var(--muted);font-size:.88rem;line-height:1.55;margin:-6px 0 16px">Com a chave <b>dhyogoteixeira33@gmail.com</b>, a loja mostra o QR Code Pix enviado pelo administrador, do jeito que está, com botões para copiar o código e a chave — o cliente digita o total do pedido ao pagar. Se você trocar a chave Pix aqui, o QR Code volta a ser gerado a partir da nova chave, já com o valor do pedido. O link de pagamento (Mercado Pago, PagSeguro etc.) aparece como botão “Pagar com cartão”. Sem link, o cartão é cobrado na entrega, na maquininha.</p>
         <form id="settingsForm" novalidate>
           <div class="field">
             <label for="setPixKey">Chave Pix da loja</label>
@@ -678,34 +804,92 @@ footer a{font-weight:700}
             <input type="url" id="setCardLink" placeholder="https://link.mercadopago.com.br/…" />
             <span class="error">O link precisa começar com https:// (ou deixe o campo vazio).</span>
           </div>
+          <div class="field" id="set-storelink-wrap">
+            <label for="setStoreLink">Link público da loja</label>
+            <input type="url" id="setStoreLink" placeholder="https://…/loja.html" />
+            <span class="error">O link precisa começar com https:// (ou deixe o campo vazio).</span>
+          </div>
+          <p style="color:var(--muted);font-size:.82rem;line-height:1.5;margin:-4px 0 14px">Opcional: o link de redefinição de senha (aba Clientes) é gerado automaticamente a partir do endereço da loja. Preencha aqui só se quiser forçar outro endereço público da loja.</p>
           <button type="submit" class="btn btn-green">Salvar configurações de pagamento</button>
         </form>
       </div>
     </div>
 
-    <!-- Senha -->
+    <!-- Acesso do administrador -->
     <div id="tab-senha" hidden>
       <div class="panel-card" style="max-width:520px">
-        <h3>Alterar senha do administrador</h3>
+        <h3>E-mail e senha do administrador</h3>
+        <p style="color:var(--muted);font-size:.88rem;line-height:1.55;margin:-6px 0 16px">Este é o acesso à área restrita da loja, separado do login do cliente. Para trocar o e-mail ou a senha, confirme a senha atual.</p>
         <form id="passwordForm" novalidate>
+          <div class="field" id="pw-email-wrap">
+            <label for="pwEmail">E-mail do administrador <span class="req">*</span></label>
+            <input type="email" id="pwEmail" autocomplete="username" placeholder="E-mail da loja" />
+            <span class="error">Informe um e-mail válido para o administrador.</span>
+          </div>
           <div class="field" id="pw-current-wrap">
             <label for="pwCurrent">Senha atual <span class="req">*</span></label>
             <input type="password" id="pwCurrent" autocomplete="current-password" />
             <span class="error">A senha atual está incorreta.</span>
           </div>
           <div class="field" id="pw-new-wrap">
-            <label for="pwNew">Nova senha <span class="req">*</span></label>
-            <input type="password" id="pwNew" autocomplete="new-password" placeholder="Mínimo de 4 caracteres" />
+            <label for="pwNew">Nova senha</label>
+            <input type="password" id="pwNew" autocomplete="new-password" placeholder="Deixe vazio para manter a senha atual" />
             <span class="error">A nova senha precisa ter pelo menos 4 caracteres.</span>
           </div>
           <div class="field" id="pw-confirm-wrap">
-            <label for="pwConfirm">Repita a nova senha <span class="req">*</span></label>
-            <input type="password" id="pwConfirm" autocomplete="new-password" />
+            <label for="pwConfirm">Repita a nova senha</label>
+            <input type="password" id="pwConfirm" autocomplete="new-password" placeholder="Só se for trocar a senha" />
+            <span class="error">As senhas não conferem.</span>
+          </div>
+          <button type="submit" class="btn btn-green">Salvar acesso do administrador</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= MINHA CONTA ================= -->
+<section id="accountView" class="admin wrap" hidden>
+  <div class="admin-head">
+    <div>
+      <h2>Minha conta</h2>
+      <p id="accountSubtitle">Seus dados e seus pedidos na Peça &amp; Leve.</p>
+    </div>
+    <button type="button" class="btn btn-ghost" id="accountBackBtn">← Voltar para a loja</button>
+  </div>
+  <div class="notice info">Nesta versão, sua conta fica salva <b>neste aparelho/navegador</b>. Para entrar e ver seus pedidos, use sempre o mesmo aparelho.</div>
+  <div class="account-grid">
+    <div>
+      <div class="panel-card">
+        <h3>Meus dados</h3>
+        <dl class="account-data" id="accountData"></dl>
+        <button type="button" class="btn btn-danger" id="accountLogoutBtn" style="margin-top:16px">Sair da minha conta</button>
+      </div>
+      <div class="panel-card">
+        <h3>Trocar senha</h3>
+        <form id="accountPasswordForm" novalidate>
+          <div class="field" data-afield="atual">
+            <label for="acSenhaAtual">Senha atual <span class="req">*</span></label>
+            <input type="password" id="acSenhaAtual" autocomplete="current-password" />
+            <span class="error">A senha atual está incorreta.</span>
+          </div>
+          <div class="field" data-afield="nova">
+            <label for="acSenhaNova">Nova senha <span class="req">*</span></label>
+            <input type="password" id="acSenhaNova" autocomplete="new-password" placeholder="Mínimo de 8 caracteres" />
+            <span class="error">A nova senha precisa ter pelo menos 8 caracteres.</span>
+          </div>
+          <div class="field" data-afield="confirmar">
+            <label for="acSenhaConfirm">Repita a nova senha <span class="req">*</span></label>
+            <input type="password" id="acSenhaConfirm" autocomplete="new-password" />
             <span class="error">As senhas não conferem.</span>
           </div>
           <button type="submit" class="btn btn-green">Salvar nova senha</button>
         </form>
       </div>
+    </div>
+    <div>
+      <h3 style="margin:4px 0 14px;font-size:1.15rem">Meus pedidos</h3>
+      <div id="accountOrderList"></div>
     </div>
   </div>
 </section>
@@ -732,6 +916,7 @@ footer a{font-weight:700}
     <div class="summary" id="summaryBox"></div>
 
     <h3 class="section-title"><span class="step">3</span> Seus dados para entrega</h3>
+    <div id="checkoutAuthNotice"></div>
     <p style="color:var(--muted);font-size:.86rem;margin:-4px 0 14px;line-height:1.5">Todos os campos são obrigatórios para finalizar a compra.</p>
     <div class="form-alert" id="checkoutAlert" role="alert"></div>
     <form id="checkoutForm" novalidate>
@@ -778,7 +963,7 @@ footer a{font-weight:700}
   <div class="drawer-foot">
     <button type="button" class="btn btn-wa checkout-btn" id="checkoutBtn">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.5L3 21l2.1-5.4A8.5 8.5 0 1 1 21 11.5z"/></svg>
-      Finalizar e enviar pedido pelo WhatsApp
+      <span id="checkoutBtnLabel">Finalizar e enviar pedido pelo WhatsApp</span>
     </button>
     <small id="checkoutFootNote">Entrega de R$ 30,00 já incluída no total · prazo de até 3 dias úteis</small>
   </div>
@@ -798,6 +983,126 @@ footer a{font-weight:700}
     </a>
     <p class="wa-hint">Se o WhatsApp não abriu, ou você fechou a conversa, toque no botão verde acima para enviar o pedido completo para a loja.</p>
     <button type="button" class="btn btn-ghost success-back" id="successBackBtn">Voltar para a loja</button>
+  </div>
+</div>
+
+<!-- ================= ENTRAR / CADASTRAR ================= -->
+<div class="auth-backdrop" id="authBackdrop" role="dialog" aria-modal="true" aria-labelledby="authTitle">
+  <div class="auth-card">
+    <div class="auth-head">
+      <div>
+        <h2 id="authTitle">Entrar na sua conta</h2>
+        <p id="authSubtitle">Entre para finalizar sua compra na Peça &amp; Leve.</p>
+      </div>
+      <button type="button" class="icon-btn" id="authCloseBtn" aria-label="Fechar">✕</button>
+    </div>
+    <div class="auth-tabs" role="tablist" aria-label="Entrar ou cadastrar">
+      <button type="button" class="auth-tab active" id="authTabLogin" role="tab">Entrar</button>
+      <button type="button" class="auth-tab" id="authTabRegister" role="tab">Cadastrar</button>
+    </div>
+    <div class="form-alert" id="authAlert" role="alert"></div>
+
+    <form id="loginFormCustomer" novalidate>
+      <div class="field" data-lfield="email">
+        <label for="lgEmail">E-mail <span class="req">*</span></label>
+        <input type="email" id="lgEmail" autocomplete="email" placeholder="voce@email.com" />
+        <span class="error">Informe um e-mail válido.</span>
+      </div>
+      <div class="field" data-lfield="senha">
+        <label for="lgSenha">Senha <span class="req">*</span></label>
+        <input type="password" id="lgSenha" autocomplete="current-password" placeholder="Sua senha" />
+        <span class="error">Informe sua senha.</span>
+      </div>
+      <button type="submit" class="btn btn-green auth-submit" id="loginSubmitBtn">Entrar</button>
+      <p class="auth-switch"><button type="button" id="forgotPasswordBtn">Esqueci minha senha</button></p>
+      <p class="auth-switch" style="margin-top:2px">Ainda não tem conta? <button type="button" id="goRegisterBtn">Cadastre-se grátis</button></p>
+    </form>
+
+    <form id="registerForm" novalidate hidden>
+      <div class="field" data-rfield="nome">
+        <label for="rgNome">Nome completo <span class="req">*</span></label>
+        <input type="text" id="rgNome" autocomplete="name" placeholder="Ex.: Maria da Silva" />
+        <span class="error">Informe seu nome completo.</span>
+      </div>
+      <div class="form-2col">
+        <div class="field" data-rfield="email">
+          <label for="rgEmail">E-mail <span class="req">*</span></label>
+          <input type="email" id="rgEmail" autocomplete="email" placeholder="voce@email.com" />
+          <span class="error">Informe um e-mail válido.</span>
+        </div>
+        <div class="field" data-rfield="telefone">
+          <label for="rgTelefone">Telefone / WhatsApp <span class="req">*</span></label>
+          <input type="tel" id="rgTelefone" autocomplete="tel" inputmode="tel" placeholder="(21) 99999-9999" />
+          <span class="error">Informe um telefone válido com DDD.</span>
+        </div>
+      </div>
+      <div class="field" data-rfield="documento">
+        <label for="rgDocumento">CPF ou CNPJ <span class="req">*</span></label>
+        <input type="text" id="rgDocumento" inputmode="numeric" placeholder="000.000.000-00 ou 00.000.000/0000-00" />
+        <span class="error">Informe um CPF ou CNPJ válido.</span>
+      </div>
+      <div class="field" data-rfield="endereco">
+        <label for="rgEndereco">Endereço completo <span class="req">*</span></label>
+        <input type="text" id="rgEndereco" autocomplete="street-address" placeholder="Rua, número, bairro, cidade" />
+        <span class="error">Informe o endereço completo de entrega.</span>
+      </div>
+      <div class="form-2col">
+        <div class="field" data-rfield="referencia">
+          <label for="rgReferencia">Ponto de referência <span class="req">*</span></label>
+          <input type="text" id="rgReferencia" placeholder="Ex.: Perto da padaria" />
+          <span class="error">Informe um ponto de referência.</span>
+        </div>
+        <div class="field" data-rfield="cep">
+          <label for="rgCep">CEP <span class="req">*</span></label>
+          <input type="text" id="rgCep" autocomplete="postal-code" inputmode="numeric" placeholder="00000-000" />
+          <span class="error">Informe um CEP válido (8 dígitos).</span>
+        </div>
+      </div>
+      <div class="form-2col">
+        <div class="field" data-rfield="senha">
+          <label for="rgSenha">Crie uma senha <span class="req">*</span></label>
+          <input type="password" id="rgSenha" autocomplete="new-password" placeholder="Mínimo de 8 caracteres" />
+          <span class="error">A senha precisa ter pelo menos 8 caracteres.</span>
+        </div>
+        <div class="field" data-rfield="senha2">
+          <label for="rgSenha2">Repita a senha <span class="req">*</span></label>
+          <input type="password" id="rgSenha2" autocomplete="new-password" placeholder="Repita a senha" />
+          <span class="error">As senhas não conferem.</span>
+        </div>
+      </div>
+      <button type="submit" class="btn btn-orange auth-submit" id="registerSubmitBtn">Criar minha conta</button>
+      <p class="auth-switch">Já tem conta? <button type="button" id="goLoginBtn">Entrar</button></p>
+    </form>
+
+    <div class="device-note">Nesta versão, sua conta fica salva neste aparelho/navegador. Use o mesmo aparelho para entrar e ver seus pedidos.</div>
+  </div>
+</div>
+
+<!-- ================= REDEFINIR SENHA ================= -->
+<div class="auth-backdrop" id="resetBackdrop" role="dialog" aria-modal="true" aria-labelledby="resetTitle">
+  <div class="auth-card">
+    <div class="auth-head">
+      <div>
+        <h2 id="resetTitle">Criar nova senha</h2>
+        <p id="resetSubtitle">Escolha uma nova senha para a sua conta na Peça &amp; Leve.</p>
+      </div>
+      <button type="button" class="icon-btn" id="resetCloseBtn" aria-label="Fechar">✕</button>
+    </div>
+    <div class="form-alert" id="resetAlert" role="alert"></div>
+    <form id="resetForm" novalidate>
+      <div class="field" data-sfield="senha">
+        <label for="rsSenha">Nova senha <span class="req">*</span></label>
+        <input type="password" id="rsSenha" autocomplete="new-password" placeholder="Mínimo de 8 caracteres" />
+        <span class="error">A senha precisa ter pelo menos 8 caracteres.</span>
+      </div>
+      <div class="field" data-sfield="senha2">
+        <label for="rsSenha2">Repita a nova senha <span class="req">*</span></label>
+        <input type="password" id="rsSenha2" autocomplete="new-password" placeholder="Repita a nova senha" />
+        <span class="error">As senhas não conferem.</span>
+      </div>
+      <button type="submit" class="btn btn-green auth-submit" id="resetSubmitBtn">Salvar nova senha</button>
+    </form>
+    <div class="device-note">Nesta versão, os cadastros ficam neste aparelho e o link de redefinição funciona no aparelho onde você se cadastrou. O link vale por 24 horas e só pode ser usado uma vez.</div>
   </div>
 </div>
 
@@ -839,7 +1144,11 @@ var PAYMENT_OPTIONS = [
 var LS_PRODUCTS = "pecaLeve_products_v1";
 var LS_ORDERS = "pecaLeve_orders_v1";
 var LS_PASSWORD = "pecaLeve_adminPassword_v1";
+var LS_ADMIN_EMAIL = "pecaLeve_adminEmail_v1";
+var DEFAULT_ADMIN_EMAIL = "pecaleva26@gmail.com";
 var LS_SETTINGS = "pecaLeve_settings_v1";
+var LS_CUSTOMERS = "pecaLeve_customers_v1";
+var LS_SESSION = "pecaLeve_customerSession_v1";
 
 var ICONS = {
   bag:'<path d="M6 8h15l-1.6 9.2a2 2 0 0 1-2 1.8H8.7a2 2 0 0 1-2-1.6L4.6 4.6A2 2 0 0 0 2.6 3H1"/><circle cx="9" cy="21" r="1"/><circle cx="18" cy="21" r="1"/>',
@@ -902,18 +1211,47 @@ var orders = load(LS_ORDERS, []);
 if(!Array.isArray(orders)) orders = [];
 var adminPassword = load(LS_PASSWORD, "1234");
 if(typeof adminPassword !== "string" || !adminPassword) adminPassword = "1234";
+var adminEmail = load(LS_ADMIN_EMAIL, DEFAULT_ADMIN_EMAIL);
+if(typeof adminEmail !== "string" || !adminEmail.trim()) adminEmail = DEFAULT_ADMIN_EMAIL;
+adminEmail = adminEmail.trim().toLowerCase();
 var DEFAULT_SETTINGS = {
   pixKey: "dhyogoteixeira33@gmail.com",
   pixName: "DIOGO ROSA TEIXEIRA CARVALHO",
   pixCity: "CACHOEIRAS DE MACACU",
-  cardLink: ""
+  cardLink: "",
+  storeLink: ""
 };
+/* QR Code Pix enviado pelo administrador, usado exatamente como está (sem valor embutido)
+   enquanto a chave cadastrada no painel for esta. Se o admin trocar a chave,
+   o QR volta a ser gerado a partir da chave cadastrada, com o valor do pedido. */
+var FIXED_PIX_KEY = "dhyogoteixeira33@gmail.com";
+/* Obs.: no identificador "...VmIj..." a letra é "I" maiúsculo (na imagem ela se confunde
+   com "l" minúsculo); é a leitura que faz o CRC16 final 4AED validar, ou seja, é o
+   código exato do QR Code enviado. */
+var FIXED_PIX_CODE = "00020126550014br.gov.bcb.pix0126dhyogoteixeira33@gmail.com0203Pix5204000053039865802BR5925DIOGO_ROSA_TEIXEIRA_CARVA6015CACHOEIRAS_DE_M62290525vakiLHdnVmIj06hx7eZrwNoDS63044AED";
 var settings = load(LS_SETTINGS, null);
 if(!settings || typeof settings !== "object") settings = {};
 settings.pixKey = settings.pixKey || DEFAULT_SETTINGS.pixKey;
 settings.pixName = settings.pixName || DEFAULT_SETTINGS.pixName;
 settings.pixCity = settings.pixCity || DEFAULT_SETTINGS.pixCity;
 settings.cardLink = settings.cardLink || "";
+settings.storeLink = settings.storeLink || "";
+
+/* Contas de clientes (neste aparelho). Senha nunca em texto puro:
+   guardamos só o hash SHA-256 (Web Crypto) com salt por usuário. */
+var customers = load(LS_CUSTOMERS, []);
+if(!Array.isArray(customers)) customers = [];
+function customerById(id){
+  for(var i=0;i<customers.length;i++) if(customers[i].id === id) return customers[i];
+  return null;
+}
+function customerByEmail(email){
+  var e = String(email || "").trim().toLowerCase();
+  for(var i=0;i<customers.length;i++) if(customers[i].email === e) return customers[i];
+  return null;
+}
+var currentCustomer = customerById(load(LS_SESSION, ""));
+var pendingCheckout = false;
 
 var cart = {};            // id -> qty
 var activeCategory = "Todos";
@@ -1013,7 +1351,7 @@ function renderProducts(){
   });
   var grid = $("productGrid");
   if(!list.length){
-    grid.innerHTML = '<div class="empty"><b>Nenhum produto encontrado</b>Tente outra busca ou categoria. Se a loja ainda não cadastrou produtos, o administrador pode adicionar no painel.</div>';
+    grid.innerHTML = '<div class="empty"><b>Nenhum produto encontrado</b>Tente outra busca ou categoria. Se a loja ainda não cadastrou produtos, fale com a loja pelo WhatsApp.</div>';
     return;
   }
   grid.innerHTML = list.map(function(p){
@@ -1043,7 +1381,7 @@ function renderCartBadge(){
   var t = totals();
   var fc = $("floatCart");
   var drawerOpen = $("cartDrawer").classList.contains("open");
-  var inAdmin = !$("adminView").hidden;
+  var inAdmin = !$("adminView").hidden || !$("accountView").hidden;
   fc.hidden = !(n > 0 && !drawerOpen && !inAdmin);
   $("floatCartItems").textContent = n + (n === 1 ? " item" : " itens") + " · entrega " + money(DELIVERY_FEE);
   $("floatCartTotal").textContent = money(t.base);
@@ -1145,6 +1483,23 @@ function buildPixPayload(amount){
     + "6304";
   return payload + crc16(payload);
 }
+function usingFixedPix(){
+  return String(settings.pixKey || "").trim().toLowerCase() === FIXED_PIX_KEY;
+}
+function currentPixPayload(amount){
+  return usingFixedPix() ? FIXED_PIX_CODE : buildPixPayload(amount);
+}
+function pixAmountAlertHtml(amount){
+  if(amount > 0){
+    return '<div class="pix-amount-alert"><small>Total do pedido</small>'
+      + '<strong>' + money(amount) + '</strong>'
+      + '<span>Digite este valor ao pagar</span>'
+      + '<p>Este QR Code não tem o valor embutido: escaneie ou copie o código e informe exatamente o total acima no app do banco.</p></div>';
+  }
+  return '<div class="pix-amount-alert"><small>Total do pedido</small>'
+    + '<span>Adicione produtos ao carrinho</span>'
+    + '<p>O total do pedido aparece aqui em destaque. Ao pagar pelo Pix, digite exatamente esse valor no app do banco.</p></div>';
+}
 function pixQrSvg(payload){
   try{
     var qr = qrcode(0, "M");
@@ -1155,9 +1510,14 @@ function pixQrSvg(payload){
     return "";
   }
 }
-function pixBoxHtml(amount, payload, idPrefix){
+function pixBoxHtml(amount, payload, idPrefix, fixed){
+  var caption = fixed
+    ? (amount > 0
+        ? 'Aponte a câmera do banco para o QR Code<br>e digite <b>' + money(amount) + '</b> ao pagar'
+        : 'Aponte a câmera do banco para o QR Code<br>e digite o total do pedido ao pagar')
+    : 'Aponte a câmera do banco para pagar<br>' + money(amount) + ' no Pix';
   return '<div class="qr-box">' + pixQrSvg(payload)
-    + '<small>Aponte a câmera do banco para pagar<br>' + money(amount) + ' no Pix</small></div>'
+    + '<small>' + caption + '</small></div>'
     + '<div class="pix-code" id="' + idPrefix + 'Code">' + esc(payload) + '</div>'
     + '<div class="pix-actions">'
     + '<button type="button" class="btn btn-green" id="' + idPrefix + 'CopyCodeBtn">Copiar código</button>'
@@ -1174,23 +1534,23 @@ function renderPayExtra(t){
   var box = $("payExtra");
   if(!box) return;
   if(paymentKey === "pix"){
-    if(settings.pixKey && t.total > 0){
-      var payload = buildPixPayload(t.total);
-      box.innerHTML = '<div class="pay-extra"><h4>Pague pelo Pix: ' + money(t.total) + '</h4>'
-        + '<p>QR Code já com o <b>valor exato do pedido</b> (produtos + entrega de ' + money(DELIVERY_FEE) + ', sem juros).'
+    if(settings.pixKey){
+      var fixed = usingFixedPix();
+      var payload = currentPixPayload(t.total);
+      var intro = fixed
+        ? '<p>Escaneie o QR Code, copie o código Pix ou copie só a chave. Como este QR Code não tem valor embutido, <b>digite o total do pedido ao pagar</b> (produtos + entrega de ' + money(DELIVERY_FEE) + ', sem juros).'
+        : '<p>QR Code já com o <b>valor exato do pedido</b> (produtos + entrega de ' + money(DELIVERY_FEE) + ', sem juros).';
+      box.innerHTML = '<div class="pay-extra"><h4>Pague pelo Pix' + (t.total > 0 ? ': ' + money(t.total) : '') + '</h4>'
+        + (fixed ? pixAmountAlertHtml(t.total) : '')
+        + intro
         + (settings.pixName ? '<br>Recebedor: <b>' + esc(settings.pixName) + '</b>' : '')
         + '<br>Chave Pix: <b>' + esc(settings.pixKey) + '</b></p>'
-        + pixBoxHtml(t.total, payload, "pix")
+        + pixBoxHtml(t.total, payload, "pix", fixed)
         + '<p>Depois de pagar, <b>envie o comprovante no WhatsApp</b> junto com o pedido para a loja confirmar.</p></div>';
       wirePixButtons("pix", payload);
-    }else if(settings.pixKey){
-      box.innerHTML = '<div class="pay-extra"><h4>Pagar pelo Pix</h4>'
-        + '<p>Adicione produtos ao carrinho: o QR Code Pix é gerado automaticamente com o valor exato do pedido.'
-        + (settings.pixName ? '<br>Recebedor: <b>' + esc(settings.pixName) + '</b>' : '')
-        + '<br>Chave Pix: <b>' + esc(settings.pixKey) + '</b></p></div>';
     }else{
       box.innerHTML = '<div class="pay-extra"><h4>Pagar pelo Pix: ' + money(t.total) + '</h4>'
-        + '<div class="pix-key-row"><span class="pix-key empty">Cadastre sua chave Pix no painel do administrador</span></div>'
+        + '<div class="pix-key-row"><span class="pix-key empty">Chave Pix da loja ainda não cadastrada</span></div>'
         + '<p>A chave Pix da loja ainda não foi cadastrada. Finalize o pedido pelo WhatsApp e a loja passa a chave para você pagar e enviar o comprovante.</p></div>';
     }
     return;
@@ -1219,7 +1579,7 @@ function copyText(text, message){
   }
 }
 function copyPixKey(){
-  copyText(settings.pixKey, "Chave Pix copiada");
+  copyText(usingFixedPix() ? FIXED_PIX_KEY : settings.pixKey, "Chave Pix copiada");
 }
 function fallbackCopy(text){
   var ta = document.createElement("textarea");
@@ -1247,6 +1607,15 @@ function renderSummary(){
     : "Entrega de R$ 30,00 já incluída no total · prazo de até 3 dias úteis";
 }
 function openCart(){
+  /* Sem login não fecha pedido: tocar no carrinho com itens abre
+     obrigatoriamente a tela de entrar ou se cadastrar. Depois do
+     cadastro/login, o cliente volta ao checkout já preenchido. */
+  if(!currentCustomer && cartCount() > 0){
+    pendingCheckout = true;
+    openAuth("cadastrar", "Para fechar o pedido, cadastre-se com seu e-mail e crie sua senha — ou toque em Entrar se já tiver conta. Depois você volta ao checkout com seus dados preenchidos.");
+    return;
+  }
+  fillCheckoutFromCustomer(false);
   renderCart();
   $("cartDrawer").classList.add("open");
   $("cartDrawer").setAttribute("aria-hidden","false");
@@ -1309,8 +1678,7 @@ function checkoutData(){
     email: $("ckEmail").value.trim()
   };
 }
-function validateCheckout(){
-  var d = checkoutData();
+function customerDataErrors(d){
   var errors = {};
   if(d.nome.length < 3 || d.nome.indexOf(" ") === -1) errors.nome = true;
   if(d.endereco.length < 8) errors.endereco = true;
@@ -1320,6 +1688,11 @@ function validateCheckout(){
   if(onlyDigits(d.cep).length !== 8) errors.cep = true;
   if(!validDocument(d.documento)) errors.documento = true;
   if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(d.email)) errors.email = true;
+  return errors;
+}
+function validateCheckout(){
+  var d = checkoutData();
+  var errors = customerDataErrors(d);
 
   var firstInvalid = null;
   var fields = document.querySelectorAll("#checkoutForm .field[data-field]");
@@ -1375,6 +1748,11 @@ function finalizeOrder(){
     $("drawerBody").scrollTo({ top:0, behavior:"smooth" });
     return;
   }
+  if(!currentCustomer){
+    pendingCheckout = true;
+    openAuth("cadastrar", "Para finalizar a compra, cadastre-se com seu e-mail e crie sua senha — ou toque em Entrar se já tiver conta. Depois você volta ao checkout com seus dados preenchidos.");
+    return;
+  }
   var v = validateCheckout();
   if(!v.ok){
     var missing = [];
@@ -1399,6 +1777,7 @@ function finalizeOrder(){
     number: number,
     date: now.toISOString(),
     dateLabel: now.toLocaleString("pt-BR"),
+    customerId: currentCustomer ? currentCustomer.id : "",
     customer: v.data,
     items: entries.map(function(e){
       return { id:e.product.id, name:e.product.name, price:e.product.price, qty:e.qty };
@@ -1409,7 +1788,8 @@ function finalizeOrder(){
     paymentLabel: paymentLabelFor(t.option),
     interest: t.interest,
     total: t.total,
-    pixCode: t.option.key === "pix" ? buildPixPayload(t.total) : "",
+    pixCode: t.option.key === "pix" ? currentPixPayload(t.total) : "",
+    pixFixed: t.option.key === "pix" && usingFixedPix(),
     status: "novo"
   };
   orders.unshift(order);
@@ -1438,11 +1818,16 @@ function showSuccess(order, waUrl){
     + '<div class="ob-total"><span>Total final</span><b>'+money(order.total)+'</b></div>';
   var successPix = $("successPix");
   if(order.paymentKey === "pix" && order.pixCode){
+    var orderFixed = order.pixFixed || order.pixCode === FIXED_PIX_CODE;
     successPix.innerHTML = '<div class="pay-extra success-qr" style="text-align:left"><h4>Pague pelo Pix: ' + money(order.total) + '</h4>'
-      + '<p>QR Code com o valor exato do pedido.'
+      + (orderFixed ? pixAmountAlertHtml(order.total) : '')
+      + '<p>' + (orderFixed
+          ? 'Escaneie o QR Code, copie o código Pix ou copie só a chave. Como este QR Code não tem valor embutido, <b>digite o total do pedido ao pagar</b>.'
+          : 'QR Code com o valor exato do pedido.')
       + (settings.pixName ? '<br>Recebedor: <b>' + esc(settings.pixName) + '</b>' : '')
+      + '<br>Chave Pix: <b>' + esc(orderFixed ? FIXED_PIX_KEY : settings.pixKey) + '</b>'
       + '</p>'
-      + pixBoxHtml(order.total, order.pixCode, "successPix")
+      + pixBoxHtml(order.total, order.pixCode, "successPix", orderFixed)
       + '<p>Depois de pagar, <b>envie o comprovante no WhatsApp</b> junto com o pedido.</p></div>';
     successPix.hidden = false;
     wirePixButtons("successPix", order.pixCode);
@@ -1460,39 +1845,547 @@ function hideSuccess(){
   renderCartBadge();
 }
 
+/* ---------- Conta do cliente ---------- */
+function makeSalt(){
+  var bytes = new Uint8Array(16);
+  if(window.crypto && crypto.getRandomValues) crypto.getRandomValues(bytes);
+  else for(var i=0;i<bytes.length;i++) bytes[i] = Math.floor(Math.random()*256);
+  return Array.prototype.map.call(bytes, function(b){ return b.toString(16).padStart(2,"0"); }).join("");
+}
+function hashPassword(salt, password){
+  if(!(window.crypto && crypto.subtle && crypto.subtle.digest)){
+    return Promise.reject(new Error("sem-web-crypto"));
+  }
+  var data = new TextEncoder().encode(salt + ":" + password);
+  return crypto.subtle.digest("SHA-256", data).then(function(buf){
+    return Array.prototype.map.call(new Uint8Array(buf), function(b){
+      return b.toString(16).padStart(2,"0");
+    }).join("");
+  });
+}
+function firstName(nome){ return String(nome || "").trim().split(/\s+/)[0] || ""; }
+function renderAccountUI(){
+  var box = $("accountActions");
+  if(currentCustomer){
+    box.innerHTML = '<button type="button" class="btn btn-ghost" id="myAccountBtn" title="Minha conta — ' + esc(currentCustomer.nome) + '">'
+      + '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5"/></svg>'
+      + 'Olá, ' + esc(firstName(currentCustomer.nome)) + '</button>'
+      + '<button type="button" class="btn btn-ghost" id="customerLogoutBtn">Sair</button>';
+    $("myAccountBtn").addEventListener("click", function(){ location.hash = "conta"; });
+    $("customerLogoutBtn").addEventListener("click", logoutCustomer);
+  }else{
+    box.innerHTML = '<button type="button" class="btn btn-ghost" id="headerLoginBtn">Entrar</button>'
+      + '<button type="button" class="btn btn-green" id="headerRegisterBtn">Cadastrar</button>';
+    $("headerLoginBtn").addEventListener("click", function(){ openAuth("entrar"); });
+    $("headerRegisterBtn").addEventListener("click", function(){ openAuth("cadastrar"); });
+  }
+  var notice = $("checkoutAuthNotice");
+  if(currentCustomer){
+    notice.innerHTML = '<div class="checkout-auth logged"><b>Comprando como ' + esc(currentCustomer.nome) + '</b>'
+      + esc(currentCustomer.email) + ' · Seus dados do cadastro já estão preenchidos abaixo — confira e edite se precisar.</div>';
+    $("checkoutBtnLabel").textContent = "Finalizar e enviar pedido pelo WhatsApp";
+  }else{
+    notice.innerHTML = '<div class="checkout-auth"><b>Entre ou cadastre-se para finalizar a compra</b>'
+      + 'Para comprar, você precisa ter uma conta na loja. É rapidinho e seus dados já preenchem a entrega.'
+      + '<span class="auth-row"><button type="button" class="btn btn-green" id="drawerLoginBtn">Entrar</button>'
+      + '<button type="button" class="btn btn-orange" id="drawerRegisterBtn">Cadastrar</button></span></div>';
+    $("drawerLoginBtn").addEventListener("click", function(){ pendingCheckout = true; openAuth("entrar"); });
+    $("drawerRegisterBtn").addEventListener("click", function(){ pendingCheckout = true; openAuth("cadastrar"); });
+    $("checkoutBtnLabel").textContent = "Entrar para finalizar a compra";
+  }
+}
+function fillCheckoutFromCustomer(force){
+  if(!currentCustomer) return;
+  var map = { ckNome:"nome", ckEndereco:"endereco", ckReferencia:"referencia",
+    ckTelefone:"telefone", ckCep:"cep", ckDocumento:"documento", ckEmail:"email" };
+  Object.keys(map).forEach(function(id){
+    var input = $(id);
+    if(input && (force || !input.value.trim())) input.value = currentCustomer[map[id]] || "";
+  });
+}
+function clearCheckoutFields(){
+  ["ckNome","ckEndereco","ckReferencia","ckTelefone","ckCep","ckDocumento","ckEmail"].forEach(function(id){
+    var input = $(id);
+    if(input) input.value = "";
+  });
+  var fields = document.querySelectorAll("#checkoutForm .field.invalid");
+  for(var i=0;i<fields.length;i++) fields[i].classList.remove("invalid");
+}
+function setAuthTab(tab){
+  var login = tab !== "cadastrar";
+  $("authTabLogin").classList.toggle("active", login);
+  $("authTabRegister").classList.toggle("active", !login);
+  $("loginFormCustomer").hidden = !login;
+  $("registerForm").hidden = login;
+  $("authTitle").textContent = login ? "Entrar na sua conta" : "Criar sua conta";
+  $("authSubtitle").textContent = login
+    ? "Entre para finalizar sua compra na Peça & Leve."
+    : "Cadastre-se para comprar: seus dados já preenchem a entrega.";
+}
+function openAuth(tab, message){
+  setAuthTab(tab || "entrar");
+  var alertBox = $("authAlert");
+  if(message){ alertBox.textContent = message; alertBox.classList.add("show"); }
+  else { alertBox.textContent = ""; alertBox.classList.remove("show"); }
+  $("authBackdrop").classList.add("open");
+  document.body.style.overflow = "hidden";
+  setTimeout(function(){
+    var target = tab === "cadastrar" ? $("rgNome") : $("lgEmail");
+    if(target) target.focus({ preventScroll:true });
+  }, 60);
+}
+function closeAuth(){
+  $("authBackdrop").classList.remove("open");
+  if(!$("cartDrawer").classList.contains("open") && !$("successBackdrop").classList.contains("open")){
+    document.body.style.overflow = "";
+  }
+}
+function afterCustomerAuth(message){
+  closeAuth();
+  renderAccountUI();
+  fillCheckoutFromCustomer(true);
+  toast(message);
+  if(pendingCheckout){
+    pendingCheckout = false;
+    if(location.hash === "#conta" || location.hash === "#admin") location.hash = "";
+    openCart();
+    setTimeout(function(){
+      var el = $("checkoutAuthNotice");
+      if(el) el.scrollIntoView({ behavior:"smooth", block:"center" });
+    }, 80);
+  }else if(location.hash === "#conta"){
+    renderAccount();
+  }
+  renderCartBadge();
+}
+function loginCustomer(customer, message){
+  currentCustomer = customer;
+  save(LS_SESSION, customer.id);
+  afterCustomerAuth(message || ("Bem-vindo(a) de volta, " + firstName(customer.nome) + "!"));
+}
+function logoutCustomer(){
+  currentCustomer = null;
+  pendingCheckout = false;
+  try{ localStorage.removeItem(LS_SESSION); }catch(e){}
+  clearCheckoutFields();
+  renderAccountUI();
+  if(location.hash === "#conta") location.hash = "";
+  toast("Você saiu da sua conta");
+  renderCartBadge();
+}
+function markAuthFields(attr, errors){
+  var first = null;
+  var fields = document.querySelectorAll(".field[" + attr + "]");
+  for(var i=0;i<fields.length;i++){
+    var key = fields[i].getAttribute(attr);
+    var bad = !!errors[key];
+    fields[i].classList.toggle("invalid", bad);
+    if(bad && !first) first = fields[i].querySelector("input");
+  }
+  return first;
+}
+function authError(message){
+  var alertBox = $("authAlert");
+  alertBox.textContent = message;
+  alertBox.classList.add("show");
+  alertBox.scrollIntoView({ behavior:"smooth", block:"center" });
+}
+function handleRegister(ev){
+  ev.preventDefault();
+  var d = {
+    nome: $("rgNome").value.trim(),
+    email: $("rgEmail").value.trim().toLowerCase(),
+    telefone: $("rgTelefone").value.trim(),
+    documento: $("rgDocumento").value.trim(),
+    endereco: $("rgEndereco").value.trim(),
+    referencia: $("rgReferencia").value.trim(),
+    cep: $("rgCep").value.trim()
+  };
+  var senha = $("rgSenha").value;
+  var senha2 = $("rgSenha2").value;
+  var errors = customerDataErrors(d);
+  if(senha.length < 8) errors.senha = true;
+  if(senha2 !== senha || !senha2) errors.senha2 = true;
+  var duplicate = !errors.email && !!customerByEmail(d.email);
+  if(duplicate) errors.email = true;
+  var first = markAuthFields("data-rfield", errors);
+  if(Object.keys(errors).length){
+    authError(duplicate
+      ? "Já existe uma conta com este e-mail neste aparelho. Toque em Entrar e use sua senha."
+      : "Confira os campos marcados: todos são obrigatórios e a senha precisa ter pelo menos 8 caracteres.");
+    if(first) first.focus({ preventScroll:true });
+    return;
+  }
+  var btn = $("registerSubmitBtn");
+  btn.disabled = true;
+  var salt = makeSalt();
+  hashPassword(salt, senha).then(function(hash){
+    var customer = {
+      id: "c" + Date.now().toString(36) + Math.floor(Math.random()*1e6).toString(36),
+      nome: d.nome, email: d.email, telefone: d.telefone, documento: d.documento,
+      endereco: d.endereco, referencia: d.referencia, cep: d.cep,
+      salt: salt, passHash: hash, createdAt: new Date().toISOString()
+    };
+    customers.push(customer);
+    if(!save(LS_CUSTOMERS, customers)){
+      customers.pop();
+      authError("Não foi possível salvar sua conta neste aparelho. Libere espaço e tente de novo.");
+      return;
+    }
+    $("registerForm").reset();
+    loginCustomer(customer, "Conta criada! Bem-vindo(a), " + firstName(customer.nome) + "!");
+  }).catch(function(){
+    authError("Este navegador não conseguiu proteger sua senha. Tente em um navegador atualizado.");
+  }).then(function(){ btn.disabled = false; });
+}
+function handleCustomerLogin(ev){
+  ev.preventDefault();
+  var email = $("lgEmail").value.trim().toLowerCase();
+  var senha = $("lgSenha").value;
+  var errors = {};
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) errors.email = true;
+  if(!senha) errors.senha = true;
+  var first = markAuthFields("data-lfield", errors);
+  if(Object.keys(errors).length){
+    authError("Informe seu e-mail e sua senha para entrar.");
+    if(first) first.focus({ preventScroll:true });
+    return;
+  }
+  var customer = customerByEmail(email);
+  if(!customer){
+    /* Erro genérico: não revelar se o e-mail existe. */
+    authError("E-mail ou senha incorretos. Confira e tente de novo, ou cadastre-se.");
+    return;
+  }
+  var btn = $("loginSubmitBtn");
+  btn.disabled = true;
+  hashPassword(customer.salt, senha).then(function(hash){
+    if(hash !== customer.passHash){
+      authError("E-mail ou senha incorretos. Confira e tente de novo, ou cadastre-se.");
+      return;
+    }
+    $("loginFormCustomer").reset();
+    loginCustomer(customer);
+  }).catch(function(){
+    authError("Este navegador não conseguiu verificar sua senha. Tente em um navegador atualizado.");
+  }).then(function(){ btn.disabled = false; });
+}
+function customerOrders(){
+  if(!currentCustomer) return [];
+  return orders.filter(function(o){
+    if(o.customerId) return o.customerId === currentCustomer.id;
+    return o.customer && String(o.customer.email || "").trim().toLowerCase() === currentCustomer.email;
+  });
+}
+function renderAccount(){
+  if(!currentCustomer) return;
+  $("accountSubtitle").textContent = "Olá, " + firstName(currentCustomer.nome) + "! Seus dados e seus pedidos na Peça & Leve.";
+  var rows = [
+    ["Nome completo", currentCustomer.nome],
+    ["E-mail", currentCustomer.email],
+    ["Telefone / WhatsApp", currentCustomer.telefone],
+    ["CPF ou CNPJ", currentCustomer.documento],
+    ["Endereço completo", currentCustomer.endereco],
+    ["Ponto de referência", currentCustomer.referencia],
+    ["CEP", currentCustomer.cep]
+  ];
+  $("accountData").innerHTML = rows.map(function(r){
+    return "<div><dt>" + esc(r[0]) + "</dt><dd>" + esc(r[1]) + "</dd></div>";
+  }).join("");
+  var mine = customerOrders();
+  var box = $("accountOrderList");
+  if(!mine.length){
+    box.innerHTML = '<div class="empty"><b>Você ainda não fez pedidos neste aparelho</b>Quando finalizar uma compra, o pedido aparece aqui com o status.</div>';
+    return;
+  }
+  box.innerHTML = mine.map(function(o){
+    var items = (o.items || []).map(function(it){
+      return '<li><span>' + it.qty + 'x ' + esc(it.name) + '</span><b>' + money(it.price*it.qty) + '</b></li>';
+    }).join("");
+    return '<article class="order-card">'
+      + '<div class="order-top"><div><b>Pedido ' + esc(o.number) + '</b> '
+      + '<span class="badge badge-' + esc(o.status) + '">' + esc(STATUS_LABELS[o.status] || o.status) + '</span>'
+      + '<small>' + esc(o.dateLabel || "") + ' · entrega em até 3 dias úteis</small></div></div>'
+      + '<ul class="order-items">' + items
+      + '<li><span>Entrega</span><b>' + money(o.delivery) + '</b></li>'
+      + (o.interest > 0 ? '<li><span>Juros</span><b>' + money(o.interest) + '</b></li>' : '')
+      + '</ul>'
+      + '<div class="order-meta"><b>Pagamento:</b> ' + esc(o.paymentLabel) + '<br>'
+      + '<b>Entregar em:</b> ' + esc(o.customer ? o.customer.endereco : "") + '</div>'
+      + '<div class="order-total-line"><span>Total final</span><b>' + money(o.total) + '</b></div>'
+      + '</article>';
+  }).join("");
+}
+function showAccount(){
+  if(!currentCustomer){
+    showStore();
+    openAuth("entrar", "Entre na sua conta para ver seus dados e pedidos.");
+    return;
+  }
+  $("storeView").hidden = true;
+  $("adminView").hidden = true;
+  $("accountView").hidden = false;
+  $("siteHeader").hidden = false;
+  closeCart();
+  renderAccount();
+  window.scrollTo(0,0);
+  renderCartBadge();
+}
+
+/* ---------- Admin: clientes e redefinição de senha ---------- */
+var editingCustomerId = null;
+var resetCustomerId = null;
+function renderAdminCustomers(){
+  var box = $("adminCustomerList");
+  if(!box) return;
+  if(!customers.length){
+    box.innerHTML = '<div class="empty"><b>Nenhum cliente cadastrado neste aparelho</b>Quando um cliente se cadastrar na loja neste aparelho, o cadastro aparece aqui para você editar e enviar link de nova senha.</div>';
+    return;
+  }
+  box.innerHTML = customers.map(function(c){
+    var telDigits = onlyDigits(c.telefone);
+    var created = c.createdAt ? new Date(c.createdAt).toLocaleDateString("pt-BR") : "";
+    var resetInfo = (c.resetExpires && c.resetExpires > Date.now())
+      ? '<br><b>Link de nova senha ativo</b> até ' + esc(new Date(c.resetExpires).toLocaleString("pt-BR"))
+      : "";
+    return '<article class="order-card">'
+      + '<div class="order-top"><div><b>' + esc(c.nome) + '</b>'
+      + '<small>' + esc(c.email) + (created ? ' · cadastrado em ' + esc(created) : '') + '</small></div></div>'
+      + '<div class="order-meta">'
+      + '<b>Telefone/WhatsApp:</b> ' + esc(c.telefone) + '<br>'
+      + '<b>CPF/CNPJ:</b> ' + esc(c.documento) + '<br>'
+      + '<b>Endereço:</b> ' + esc(c.endereco) + '<br>'
+      + '<b>Ponto de referência:</b> ' + esc(c.referencia) + ' · <b>CEP:</b> ' + esc(c.cep)
+      + resetInfo
+      + '</div>'
+      + '<div style="display:flex;gap:9px;flex-wrap:wrap;margin-top:13px">'
+      + '<button type="button" class="btn btn-ghost" data-edit-customer="' + esc(c.id) + '">Editar cadastro</button>'
+      + '<button type="button" class="btn btn-wa" data-reset-customer="' + esc(c.id) + '">Enviar link para trocar a senha</button>'
+      + '</div></article>';
+  }).join("");
+}
+function startEditCustomer(id){
+  var c = customerById(id);
+  if(!c) return;
+  editingCustomerId = id;
+  $("ecNome").value = c.nome || "";
+  $("ecEmail").value = c.email || "";
+  $("ecTelefone").value = c.telefone || "";
+  $("ecDocumento").value = c.documento || "";
+  $("ecEndereco").value = c.endereco || "";
+  $("ecReferencia").value = c.referencia || "";
+  $("ecCep").value = c.cep || "";
+  $("customerEditAlert").classList.remove("show");
+  markAuthFields("data-efield", {});
+  $("customerEditCard").hidden = false;
+  $("customerEditCard").scrollIntoView({ behavior:"smooth", block:"start" });
+  $("ecNome").focus({ preventScroll:true });
+}
+function handleCustomerEdit(ev){
+  ev.preventDefault();
+  var c = customerById(editingCustomerId);
+  if(!c) return;
+  var d = {
+    nome: $("ecNome").value.trim(),
+    email: $("ecEmail").value.trim().toLowerCase(),
+    telefone: $("ecTelefone").value.trim(),
+    documento: $("ecDocumento").value.trim(),
+    endereco: $("ecEndereco").value.trim(),
+    referencia: $("ecReferencia").value.trim(),
+    cep: $("ecCep").value.trim()
+  };
+  var errors = customerDataErrors(d);
+  var duplicate = !errors.email && customers.some(function(x){
+    return x.id !== c.id && x.email === d.email;
+  });
+  if(duplicate) errors.email = true;
+  var first = markAuthFields("data-efield", errors);
+  if(Object.keys(errors).length){
+    var alertBox = $("customerEditAlert");
+    alertBox.textContent = duplicate
+      ? "Este e-mail já é de outro cliente cadastrado neste aparelho."
+      : "Confira os campos marcados: todos são obrigatórios.";
+    alertBox.classList.add("show");
+    if(first) first.focus({ preventScroll:true });
+    return;
+  }
+  c.nome = d.nome; c.email = d.email; c.telefone = d.telefone; c.documento = d.documento;
+  c.endereco = d.endereco; c.referencia = d.referencia; c.cep = d.cep;
+  save(LS_CUSTOMERS, customers);
+  editingCustomerId = null;
+  $("customerEditCard").hidden = true;
+  renderAdminCustomers();
+  if(currentCustomer && currentCustomer.id === c.id){
+    renderAccountUI();
+    fillCheckoutFromCustomer(true);
+    renderAccount();
+  }
+  toast("Cadastro de " + firstName(c.nome) + " atualizado");
+}
+function storeBaseLink(){
+  if(settings.storeLink) return settings.storeLink.replace(/[?#].*$/, "");
+  /* Gera automaticamente a partir do endereço atual da loja, removendo
+     admin.html/#admin quando o painel foi aberto pelo link do administrador. */
+  var path = location.pathname || "";
+  if(/admin\.html$/i.test(path)) path = path.replace(/admin\.html$/i, "loja.html");
+  return location.origin + path;
+}
+function sendResetLink(id){
+  var c = customerById(id);
+  if(!c) return;
+  var bytes = new Uint8Array(16);
+  if(window.crypto && crypto.getRandomValues) crypto.getRandomValues(bytes);
+  else for(var i=0;i<bytes.length;i++) bytes[i] = Math.floor(Math.random()*256);
+  var code = Array.prototype.map.call(bytes, function(b){
+    return b.toString(16).padStart(2,"0");
+  }).join("");
+  hashPassword("redefinir", code).then(function(hash){
+    c.resetHash = hash;
+    c.resetExpires = Date.now() + 24 * 60 * 60 * 1000;
+    save(LS_CUSTOMERS, customers);
+    renderAdminCustomers();
+    var link = storeBaseLink() + "?redefinir=" + code;
+    var msg = "Olá, " + firstName(c.nome) + "! Aqui é da Peça & Leve.\n"
+      + "Para criar uma nova senha da sua conta, toque neste link (válido por 24 horas):\n"
+      + link + "\n\nSe você não pediu a troca de senha, ignore esta mensagem.";
+    var tel = onlyDigits(c.telefone);
+    var waUrl = "https://wa.me/" + (tel.length >= 12 ? tel : "55" + tel) + "?text=" + encodeURIComponent(msg);
+    window.open(waUrl, "_blank");
+    toast("Link de nova senha gerado para " + firstName(c.nome) + " (válido por 24h)");
+  }).catch(function(){
+    toast("Este navegador não conseguiu gerar o link. Tente em um navegador atualizado.");
+  });
+}
+function closeReset(){
+  $("resetBackdrop").classList.remove("open");
+  if(!$("cartDrawer").classList.contains("open") && !$("authBackdrop").classList.contains("open")){
+    document.body.style.overflow = "";
+  }
+}
+function openReset(message, valid){
+  var alertBox = $("resetAlert");
+  if(message){ alertBox.textContent = message; alertBox.classList.add("show"); }
+  else { alertBox.textContent = ""; alertBox.classList.remove("show"); }
+  $("resetForm").hidden = !valid;
+  $("resetBackdrop").classList.add("open");
+  document.body.style.overflow = "hidden";
+  if(valid) setTimeout(function(){ $("rsSenha").focus({ preventScroll:true }); }, 60);
+}
+function checkResetLink(){
+  var code = "";
+  try{ code = new URLSearchParams(location.search).get("redefinir") || ""; }catch(e){}
+  if(!code) return;
+  try{ history.replaceState(null, "", "?" + (location.hash || "")); }catch(e){}
+  var candidates = customers.filter(function(c){
+    return c.resetHash && c.resetExpires && c.resetExpires > Date.now();
+  });
+  if(!candidates.length){
+    openReset("Este link de redefinição é inválido ou já expirou. Peça um novo link pelo WhatsApp da loja: (21) 99921-2228.", false);
+    return;
+  }
+  hashPassword("redefinir", code).then(function(hash){
+    var found = null;
+    candidates.forEach(function(c){ if(c.resetHash === hash) found = c; });
+    if(!found){
+      openReset("Este link de redefinição é inválido ou já expirou. Peça um novo link pelo WhatsApp da loja: (21) 99921-2228.", false);
+      return;
+    }
+    resetCustomerId = found.id;
+    $("resetSubtitle").textContent = "Olá, " + firstName(found.nome) + "! Escolha uma nova senha para a sua conta (" + found.email + ").";
+    openReset("", true);
+  }).catch(function(){
+    openReset("Este navegador não conseguiu validar o link. Tente em um navegador atualizado.", false);
+  });
+}
+function handleResetSubmit(ev){
+  ev.preventDefault();
+  var c = customerById(resetCustomerId);
+  if(!c || !c.resetHash || !c.resetExpires || c.resetExpires <= Date.now()){
+    openReset("Este link de redefinição é inválido ou já expirou. Peça um novo link pelo WhatsApp da loja: (21) 99921-2228.", false);
+    return;
+  }
+  var senha = $("rsSenha").value;
+  var senha2 = $("rsSenha2").value;
+  var errors = {};
+  if(senha.length < 8) errors.senha = true;
+  if(senha2 !== senha || !senha2) errors.senha2 = true;
+  var first = markAuthFields("data-sfield", errors);
+  if(Object.keys(errors).length){
+    if(first) first.focus({ preventScroll:true });
+    return;
+  }
+  var btn = $("resetSubmitBtn");
+  btn.disabled = true;
+  var salt = makeSalt();
+  hashPassword(salt, senha).then(function(hash){
+    c.salt = salt;
+    c.passHash = hash;
+    delete c.resetHash;
+    delete c.resetExpires;
+    save(LS_CUSTOMERS, customers);
+    resetCustomerId = null;
+    $("resetForm").reset();
+    closeReset();
+    renderAdminCustomers();
+    openAuth("entrar", "Senha atualizada com sucesso! Entre com seu e-mail e a nova senha.");
+    toast("Nova senha salva");
+  }).catch(function(){
+    openReset("Este navegador não conseguiu proteger sua senha. Tente em um navegador atualizado.", true);
+  }).then(function(){ btn.disabled = false; });
+}
+
 /* ---------- Administrador ---------- */
+/* Links separados: a loja do cliente nunca mostra acesso ao administrador.
+   A área do administrador só abre por admin.html (mesma página publicada
+   com esse nome, compartilhando os dados salvos neste navegador) ou #admin,
+   direto na tela de login da loja, sem a vitrine. */
+function isAdminPage(){
+  return /admin\.html$/i.test(location.pathname || "");
+}
 function showAdmin(){
   $("storeView").hidden = true;
+  $("accountView").hidden = true;
   $("adminView").hidden = false;
+  $("siteHeader").hidden = true;
+  $("backToStoreBtn").hidden = true;
+  document.title = "Peça & Leve — Administrador";
   closeCart();
   renderAdmin();
   window.scrollTo(0,0);
   renderCartBadge();
 }
 function showStore(){
+  if(isAdminPage()){ showAdmin(); return; }
   $("adminView").hidden = true;
+  $("accountView").hidden = true;
   $("storeView").hidden = false;
+  $("siteHeader").hidden = false;
+  document.title = "Peça & Leve — Loja";
   renderProducts();
   renderCartBadge();
   window.scrollTo(0,0);
 }
 function route(){
-  if(location.hash === "#admin") showAdmin();
+  if(isAdminPage() || location.hash === "#admin") showAdmin();
+  else if(location.hash === "#conta") showAccount();
   else showStore();
 }
 function renderAdmin(){
   $("adminLogin").hidden = adminAuthed;
   $("adminPanel").hidden = !adminAuthed;
   if(!adminAuthed) return;
-  $("defaultPassNotice").hidden = adminPassword !== "1234";
+  $("defaultPassNotice").hidden = !(adminPassword === "1234" && adminEmail === DEFAULT_ADMIN_EMAIL);
+  $("pwEmail").value = adminEmail;
   renderAdminStats();
   renderAdminProducts();
   renderAdminOrders();
+  renderAdminCustomers();
   renderCategories();
   $("setPixKey").value = settings.pixKey;
   $("setPixName").value = settings.pixName;
   $("setPixCity").value = settings.pixCity;
   $("setCardLink").value = settings.cardLink;
+  $("setStoreLink").value = settings.storeLink;
 }
 function renderAdminStats(){
   $("statProducts").textContent = products.filter(function(p){ return p.active; }).length;
@@ -1524,6 +2417,7 @@ function renderAdminProducts(){
   }).join("");
 }
 var STATUS_LABELS = { novo:"Novo", preparo:"Em preparo", entregue:"Entregue", cancelado:"Cancelado" };
+var armedDeleteOrderId = null;
 function renderAdminOrders(){
   var box = $("adminOrderList");
   if(!orders.length){
@@ -1558,6 +2452,13 @@ function renderAdminOrders(){
       + '<b>Pagamento:</b> '+esc(o.paymentLabel)
       + '</div>'
       + '<div class="order-total-line"><span>Total final</span><b>'+money(o.total)+'</b></div>'
+      + (armedDeleteOrderId === o.id
+        ? '<div class="order-delete-confirm"><b>Excluir este pedido?</b><br>'
+          + 'Pedido <b>'+esc(o.number)+'</b> de <b>'+esc(c.nome)+'</b>, total de <b>'+money(o.total)+'</b> (status: '+esc(STATUS_LABELS[o.status]||o.status)+'). '
+          + 'Ele some da lista do painel e do histórico do cliente neste aparelho. Não dá para desfazer.'
+          + '<span class="auth-row"><button type="button" class="btn btn-danger-solid" data-confirm-delete-order="'+esc(o.id)+'">Confirmar exclusão</button>'
+          + '<button type="button" class="btn btn-ghost" data-cancel-delete-order="1">Cancelar</button></span></div>'
+        : '<div class="order-delete-row"><button type="button" class="btn btn-danger" data-delete-order="'+esc(o.id)+'">Excluir pedido</button></div>')
       + '</article>';
   }).join("");
 }
@@ -1703,16 +2604,15 @@ $("closeCartBtn").addEventListener("click", closeCart);
 $("overlay").addEventListener("click", closeCart);
 $("checkoutBtn").addEventListener("click", finalizeOrder);
 $("successBackBtn").addEventListener("click", hideSuccess);
-$("adminBtn").addEventListener("click", function(){ location.hash = "admin"; });
 $("logoLink").addEventListener("click", function(ev){
   ev.preventDefault();
-  if(location.hash === "#admin") location.hash = "";
+  if(location.hash === "#admin" || location.hash === "#conta") location.hash = "";
   else { showStore(); window.scrollTo({ top:0, behavior:"smooth" }); }
 });
 $("backToStoreBtn").addEventListener("click", function(){ location.hash = ""; });
 window.addEventListener("hashchange", route);
 document.addEventListener("keydown", function(ev){
-  if(ev.key === "Escape"){ closeCart(); hideSuccess(); }
+  if(ev.key === "Escape"){ closeAuth(); closeCart(); hideSuccess(); }
 });
 
 $("ckTelefone").addEventListener("input", function(){ this.value = maskPhone(this.value); });
@@ -1726,17 +2626,130 @@ for(var ci=0; ci<checkoutInputs.length; ci++){
   });
 }
 
-/* Login / logout */
+/* Conta do cliente: entrar / cadastrar / minha conta */
+$("authCloseBtn").addEventListener("click", closeAuth);
+$("authBackdrop").addEventListener("click", function(ev){
+  if(ev.target === this) closeAuth();
+});
+$("authTabLogin").addEventListener("click", function(){ setAuthTab("entrar"); });
+$("authTabRegister").addEventListener("click", function(){ setAuthTab("cadastrar"); });
+$("goRegisterBtn").addEventListener("click", function(){ setAuthTab("cadastrar"); });
+$("goLoginBtn").addEventListener("click", function(){ setAuthTab("entrar"); });
+$("registerForm").addEventListener("submit", handleRegister);
+$("loginFormCustomer").addEventListener("submit", handleCustomerLogin);
+$("forgotPasswordBtn").addEventListener("click", function(){
+  var email = $("lgEmail").value.trim();
+  var msg = "Olá! Esqueci minha senha da loja Peça & Leve."
+    + (email ? " Meu e-mail de cadastro é: " + email + "." : "")
+    + " Pode me enviar o link para trocar a senha?";
+  window.open("https://wa.me/" + WHATS_NUMBER + "?text=" + encodeURIComponent(msg), "_blank");
+});
+$("resetCloseBtn").addEventListener("click", closeReset);
+$("resetBackdrop").addEventListener("click", function(ev){
+  if(ev.target === this) closeReset();
+});
+$("resetForm").addEventListener("submit", handleResetSubmit);
+$("adminCustomerList").addEventListener("click", function(ev){
+  var editBtn = ev.target.closest ? ev.target.closest("[data-edit-customer]") : null;
+  if(editBtn){ startEditCustomer(editBtn.getAttribute("data-edit-customer")); return; }
+  var resetBtn = ev.target.closest ? ev.target.closest("[data-reset-customer]") : null;
+  if(resetBtn) sendResetLink(resetBtn.getAttribute("data-reset-customer"));
+});
+$("adminOrderList").addEventListener("click", function(ev){
+  var delBtn = ev.target.closest ? ev.target.closest("[data-delete-order]") : null;
+  if(delBtn){
+    armedDeleteOrderId = delBtn.getAttribute("data-delete-order");
+    renderAdminOrders();
+    return;
+  }
+  var cancelBtn = ev.target.closest ? ev.target.closest("[data-cancel-delete-order]") : null;
+  if(cancelBtn){
+    armedDeleteOrderId = null;
+    renderAdminOrders();
+    return;
+  }
+  var confirmBtn = ev.target.closest ? ev.target.closest("[data-confirm-delete-order]") : null;
+  if(confirmBtn){
+    var id = confirmBtn.getAttribute("data-confirm-delete-order");
+    var order = null;
+    orders.forEach(function(o){ if(o.id === id) order = o; });
+    orders = orders.filter(function(o){ return o.id !== id; });
+    armedDeleteOrderId = null;
+    save(LS_ORDERS, orders);
+    renderAdminOrders();
+    renderAdminStats();
+    renderAccount();
+    toast(order ? ("Pedido " + order.number + " excluído") : "Pedido excluído");
+  }
+});
+$("customerEditForm").addEventListener("submit", handleCustomerEdit);
+$("customerEditCancelBtn").addEventListener("click", function(){
+  editingCustomerId = null;
+  $("customerEditCard").hidden = true;
+});
+$("ecTelefone").addEventListener("input", function(){ this.value = maskPhone(this.value); });
+$("ecCep").addEventListener("input", function(){ this.value = maskCep(this.value); });
+$("ecDocumento").addEventListener("input", function(){ this.value = maskDocument(this.value); });
+$("accountBackBtn").addEventListener("click", function(){ location.hash = ""; });
+$("accountLogoutBtn").addEventListener("click", logoutCustomer);
+$("rgTelefone").addEventListener("input", function(){ this.value = maskPhone(this.value); });
+$("rgCep").addEventListener("input", function(){ this.value = maskCep(this.value); });
+$("rgDocumento").addEventListener("input", function(){ this.value = maskDocument(this.value); });
+var authInputs = document.querySelectorAll("#registerForm input, #loginFormCustomer input, #accountPasswordForm input, #customerEditForm input, #resetForm input");
+for(var ai=0; ai<authInputs.length; ai++){
+  authInputs[ai].addEventListener("input", function(){
+    var field = this.closest(".field");
+    if(field) field.classList.remove("invalid");
+  });
+}
+$("accountPasswordForm").addEventListener("submit", function(ev){
+  ev.preventDefault();
+  if(!currentCustomer) return;
+  var atual = $("acSenhaAtual").value;
+  var nova = $("acSenhaNova").value;
+  var confirmar = $("acSenhaConfirm").value;
+  var errors = {};
+  if(!atual) errors.atual = true;
+  if(nova.length < 8) errors.nova = true;
+  if(confirmar !== nova || !confirmar) errors.confirmar = true;
+  markAuthFields("data-afield", errors);
+  if(Object.keys(errors).length){ toast("Confira os campos da nova senha"); return; }
+  var form = this;
+  hashPassword(currentCustomer.salt, atual).then(function(hash){
+    if(hash !== currentCustomer.passHash){
+      markAuthFields("data-afield", { atual:true });
+      toast("A senha atual está incorreta");
+      return null;
+    }
+    var salt = makeSalt();
+    return hashPassword(salt, nova).then(function(newHash){
+      currentCustomer.salt = salt;
+      currentCustomer.passHash = newHash;
+      save(LS_CUSTOMERS, customers);
+      form.reset();
+      toast("Senha alterada com sucesso");
+    });
+  }).catch(function(){
+    toast("Este navegador não conseguiu proteger sua senha. Tente em um navegador atualizado.");
+  });
+});
+
+/* Login do administrador (e-mail + senha da loja, separado do cliente) */
 $("loginForm").addEventListener("submit", function(ev){
   ev.preventDefault();
-  if($("loginPassword").value === adminPassword){
+  var email = $("loginEmail").value.trim().toLowerCase();
+  var alertBox = $("adminLoginAlert");
+  $("loginEmailField").classList.toggle("invalid", !email);
+  $("loginField").classList.toggle("invalid", !$("loginPassword").value);
+  if(email === adminEmail && $("loginPassword").value === adminPassword){
     adminAuthed = true;
-    $("loginField").classList.remove("invalid");
+    alertBox.classList.remove("show");
     $("loginPassword").value = "";
     renderAdmin();
     toast("Bem-vindo ao painel do administrador");
   }else{
-    $("loginField").classList.add("invalid");
+    alertBox.textContent = "E-mail ou senha do administrador incorretos. Confira e tente de novo.";
+    alertBox.classList.add("show");
     $("loginPassword").focus();
   }
 });
@@ -1754,9 +2767,11 @@ for(var tb=0; tb<tabBtns.length; tb++){
     for(var i=0;i<tabBtns.length;i++) tabBtns[i].classList.toggle("active", tabBtns[i] === this);
     $("tab-produtos").hidden = tab !== "produtos";
     $("tab-pedidos").hidden = tab !== "pedidos";
+    $("tab-clientes").hidden = tab !== "clientes";
     $("tab-pagamentos").hidden = tab !== "pagamentos";
     $("tab-senha").hidden = tab !== "senha";
     if(tab === "pedidos") renderAdminOrders();
+    if(tab === "clientes") renderAdminCustomers();
   });
 }
 
@@ -1846,41 +2861,81 @@ $("settingsForm").addEventListener("submit", function(ev){
   var link = $("setCardLink").value.trim();
   var linkOk = link === "" || /^https:\/\/.+/i.test(link);
   $("set-cardlink-wrap").classList.toggle("invalid", !linkOk);
-  if(!linkOk){ toast("Confira o link de pagamento (precisa começar com https://)"); return; }
+  var storeLink = $("setStoreLink").value.trim();
+  var storeLinkOk = storeLink === "" || /^https:\/\/.+/i.test(storeLink);
+  $("set-storelink-wrap").classList.toggle("invalid", !storeLinkOk);
+  if(!linkOk || !storeLinkOk){ toast("Confira os links (precisam começar com https://)"); return; }
   settings.pixKey = $("setPixKey").value.trim();
   settings.pixName = $("setPixName").value.trim();
   settings.pixCity = $("setPixCity").value.trim();
   settings.cardLink = link;
+  settings.storeLink = storeLink;
   save(LS_SETTINGS, settings);
   renderCart();
   toast("Configurações de pagamento salvas");
 });
 
-/* Alterar senha */
+/* Alterar e-mail e senha do administrador (exige a senha atual) */
 $("passwordForm").addEventListener("submit", function(ev){
   ev.preventDefault();
+  var email = $("pwEmail").value.trim().toLowerCase();
   var current = $("pwCurrent").value;
   var next = $("pwNew").value;
   var confirm = $("pwConfirm").value;
   var ok = true;
+  var emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email);
+  $("pw-email-wrap").classList.toggle("invalid", !emailOk);
+  if(!emailOk) ok = false;
   $("pw-current-wrap").classList.toggle("invalid", current !== adminPassword);
   if(current !== adminPassword) ok = false;
-  $("pw-new-wrap").classList.toggle("invalid", next.length < 4);
-  if(next.length < 4) ok = false;
-  $("pw-confirm-wrap").classList.toggle("invalid", confirm !== next || !next);
-  if(confirm !== next || !next) ok = false;
-  if(!ok) return;
-  adminPassword = next;
-  save(LS_PASSWORD, adminPassword);
+  var newOk = next === "" || next.length >= 4;
+  $("pw-new-wrap").classList.toggle("invalid", !newOk);
+  if(!newOk) ok = false;
+  var confirmOk = next === "" ? confirm === "" : confirm === next;
+  $("pw-confirm-wrap").classList.toggle("invalid", !confirmOk);
+  if(!confirmOk) ok = false;
+  if(!ok){ toast("Confira o e-mail, a senha atual e a nova senha"); return; }
+  adminEmail = email;
+  save(LS_ADMIN_EMAIL, adminEmail);
+  if(next){
+    adminPassword = next;
+    save(LS_PASSWORD, adminPassword);
+  }
   this.reset();
   renderAdmin();
-  toast("Senha alterada com sucesso");
+  toast(next ? "E-mail e senha do administrador atualizados" : "E-mail do administrador atualizado");
+});
+
+/* Mostrar/esconder senha nos campos do cliente */
+["lgSenha","rgSenha","rgSenha2","acSenhaAtual","acSenhaNova","acSenhaConfirm","rsSenha","rsSenha2"].forEach(function(id){
+  var input = $(id);
+  if(!input || !input.parentNode) return;
+  var wrap = document.createElement("span");
+  wrap.className = "pw-wrap";
+  input.parentNode.insertBefore(wrap, input);
+  wrap.appendChild(input);
+  var btn = document.createElement("button");
+  btn.type = "button";
+  btn.className = "pw-toggle";
+  btn.textContent = "Mostrar";
+  btn.setAttribute("aria-label", "Mostrar senha");
+  btn.addEventListener("click", function(){
+    var showing = input.type === "text";
+    input.type = showing ? "password" : "text";
+    btn.textContent = showing ? "Mostrar" : "Ocultar";
+    btn.setAttribute("aria-label", showing ? "Mostrar senha" : "Ocultar senha");
+    input.focus({ preventScroll:true });
+  });
+  wrap.appendChild(btn);
 });
 
 /* Início */
+renderAccountUI();
+fillCheckoutFromCustomer(false);
 renderProducts();
 renderCart();
 route();
+checkResetLink();
 })();
 </script>
 </body>
