@@ -6037,39 +6037,42 @@ function ensureNewOrderAudio(){
     return newOrderAudioCtx;
   }catch(e){ return null; }
 }
+/* Ding-dong alegre de campainha, estilo aviso de pedido de aplicativo
+   de entrega (som próprio, criado aqui — nenhum som de terceiros):
+   duas notas subindo (dó → sol), timbre de sino com harmônico e
+   decaimento suave. Toca ANTES da voz animada. Retorna quantos ms a
+   voz deve esperar para começar depois do ding-dong. */
+var DING_DONG_MS = 780;
 function playNewOrderTones(ctx){
   try{
-    [880, 1174.66].forEach(function(freq, i){
-      var osc = ctx.createOscillator();
-      var gain = ctx.createGain();
-      var start = ctx.currentTime + i * 0.18;
-      osc.type = "sine";
-      osc.frequency.value = freq;
-      gain.gain.setValueAtTime(0.0001, start);
-      gain.gain.exponentialRampToValueAtTime(0.22, start + 0.03);
-      gain.gain.exponentialRampToValueAtTime(0.0001, start + 0.32);
-      osc.connect(gain); gain.connect(ctx.destination);
-      osc.start(start); osc.stop(start + 0.36);
+    [1046.5, 1567.98].forEach(function(freq, i){
+      var start = ctx.currentTime + i * 0.24;
+      [[freq, 0.26], [freq * 2.76, 0.07]].forEach(function(part){
+        var osc = ctx.createOscillator();
+        var gain = ctx.createGain();
+        osc.type = "sine";
+        osc.frequency.value = part[0];
+        gain.gain.setValueAtTime(0.0001, start);
+        gain.gain.exponentialRampToValueAtTime(part[1], start + 0.015);
+        gain.gain.exponentialRampToValueAtTime(0.0001, start + 0.55);
+        osc.connect(gain); gain.connect(ctx.destination);
+        osc.start(start); osc.stop(start + 0.6);
+      });
     });
-  }catch(e){}
+    return DING_DONG_MS;
+  }catch(e){ return 0; }
 }
 function playNewOrderSound(){
-  if(!newOrderSoundOn) return;
+  if(!newOrderSoundOn) return 0;
   var ctx = ensureNewOrderAudio();
-  if(!ctx) return;
-  if(ctx.state === "suspended" && ctx.resume){
-    /* Espera o navegador liberar o áudio (ex.: aba em segundo plano) */
-    ctx.resume().then(function(){ playNewOrderTones(ctx); })
-      .catch(function(){ playNewOrderTones(ctx); });
-  }else{
-    playNewOrderTones(ctx);
-  }
+  if(!ctx) return 0;
+  /* Agenda já: se o áudio estiver suspenso, ensureNewOrderAudio pede a
+     retomada e as notas tocam assim que o navegador liberar. */
+  return playNewOrderTones(ctx);
 }
-/* Outra voz para o aviso: prefere uma voz feminina pt-BR diferente da
-   primeira voz pt-BR do aparelho (a que era usada antes). Se o aparelho
-   só tiver uma voz em português (ou nenhuma feminina diferente), usa a
-   voz que houver com tom mais alto (pitch 1.3) e ritmo 1.0, para soar
-   como outra voz. */
+/* Voz bem animada/alegre para o aviso: voz feminina pt-BR do aparelho
+   (se houver), sempre com pitch 1.6, ritmo 1.08 e volume máximo, para
+   soar entusiasmada — igual aviso de pedido novo de entrega. */
 var FEMALE_VOICE_HINTS = ["francisca", "maria", "camila", "vitoria", "vitória",
   "luciana", "fernanda", "juliana", "leticia", "letícia", "raquel", "diana",
   "female", "feminina", "mulher",
@@ -6091,7 +6094,7 @@ function isMaleVoice(voice){
   return voiceNameHasHint(voice, MALE_VOICE_HINTS);
 }
 function pickSpokenVoice(){
-  var chosen = { voice: null, pitch: 1.3, rate: 1 };
+  var chosen = { voice: null, pitch: 1.6, rate: 1.08 };
   try{
     var voices = window.speechSynthesis.getVoices() || [];
     var ptBr = [], pt = [];
@@ -6102,25 +6105,12 @@ function pickSpokenVoice(){
     });
     var pool = ptBr.length ? ptBr : pt;
     if(!pool.length) return chosen;
-    var current = pool[0];
-    var femaleDifferent = null, otherDifferent = null;
+    var female = null, notMale = null;
     pool.forEach(function(voice){
-      if(voice === current) return;
-      if(!femaleDifferent && isFemaleVoice(voice)) femaleDifferent = voice;
-      if(!otherDifferent && !isMaleVoice(voice)) otherDifferent = voice;
+      if(!female && isFemaleVoice(voice)) female = voice;
+      if(!notMale && !isMaleVoice(voice)) notMale = voice;
     });
-    if(femaleDifferent){
-      chosen.voice = femaleDifferent;
-      chosen.pitch = 1.1;
-    }else if(otherDifferent){
-      chosen.voice = otherDifferent;
-      chosen.pitch = 1.15;
-    }else{
-      /* Sem outra voz feminina no aparelho: mesma voz, tom bem mais
-         alto para soar outra voz */
-      chosen.voice = current;
-      chosen.pitch = 1.3;
-    }
+    chosen.voice = female || notMale || pool[0];
     return chosen;
   }catch(e){ return chosen; }
 }
@@ -6154,9 +6144,10 @@ function stopNewOrderSpeech(){
   stopSpeechKeepAlive();
   try{ if("speechSynthesis" in window) window.speechSynthesis.cancel(); }catch(e){}
 }
-/* Fala os itens um a um, com pausa entre cada repetição. Sem setTimeout
-   antes de começar: em segundo plano o navegador atrasa timers, então a
-   fala começa na hora em que o pedido é detectado. */
+/* Ding-dong de campainha primeiro, depois a voz animada falando os
+   itens um a um, com pausa entre cada repetição — estilo aviso de
+   pedido novo de aplicativo de entrega. A espera é só o tempo do
+   ding-dong (menos de 1 segundo). */
 function speakSequence(items){
   if(!newOrderSoundOn || !items.length) return;
   if(!("speechSynthesis" in window) || typeof SpeechSynthesisUtterance === "undefined") return;
@@ -6164,6 +6155,7 @@ function speakSequence(items){
   try{ window.speechSynthesis.cancel(); }catch(e){}
   try{ window.speechSynthesis.resume(); }catch(e){}
   startSpeechKeepAlive();
+  var dingWaitMs = playNewOrderSound();
   var index = 0;
   function speakNext(){
     if(token !== speechSequenceToken || !newOrderSoundOn){ stopSpeechKeepAlive(); return; }
@@ -6188,7 +6180,13 @@ function speakSequence(items){
       safetyTimer = setTimeout(advance, 2500 + text.length * 110);
     }catch(e){ advance(); }
   }
-  speakNext();
+  if(dingWaitMs > 0){
+    setTimeout(function(){
+      if(token === speechSequenceToken) speakNext();
+    }, dingWaitMs);
+  }else{
+    speakNext();
+  }
 }
 function speakNewOrderText(text, repeats){
   var items = [];
@@ -6270,7 +6268,7 @@ function detectNewOrders(fresh){
   /* Fala mesmo com a aba em segundo plano ou fora da tela do painel:
      basta o administrador estar logado e o som ligado. */
   if(adminAuthed){
-    playNewOrderSound();
+    /* speakNewOrderAlert já toca o ding-dong antes da voz animada */
     speakNewOrderAlert(arrived);
   }
 }
