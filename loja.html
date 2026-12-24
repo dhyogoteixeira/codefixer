@@ -1717,7 +1717,7 @@ body{
 /* ============================================================
    Listas separadas e organizadas:
    "Empresas cadastradas" (quem se cadastrou) de um lado,
-   "Pedidos recebidos" (pedidos que chegaram) do outro —
+   "Pedidos de clientes" (pedidos feitos na loja) do outro —
    cada aba só mostra a sua lista, com título e contador.
    ============================================================ */
 #adminView .tab-btn{min-height:86px}
@@ -1798,7 +1798,7 @@ body{
   #adminView .customer-orders-pill{margin-left:65px}
 }
 
-/* Cartão do pedido recebido, cor do status no topo e no selo */
+/* Cartão do pedido, cor do status no topo e no selo */
 #adminView .order-group-head{
   display:flex;align-items:center;gap:10px;margin:20px 2px 12px;
   color:var(--green-dark);font-family:"Archivo",sans-serif;font-weight:900;
@@ -2099,6 +2099,91 @@ html.pwa-installed .admin-install-banner{display:none!important}
   #adminSellerOrderList .empty{grid-column:1/-1}
   #adminSellerOrderList .order-group-head{grid-column:1/-1;margin-top:8px}
 }
+
+/* ---------- Imprimir pedido (clientes e vendedores) ---------- */
+#adminView .btn-print-order{
+  grid-column:1/-1;background:#0b3a5e;color:#fff;border:2px solid #0b3a5e;
+  font-size:1.02rem;letter-spacing:.01em;
+}
+#adminView .btn-print-order:hover{background:#10517e;border-color:#10517e}
+#printOrderOverlay[hidden]{display:none!important}
+#printOrderOverlay{
+  position:fixed;inset:0;z-index:300;overflow-y:auto;-webkit-overflow-scrolling:touch;
+  background:rgba(7,38,63,.78);padding:18px 14px;
+  padding-bottom:max(18px,env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+}
+.print-toolbar{
+  max-width:760px;margin:0 auto 12px;background:#fff;border-radius:16px;
+  padding:14px;display:flex;gap:10px;flex-wrap:wrap;align-items:center;
+  box-shadow:0 16px 38px rgba(0,0,0,.35);
+}
+.print-toolbar p{flex:1 1 220px;margin:0;color:#33475c;font-weight:700;line-height:1.4}
+.print-toolbar p b{display:block;color:#0b3a5e;font-family:"Archivo",sans-serif;font-size:1.05rem}
+.print-toolbar .btn{min-height:52px;padding:13px 20px;font-weight:900}
+#downloadPrintBtn{background:var(--orange-dark);color:#fff}
+#closePrintBtn{background:#e9eff5;color:#0b3a5e}
+#printOrderSheet{
+  max-width:760px;margin:0 auto;background:#fff;color:#111;
+  padding:30px 32px;border-radius:6px;box-shadow:0 16px 38px rgba(0,0,0,.35);
+  font-family:Arial,Helvetica,sans-serif;font-size:15px;line-height:1.45;
+}
+#printOrderSheet .po-brand{text-align:center;border-bottom:3px solid #111;padding-bottom:12px;margin-bottom:14px}
+#printOrderSheet .po-brand b{display:block;font-size:26px;letter-spacing:.01em;text-transform:uppercase}
+#printOrderSheet .po-brand span{font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase}
+#printOrderSheet .po-head{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:12px}
+#printOrderSheet .po-head b{font-size:19px}
+#printOrderSheet .po-seller{
+  border:2px solid #111;padding:8px 12px;margin-bottom:12px;font-size:17px;font-weight:700;
+}
+#printOrderSheet .po-fields{margin:0 0 14px}
+#printOrderSheet .po-fields div{display:flex;gap:8px;padding:2.5px 0;align-items:baseline}
+#printOrderSheet .po-fields dt{flex:none;min-width:128px;font-weight:700}
+#printOrderSheet .po-fields dd{margin:0;overflow-wrap:anywhere}
+#printOrderSheet table{width:100%;border-collapse:collapse;margin-bottom:12px}
+#printOrderSheet th,#printOrderSheet td{padding:7px 6px;vertical-align:top;overflow-wrap:anywhere}
+#printOrderSheet th{border-top:2px solid #111;border-bottom:2px solid #111;text-align:left;font-size:13px;text-transform:uppercase;letter-spacing:.05em}
+#printOrderSheet td{border-bottom:1px dashed #999}
+#printOrderSheet .po-qty{width:52px;font-weight:700;white-space:nowrap}
+#printOrderSheet .po-unit,#printOrderSheet .po-line{text-align:right;white-space:nowrap;width:104px}
+#printOrderSheet .po-totals{margin-left:auto;max-width:340px}
+#printOrderSheet .po-totals div{display:flex;justify-content:space-between;gap:18px;padding:3px 0}
+#printOrderSheet .po-totals .po-total{
+  border-top:3px solid #111;margin-top:6px;padding-top:9px;font-size:21px;font-weight:700;
+}
+#printOrderSheet .po-pay{border-top:2px solid #111;margin-top:14px;padding-top:11px}
+#printOrderSheet .po-obs{border:1.5px dashed #555;padding:10px 12px;margin-top:12px;overflow-wrap:anywhere}
+#printOrderSheet .po-foot{text-align:center;margin-top:20px;padding-top:10px;border-top:1px dashed #999;font-size:13px}
+@media (max-width:560px){
+  #printOrderSheet{padding:22px 16px;font-size:14px}
+  #printOrderSheet .po-fields dt{min-width:108px}
+  #printOrderSheet .po-unit{display:none}
+  .print-toolbar .btn{flex:1}
+}
+@media print{
+  @page{margin:12mm}
+  html,body{background:#fff!important}
+  body.printing-order>*:not(#printOrderOverlay){display:none!important}
+  #printOrderOverlay{position:static;overflow:visible;background:#fff;padding:0}
+  .print-toolbar{display:none!important}
+  #printOrderSheet{max-width:none;width:100%;margin:0;padding:0;border-radius:0;box-shadow:none}
+}
+/* Impressora térmica (bobina estreita, ex.: 58/80mm) */
+@media print and (max-width:90mm){
+  @page{margin:3mm}
+  #printOrderSheet{font-size:11.5px;line-height:1.4}
+  #printOrderSheet .po-brand b{font-size:17px}
+  #printOrderSheet .po-brand span{font-size:10px}
+  #printOrderSheet .po-head b{font-size:14px}
+  #printOrderSheet .po-seller{font-size:13px;padding:6px 8px}
+  #printOrderSheet .po-fields dt{min-width:82px}
+  #printOrderSheet th,#printOrderSheet td{padding:4px 2px}
+  #printOrderSheet th{font-size:10px}
+  #printOrderSheet .po-qty{width:34px}
+  #printOrderSheet .po-unit{display:none}
+  #printOrderSheet .po-line{width:auto}
+  #printOrderSheet .po-totals{max-width:none}
+  #printOrderSheet .po-totals .po-total{font-size:16px}
+}
 </style>
 </head>
 <body>
@@ -2297,9 +2382,9 @@ html.pwa-installed .admin-install-banner{display:none!important}
         <span class="admin-sync-pill"><span class="sync-dot"></span>Servidor ligado</span>
       </div>
       <div class="stats">
-        <button type="button" class="stat stat-alert" data-stat-tab="pedidos" data-stat-order-status="novo" aria-label="Abrir pedidos novos">
-          <small>Pedidos novos</small><b id="statNewOrders">0</b>
-          <span class="stat-hint">Ver pedidos novos →</span>
+        <button type="button" class="stat stat-alert" data-stat-tab="pedidos" data-stat-order-status="novo" aria-label="Abrir pedidos de clientes novos">
+          <small>Pedidos de clientes novos</small><b id="statNewOrders">0</b>
+          <span class="stat-hint">Ver pedidos de clientes novos →</span>
         </button>
         <button type="button" class="stat stat-info" id="statCustomersBtn" data-stat-tab="clientes" aria-label="Abrir empresas cadastradas">
           <small>Empresas cadastradas</small><b id="statCustomers">0</b>
@@ -2318,6 +2403,10 @@ html.pwa-installed .admin-install-banner{display:none!important}
         <span>Total dos pedidos</span><b id="statRevenue">R$ 0,00</b>
         <span class="atl-hint">Ver pedidos →</span>
       </button>
+      <button type="button" class="admin-total-line" data-stat-tab="pedidos" aria-label="Abrir pedidos de clientes">
+        <span>Pedidos de clientes</span><b id="clientOrdersSummaryCount">0</b>
+        <span class="atl-hint">Ver pedidos de clientes →</span>
+      </button>
       <button type="button" class="admin-total-line admin-sellers-line" data-stat-tab="vendedores" aria-label="Abrir pedidos dos vendedores">
         <span>Pedidos dos vendedores</span><b id="sellerOrdersSummaryCount">0</b>
         <span class="atl-hint" id="sellerOrdersSummaryHint">Ver pedidos dos vendedores →</span>
@@ -2328,7 +2417,7 @@ html.pwa-installed .admin-install-banner{display:none!important}
       <div class="tabs-group" role="group" aria-label="Vendas">
         <p class="tabs-group-title">Vendas</p>
         <div class="tabs-group-btns">
-          <button type="button" class="tab-btn active" data-tab="pedidos" id="ordersTabBtn" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v18l-2-1.5L14 21l-2-1.5L10 21l-2-1.5L6 21V3Z"/><path d="M9 8h6M9 12h6"/></svg><span>Pedidos recebidos</span><span class="tab-count" id="ordersTabCount">0</span></button>
+          <button type="button" class="tab-btn active" data-tab="pedidos" id="ordersTabBtn" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v18l-2-1.5L14 21l-2-1.5L10 21l-2-1.5L6 21V3Z"/><path d="M9 8h6M9 12h6"/></svg><span>Pedidos de clientes</span><span class="tab-count" id="ordersTabCount">0</span></button>
           <button type="button" class="tab-btn" data-tab="vendedores" id="sellerOrdersTabBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M3 20c0-3.3 2.7-5 6-5s6 1.7 6 5"/><path d="m16 11 2 2 4-4"/></svg><span>Pedidos dos vendedores</span><span class="tab-count" id="sellerOrdersTabCount">0</span></button>
           <button type="button" class="tab-btn" data-tab="clientes" id="customersTabBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16"/><path d="M16 9h3a1 1 0 0 1 1 1v11"/><path d="M2 21h20"/><path d="M8 7h2m-2 4h2m-2 4h2"/></svg><span>Empresas cadastradas</span><span class="tab-count" id="customersTabCount">0</span></button>
         </div>
@@ -2475,7 +2564,7 @@ html.pwa-installed .admin-install-banner{display:none!important}
     <!-- Pedidos -->
     <div id="tab-pedidos">
       <div class="orders-head admin-section-head">
-        <div><h3>Pedidos recebidos <span class="tab-count" id="ordersHeadCount">0</span></h3><p>Pedidos que chegaram, por status.</p></div>
+        <div><h3>Pedidos de clientes <span class="tab-count" id="ordersHeadCount">0</span></h3><p>Pedidos que os clientes fizeram pela loja, por status.</p></div>
       </div>
       <div class="panel-card admin-list-tools">
         <div class="search-row admin-search">
@@ -2489,12 +2578,12 @@ html.pwa-installed .admin-install-banner{display:none!important}
       <div id="adminOrderList"></div>
     </div>
 
-    <!-- Pedidos dos vendedores (Vendedor 1, 2 e 3) -->
+    <!-- Pedidos dos vendedores (Sergio Teixeira, Diogo Teixeira e Vendedor 3) -->
     <div id="tab-vendedores" hidden>
       <div class="orders-head admin-section-head">
         <div>
           <h3>Pedidos dos vendedores <span class="tab-count" id="sellerOrdersHeadCount">0</span></h3>
-          <p>Aqui chegam os pedidos enviados pelo <b>Vendedor 1, Vendedor 2 e Vendedor 3</b>, separados dos pedidos que os clientes fazem pela loja.</p>
+          <p>Aqui chegam os pedidos enviados por <b>Sergio Teixeira, Diogo Teixeira e Vendedor 3</b>, separados dos <b>Pedidos de clientes</b> feitos pela loja.</p>
         </div>
         <button type="button" class="btn btn-ghost" id="refreshSellerOrdersBtn">Atualizar pedidos</button>
       </div>
@@ -3109,6 +3198,16 @@ html.pwa-installed .admin-install-banner{display:none!important}
     <p class="install-note" id="installNote">É a mesma loja de sempre, com o mesmo cadastro da empresa e os mesmos pedidos — só fica mais rápida de abrir. Se a opção de instalar não aparecer, feche e abra a página de novo no Chrome (Android e computador) ou no Safari (iPhone).</p>
     <button type="button" class="btn btn-orange install-close" id="installOkBtn">Entendi</button>
   </div>
+</div>
+
+<!-- Área de impressão isolada: só este pedido sai no papel -->
+<div id="printOrderOverlay" hidden role="dialog" aria-modal="true" aria-labelledby="printOrderTitle">
+  <div class="print-toolbar">
+    <p><b id="printOrderTitle">Imprimir pedido</b>Confira o pedido abaixo e toque em “Imprimir agora” — serve para papel A4 e impressora térmica. Com esta folha aberta, o “Imprimir” do navegador (Ctrl+P) também imprime só este pedido.</p>
+    <button type="button" class="btn" id="downloadPrintBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9V3h12v6"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>Imprimir agora</button>
+    <button type="button" class="btn" id="closePrintBtn">Fechar</button>
+  </div>
+  <div id="printOrderSheet"></div>
 </div>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -5604,22 +5703,32 @@ var armedDeleteOrderId = null;
 /* Pedido de vendedor: gravado na mesma tabela de pedidos, identificado
    pelo e-mail cliente_email começando com "vendedor" (ex.:
    vendedor1@pecaleve.local) e/ou pelo nome cliente_nome começando com
-   "Vendedor 1 — " (seguido do cliente/empresa). Esses pedidos NÃO entram
-   em "Pedidos recebidos" (clientes da loja): ficam na aba própria
-   "Pedidos dos vendedores". */
+   o nome do vendedor + " — " (seguido do cliente/empresa). Esses pedidos
+   NÃO entram em "Pedidos de clientes" (clientes da loja): ficam na aba
+   própria "Pedidos dos vendedores".
+   Nomes dos vendedores: 1 = Sergio Teixeira, 2 = Diogo Teixeira,
+   3 = Vendedor 3. */
+var SELLER_NAMES = { "1":"Sergio Teixeira", "2":"Diogo Teixeira", "3":"Vendedor 3" };
+function sellerName(numero){
+  return SELLER_NAMES[numero] || (numero ? "Vendedor " + numero : "Vendedor");
+}
 function sellerOrderInfo(o){
   var c = (o && o.customer) || {};
   var email = String(c.email || "").trim().toLowerCase();
   var nome = String(c.nome || "").trim();
   var mNome = nome.match(/^vendedor\s*(\d+)?\s*[—\-:]\s*(.*)$/i);
+  var mNomeConhecido = nome.match(/^(sergio teixeira|diogo teixeira)\s*[—\-:]\s*(.*)$/i);
   var mEmail = email.match(/^vendedor\s*(\d+)?/i);
-  if(!mNome && !mEmail) return null;
-  var numero = (mNome && mNome[1]) || (mEmail && mEmail[1]) || "";
-  var resto = mNome ? String(mNome[2] || "").trim() : "";
+  if(!mNome && !mNomeConhecido && !mEmail) return null;
+  var numero = (mNome && mNome[1])
+    || (mNomeConhecido ? (/^sergio/i.test(mNomeConhecido[1]) ? "1" : "2") : "")
+    || (mEmail && mEmail[1]) || "";
+  var resto = mNome ? String(mNome[2] || "").trim()
+    : mNomeConhecido ? String(mNomeConhecido[2] || "").trim() : "";
   var partes = resto ? splitCompanyName(resto) : { empresa:"", responsavel:"" };
   return {
     numero: numero,
-    vendedor: numero ? "Vendedor " + numero : "Vendedor",
+    vendedor: sellerName(numero),
     empresa: partes.empresa || c.empresa || resto || "(cliente sem nome)",
     responsavel: partes.responsavel || c.responsavel || ""
   };
@@ -5630,7 +5739,7 @@ function sellerOrders(){ return orders.filter(isSellerOrder); }
 function updateOrderCounters(){
   var loja = storeOrders().length;
   var vendedores = sellerOrders();
-  ["ordersTabCount", "ordersHeadCount"].forEach(function(id){
+  ["ordersTabCount", "ordersHeadCount", "clientOrdersSummaryCount"].forEach(function(id){
     var el = $(id); if(el) el.textContent = loja;
   });
   ["sellerOrdersTabCount", "sellerOrdersHeadCount", "sellerOrdersSummaryCount"].forEach(function(id){
@@ -5648,7 +5757,8 @@ function orderMatchesSearch(o, term, termDigits){
   if(!term) return true;
   var c = o.customer || {};
   var seller = sellerOrderInfo(o);
-  var hay = [o.number, seller ? seller.vendedor : "", seller ? seller.empresa : "",
+  var hay = [o.number, seller ? seller.vendedor : "",
+    seller && seller.numero ? "Vendedor " + seller.numero : "", seller ? seller.empresa : "",
     c.empresa, c.nome, c.responsavel, c.email, c.telefone,
     c.documento, c.endereco, c.bairro, c.cidade, o.paymentLabel,
     STATUS_LABELS[o.status] || o.status]
@@ -5721,6 +5831,9 @@ function orderCardHtml(o){
     + '<div class="order-actions">'
     + '<label class="order-status-change"><span>Mudar status</span>'
     + '<select class="status-select status-select-'+esc(o.status)+'" data-status="'+esc(o.id)+'" aria-label="Mudar status do pedido '+esc(o.number)+'">'+options+'</select></label>'
+    + '<button type="button" class="btn btn-print-order" data-print-order="'+esc(o.id)+'" aria-label="Imprimir pedido '+esc(o.number)+'">'
+    + '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9V3h12v6"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>'
+    + 'Imprimir pedido</button>'
     + (waNumber
         ? '<a class="btn btn-wa" href="https://wa.me/'+waNumber+'?text='+encodeURIComponent(waMsg)+'" target="_blank" rel="noopener">WhatsApp</a>'
         : '<button type="button" class="btn btn-wa" disabled>Sem WhatsApp</button>')
@@ -5737,6 +5850,115 @@ function orderCardHtml(o){
       : '')
     + '</article>';
 }
+/* ---------- Imprimir um pedido (cliente da loja ou de vendedor) ----------
+   Monta uma folha limpa só com aquele pedido na área isolada
+   #printOrderSheet; o CSS @media print esconde todo o resto do painel,
+   então sai só o pedido — em A4 ou em impressora térmica. */
+function printOrderSheetHtml(o){
+  var c = o.customer || {};
+  var seller = sellerOrderInfo(o);
+  var empresaNome = seller ? seller.empresa : (c.empresa || c.nome || "(empresa sem nome)");
+  var responsavelNome = seller ? seller.responsavel : c.responsavel;
+  var enderecoCompleto = combineAddress(c.rua, c.numero, c.bairro, c.cidade) || c.endereco || "";
+  if(c.cep) enderecoCompleto += (enderecoCompleto ? " — " : "") + "CEP " + c.cep;
+  var items = o.items || [];
+  var subtotalPedido = Number(o.subtotal || 0);
+  if(!(subtotalPedido > 0)){
+    subtotalPedido = items.reduce(function(s, it){ return s + Number(it.price || 0) * Number(it.qty || 0); }, 0);
+  }
+  function field(label, value){
+    return '<div><dt>' + esc(label) + ':</dt><dd>' + esc(value || "—") + '</dd></div>';
+  }
+  var rows = items.map(function(it){
+    var qty = Number(it.qty || 0);
+    var price = Number(it.price || 0);
+    return '<tr><td class="po-qty">' + esc(qty) + 'x</td><td>' + esc(it.name || "")
+      + '</td><td class="po-unit">' + money(price) + '</td>'
+      + '<td class="po-line">' + money(price * qty) + '</td></tr>';
+  }).join("");
+  return '<div class="po-brand"><b>Peça &amp; Leve Atacado</b><span>Pedido de venda</span></div>'
+    + '<div class="po-head"><b>Pedido ' + esc(o.number || "") + '</b>'
+    + '<span>' + esc(o.dateLabel || "") + '</span></div>'
+    + (seller ? '<p class="po-seller">Vendedor: ' + esc(seller.vendedor) + '</p>' : '')
+    + '<dl class="po-fields">'
+    + field("Cliente / empresa", empresaNome)
+    + field("Responsável", responsavelNome)
+    + field("Telefone", c.telefone)
+    + field("CPF / CNPJ", c.documento ? formatDocument(c.documento) : "")
+    + field("Endereço", enderecoCompleto)
+    + field("Referência", c.referencia)
+    + field("Status", STATUS_LABELS[o.status] || o.status)
+    + '</dl>'
+    + '<table><thead><tr><th>Qtd.</th><th>Produto</th>'
+    + '<th class="po-unit">Unitário</th><th class="po-line">Valor</th></tr></thead>'
+    + '<tbody>' + (rows || '<tr><td colspan="4">Sem produtos neste pedido.</td></tr>') + '</tbody></table>'
+    + '<div class="po-totals">'
+    + '<div><span>Subtotal</span><b>' + money(subtotalPedido) + '</b></div>'
+    + '<div><span>Entrega</span><b>' + deliveryLabel(o.delivery) + '</b></div>'
+    + (Number(o.interest || 0) > 0
+        ? '<div><span>Acréscimo (prazo)</span><b>' + money(o.interest) + '</b></div>' : '')
+    + '<div class="po-total"><span>Total</span><span>' + money(o.total) + '</span></div>'
+    + '</div>'
+    + '<p class="po-pay"><b>Forma de pagamento:</b> ' + esc(o.paymentLabel || "—") + '</p>'
+    + (o.observation
+        ? '<p class="po-obs"><b>Observação:</b> ' + esc(o.observation) + '</p>' : '')
+    + '<p class="po-foot">Peça &amp; Leve Atacado — obrigado pela preferência!</p>';
+}
+var currentPrintOrder = null;
+function openPrintOrder(id){
+  var order = null;
+  orders.forEach(function(o){ if(o.id === id) order = o; });
+  if(!order){ toast("Pedido não encontrado para imprimir"); return; }
+  currentPrintOrder = order;
+  $("printOrderSheet").innerHTML = printOrderSheetHtml(order);
+  $("printOrderTitle").textContent = "Imprimir pedido " + (order.number || "");
+  $("printOrderOverlay").hidden = false;
+  document.body.classList.add("printing-order");
+  document.body.style.overflow = "hidden";
+  $("downloadPrintBtn").focus();
+}
+function closePrintOrder(){
+  $("printOrderOverlay").hidden = true;
+  document.body.classList.remove("printing-order");
+  document.body.style.overflow = "";
+}
+/* Alternativa quando o aparelho/navegador bloqueia a impressão direta:
+   baixa a folha do pedido como arquivo, para abrir e imprimir. */
+function downloadPrintOrder(){
+  if(!currentPrintOrder){ toast("Abra um pedido para baixar a folha"); return; }
+  var css = "body{font-family:Arial,Helvetica,sans-serif;color:#111;margin:24px;line-height:1.45}"
+    + ".po-brand{text-align:center;border-bottom:3px solid #111;padding-bottom:12px;margin-bottom:14px}"
+    + ".po-brand b{display:block;font-size:26px;text-transform:uppercase}"
+    + ".po-brand span{font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase}"
+    + ".po-head{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:12px}"
+    + ".po-head b{font-size:19px}.po-seller{border:2px solid #111;padding:8px 12px;font-size:17px;font-weight:700}"
+    + ".po-fields div{display:flex;gap:8px;padding:2.5px 0}.po-fields dt{min-width:128px;font-weight:700}"
+    + ".po-fields dd{margin:0}table{width:100%;border-collapse:collapse;margin:12px 0}"
+    + "th,td{padding:7px 6px;text-align:left;vertical-align:top}"
+    + "th{border-top:2px solid #111;border-bottom:2px solid #111;font-size:13px;text-transform:uppercase}"
+    + "td{border-bottom:1px dashed #999}.po-qty{font-weight:700;white-space:nowrap}"
+    + ".po-unit,.po-line{text-align:right;white-space:nowrap}"
+    + ".po-totals{margin-left:auto;max-width:340px}.po-totals div{display:flex;justify-content:space-between;gap:18px;padding:3px 0}"
+    + ".po-totals .po-total{border-top:3px solid #111;margin-top:6px;padding-top:9px;font-size:21px;font-weight:700}"
+    + ".po-pay{border-top:2px solid #111;margin-top:14px;padding-top:11px}"
+    + ".po-obs{border:1.5px dashed #555;padding:10px 12px;margin-top:12px}"
+    + ".po-foot{text-align:center;margin-top:20px;padding-top:10px;border-top:1px dashed #999;font-size:13px}"
+    + "@media print{body{margin:0}}";
+  var doc = "<!DOCTYPE html><html lang=\"pt-BR\"><head><meta charset=\"utf-8\">"
+    + "<title>Pedido " + esc(currentPrintOrder.number || "") + " — Peça &amp; Leve Atacado</title>"
+    + "<style>" + css + "</style></head><body>"
+    + printOrderSheetHtml(currentPrintOrder) + "</body></html>";
+  var blob = new Blob([doc], { type:"text/html;charset=utf-8" });
+  var url = URL.createObjectURL(blob);
+  var a = document.createElement("a");
+  a.href = url;
+  a.download = "pedido-" + String(currentPrintOrder.number || "peca-e-leve").replace(/[^\w-]+/g, "-") + ".html";
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setTimeout(function(){ URL.revokeObjectURL(url); }, 4000);
+  toast("Folha do pedido baixada — abra o arquivo para imprimir");
+}
 function renderAdminOrders(){
   var box = $("adminOrderList");
   var notice = $("orderFilterNotice");
@@ -5749,10 +5971,10 @@ function renderAdminOrders(){
         || (o.customer && String(o.customer.email || "").trim().toLowerCase() === orderCustomerFilter.email);
     });
     if(notice){
-      notice.innerHTML = '<div class="order-filter-notice"><span>Mostrando só os pedidos recebidos da empresa <b>'
+      notice.innerHTML = '<div class="order-filter-notice"><span>Mostrando só os pedidos de clientes da empresa <b>'
         + esc(orderCustomerFilter.nome || orderCustomerFilter.email) + '</b> ('
         + base.length + (base.length === 1 ? " pedido" : " pedidos") + ').</span>'
-        + '<button type="button" class="btn btn-ghost" data-clear-order-filter="1">Ver todos os pedidos recebidos</button></div>';
+        + '<button type="button" class="btn btn-ghost" data-clear-order-filter="1">Ver todos os pedidos de clientes</button></div>';
     }
   }else if(notice){
     notice.innerHTML = "";
@@ -5768,20 +5990,20 @@ function renderAdminOrders(){
   if(countLine){
     var statusLabel = orderStatusFilter === "todos" ? "" : " com status " + STATUS_LABELS[orderStatusFilter];
     countLine.textContent = !base.length
-      ? "Nenhum pedido recebido ainda."
+      ? "Nenhum pedido de cliente ainda."
       : "Mostrando " + visible.length + " de " + base.length
-        + (base.length === 1 ? " pedido recebido" : " pedidos recebidos") + statusLabel
+        + (base.length === 1 ? " pedido de cliente" : " pedidos de clientes") + statusLabel
         + (term ? " na busca" : "") + ", do mais recente para o mais antigo.";
   }
   if(!visible.length){
     var qtdVendedores = sellerOrders().length;
     box.innerHTML = orderCustomerFilter && !base.length
-      ? '<div class="empty"><b>Esta empresa ainda não fez pedidos</b>Quando ' + esc(orderCustomerFilter.nome || "esta empresa") + ' finalizar um pedido, ele aparece aqui em Pedidos recebidos.</div>'
+      ? '<div class="empty"><b>Esta empresa ainda não fez pedidos</b>Quando ' + esc(orderCustomerFilter.nome || "esta empresa") + ' finalizar um pedido, ele aparece aqui em Pedidos de clientes.</div>'
       : !base.length
-        ? '<div class="empty"><b>Nenhum pedido recebido ainda</b>Quando uma empresa finalizar um pedido pela loja, ele aparece aqui na hora — e também chega pelo WhatsApp da loja.'
+        ? '<div class="empty"><b>Nenhum pedido de cliente ainda</b>Quando uma empresa finalizar um pedido pela loja, ele aparece aqui na hora — e também chega pelo WhatsApp da loja.'
           + (qtdVendedores ? '<br>Os pedidos dos vendedores ficam na aba <b>Pedidos dos vendedores</b> (' + qtdVendedores + (qtdVendedores === 1 ? ' pedido' : ' pedidos') + ').' : '')
           + '</div>'
-        : '<div class="empty"><b>Nenhum pedido neste filtro</b>Nenhum pedido recebido bate com o status ou a busca escolhida. Toque em “Todos” ou apague a busca para ver os ' + base.length + ' pedidos.</div>';
+        : '<div class="empty"><b>Nenhum pedido neste filtro</b>Nenhum pedido de cliente bate com o status ou a busca escolhida. Toque em “Todos” ou apague a busca para ver os ' + base.length + ' pedidos.</div>';
     return;
   }
   if(orderStatusFilter !== "todos"){
@@ -5803,7 +6025,7 @@ function renderSellerFilters(base){
   if(!box) return;
   var opts = [["todos", "Todos os vendedores", base.length]];
   ["1", "2", "3"].forEach(function(n){
-    opts.push([n, "Vendedor " + n, base.filter(function(o){
+    opts.push([n, sellerName(n), base.filter(function(o){
       var info = sellerOrderInfo(o); return info && info.numero === n;
     }).length]);
   });
@@ -5859,7 +6081,7 @@ function renderAdminSellerOrders(){
   if(countLine){
     var statusLabel = sellerOrderStatusFilter === "todos" ? "" : " com status " + STATUS_LABELS[sellerOrderStatusFilter];
     var sellerLabel = sellerFilter === "todos" ? ""
-      : sellerFilter === "outro" ? " de outro vendedor" : " do Vendedor " + sellerFilter;
+      : sellerFilter === "outro" ? " de outro vendedor" : " de " + sellerName(sellerFilter);
     countLine.textContent = !base.length
       ? "Nenhum pedido de vendedor ainda."
       : "Mostrando " + visible.length + " de " + base.length
@@ -5869,7 +6091,7 @@ function renderAdminSellerOrders(){
   }
   if(!visible.length){
     box.innerHTML = !base.length
-      ? '<div class="empty"><b>Nenhum pedido de vendedor ainda</b>Quando o Vendedor 1, o Vendedor 2 ou o Vendedor 3 enviar um pedido pelo link dele, o pedido aparece aqui nesta aba <b>Pedidos dos vendedores</b> — com o nome do vendedor, o cliente, os produtos e o total.</div>'
+      ? '<div class="empty"><b>Nenhum pedido de vendedor ainda</b>Quando Sergio Teixeira, Diogo Teixeira ou o Vendedor 3 enviar um pedido pelo link dele, o pedido aparece aqui nesta aba <b>Pedidos dos vendedores</b> — com o nome do vendedor, o cliente, os produtos e o total.</div>'
       : '<div class="empty"><b>Nenhum pedido neste filtro</b>Nenhum pedido de vendedor bate com o vendedor, o status ou a busca escolhida. Toque em “Todos os vendedores” e “Todos” ou apague a busca para ver os ' + base.length + ' pedidos.</div>';
     return;
   }
@@ -6303,6 +6525,11 @@ $("orderFilterNotice").addEventListener("click", function(ev){
   }
 });
 function handleOrderListClick(ev){
+  var printBtn = ev.target.closest ? ev.target.closest("[data-print-order]") : null;
+  if(printBtn){
+    openPrintOrder(printBtn.getAttribute("data-print-order"));
+    return;
+  }
   var delBtn = ev.target.closest ? ev.target.closest("[data-delete-order]") : null;
   if(delBtn){
     armedDeleteOrderId = delBtn.getAttribute("data-delete-order");
@@ -6339,6 +6566,14 @@ function handleOrderListClick(ev){
 }
 $("adminOrderList").addEventListener("click", handleOrderListClick);
 $("adminSellerOrderList").addEventListener("click", handleOrderListClick);
+$("downloadPrintBtn").addEventListener("click", function(){window.print();});
+$("closePrintBtn").addEventListener("click", closePrintOrder);
+$("printOrderOverlay").addEventListener("click", function(ev){
+  if(ev.target === this) closePrintOrder();
+});
+document.addEventListener("keydown", function(ev){
+  if(ev.key === "Escape" && !$("printOrderOverlay").hidden) closePrintOrder();
+});
 $("customerEditForm").addEventListener("submit", handleCustomerEdit);
 $("customerEditCancelBtn").addEventListener("click", function(){
   editingCustomerId = null;
