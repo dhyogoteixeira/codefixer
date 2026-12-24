@@ -6000,7 +6000,8 @@ function sellerOrders(){ return orders.filter(isSellerOrder); }
    chamam loadAdminData) com os ids já vistos neste painel. Na primeira
    carga nada é "novo"; depois, pedido com id desconhecido acende o aviso,
    soma no contador de novos da aba certa e toca um som curto (WebAudio,
-   sem arquivo) se o painel estiver aberto e o som estiver ligado. */
+   sem arquivo) + voz "Peça e Leve! Novo pedido..." (speechSynthesis
+   pt-BR, 2 vezes) se o painel estiver aberto e o som estiver ligado. */
 var knownOrderIds = null;
 var unseenNewOrders = { clientes: 0, vendedores: 0 };
 var newOrderSoundOn = true;
@@ -6036,6 +6037,51 @@ function playNewOrderSound(){
     });
   }catch(e){}
 }
+/* Voz do aviso: fala "Peça e Leve! Novo pedido..." em pt-BR, 2 vezes,
+   logo depois do som curto. Respeita o mesmo botão liga/desliga som. */
+function speakNewOrderText(text, repeats){
+  if(!newOrderSoundOn) return;
+  if(!("speechSynthesis" in window) || typeof SpeechSynthesisUtterance === "undefined") return;
+  try{
+    var voices = window.speechSynthesis.getVoices() || [];
+    var voice = null;
+    for(var i = 0; i < voices.length; i++){
+      var lang = String(voices[i].lang || "").toLowerCase().replace("_", "-");
+      if(lang === "pt-br"){ voice = voices[i]; break; }
+      if(!voice && lang.indexOf("pt") === 0) voice = voices[i];
+    }
+    for(var r = 0; r < (repeats || 1); r++){
+      var utter = new SpeechSynthesisUtterance(text);
+      utter.lang = "pt-BR";
+      if(voice) utter.voice = voice;
+      utter.rate = 0.95;
+      utter.pitch = 1;
+      utter.volume = 1;
+      window.speechSynthesis.speak(utter);
+    }
+  }catch(e){}
+}
+function speakNewOrderAlert(arrived){
+  if(!newOrderSoundOn) return;
+  var phrases = [], seen = {};
+  (arrived || []).forEach(function(o){
+    var info = sellerOrderInfo(o);
+    var phrase = info
+      ? "Peça e Leve! Novo pedido do vendedor " + info.vendedor + "!"
+      : "Peça e Leve! Novo pedido de cliente!";
+    if(!seen[phrase]){ seen[phrase] = true; phrases.push(phrase); }
+  });
+  if(!phrases.length) phrases.push("Peça e Leve! Novo pedido chegou!");
+  /* Espera o som curto terminar e confere de novo se o som continua ligado */
+  setTimeout(function(){
+    if(!newOrderSoundOn) return;
+    try{ if("speechSynthesis" in window) window.speechSynthesis.cancel(); }catch(e){}
+    phrases.forEach(function(phrase){ speakNewOrderText(phrase, 2); });
+  }, 550);
+}
+function stopNewOrderSpeech(){
+  try{ if("speechSynthesis" in window) window.speechSynthesis.cancel(); }catch(e){}
+}
 function detectNewOrders(fresh){
   if(knownOrderIds === null){
     knownOrderIds = {};
@@ -6050,7 +6096,10 @@ function detectNewOrders(fresh){
     else unseenNewOrders.clientes++;
   });
   updateNewOrderAlertUI();
-  if(adminAuthed && !$("adminView").hidden) playNewOrderSound();
+  if(adminAuthed && !$("adminView").hidden){
+    playNewOrderSound();
+    speakNewOrderAlert(arrived);
+  }
 }
 function newOrdersLabel(n, singular, plural){
   return n + " " + (n === 1 ? singular : plural);
@@ -7028,8 +7077,15 @@ $("newOrderSoundBtn").addEventListener("click", function(){
   newOrderSoundOn = !newOrderSoundOn;
   try{ window.localStorage.setItem("peca-leve-som-pedido-novo", newOrderSoundOn ? "1" : "0"); }catch(e){}
   updateNewOrderAlertUI();
-  if(newOrderSoundOn){ playNewOrderSound(); toast("Som de pedido novo ligado"); }
-  else toast("Som de pedido novo desligado");
+  if(newOrderSoundOn){
+    playNewOrderSound();
+    /* Teste da voz no toque (também libera a fala no navegador) */
+    setTimeout(function(){ speakNewOrderText("Peça e Leve! Som de pedido novo ligado!", 1); }, 550);
+    toast("Som de pedido novo ligado");
+  }else{
+    stopNewOrderSpeech();
+    toast("Som de pedido novo desligado");
+  }
 });
 $("newOrderAlertClientsBtn").addEventListener("click", function(){
   switchAdminTab("pedidos");
@@ -7040,6 +7096,7 @@ $("newOrderAlertSellersBtn").addEventListener("click", function(){
   $("tab-vendedores").scrollIntoView({ behavior:"smooth", block:"start" });
 });
 $("newOrderAlertDismissBtn").addEventListener("click", function(){
+  stopNewOrderSpeech();
   clearUnseenNewOrders("todos");
 });
 updateNewOrderAlertUI();
