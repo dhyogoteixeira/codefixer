@@ -2069,6 +2069,36 @@ html.pwa-installed .admin-install-banner{display:none!important}
   #adminView .tabs .tab-btn .tab-count{position:static;margin-left:auto}
   #adminView .tabs .tab-sair{justify-content:flex-start}
 }
+
+/* ---------- Pedidos dos vendedores (aba separada no painel) ---------- */
+#adminView .admin-sellers-line{
+  margin-top:10px;background:var(--orange-soft);border-color:var(--orange);
+}
+#adminView .admin-sellers-line b{color:var(--orange-dark)}
+#adminView .seller-order-banner{
+  display:flex;align-items:center;gap:10px;flex-wrap:wrap;
+  background:linear-gradient(120deg,#0b3a5e,#16679c);color:#fff;
+  border-radius:12px;padding:11px 14px;margin-bottom:12px;
+  font-family:"Archivo",sans-serif;font-weight:900;font-size:1rem;
+}
+#adminView .seller-order-banner small{
+  font-family:"Barlow",sans-serif;font-weight:700;font-size:.8rem;
+  color:#cfe0ee;text-transform:uppercase;letter-spacing:.06em;
+}
+#adminView .seller-filter-label{
+  margin:14px 0 8px;color:var(--green-dark);font-family:"Archivo",sans-serif;
+  font-weight:900;font-size:.85rem;text-transform:uppercase;letter-spacing:.05em;
+}
+#adminView .seller-filter-label:first-of-type{margin-top:12px}
+@media (min-width:1024px){
+  #adminSellerOrderList{
+    display:grid;grid-template-columns:repeat(auto-fill,minmax(480px,1fr));
+    gap:12px;align-items:start;
+  }
+  #adminSellerOrderList .order-card{margin-bottom:0}
+  #adminSellerOrderList .empty{grid-column:1/-1}
+  #adminSellerOrderList .order-group-head{grid-column:1/-1;margin-top:8px}
+}
 </style>
 </head>
 <body>
@@ -2288,6 +2318,10 @@ html.pwa-installed .admin-install-banner{display:none!important}
         <span>Total dos pedidos</span><b id="statRevenue">R$ 0,00</b>
         <span class="atl-hint">Ver pedidos →</span>
       </button>
+      <button type="button" class="admin-total-line admin-sellers-line" data-stat-tab="vendedores" aria-label="Abrir pedidos dos vendedores">
+        <span>Pedidos dos vendedores</span><b id="sellerOrdersSummaryCount">0</b>
+        <span class="atl-hint" id="sellerOrdersSummaryHint">Ver pedidos dos vendedores →</span>
+      </button>
     </div>
 
     <nav class="tabs" aria-label="Menu do painel do administrador">
@@ -2295,6 +2329,7 @@ html.pwa-installed .admin-install-banner{display:none!important}
         <p class="tabs-group-title">Vendas</p>
         <div class="tabs-group-btns">
           <button type="button" class="tab-btn active" data-tab="pedidos" id="ordersTabBtn" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v18l-2-1.5L14 21l-2-1.5L10 21l-2-1.5L6 21V3Z"/><path d="M9 8h6M9 12h6"/></svg><span>Pedidos recebidos</span><span class="tab-count" id="ordersTabCount">0</span></button>
+          <button type="button" class="tab-btn" data-tab="vendedores" id="sellerOrdersTabBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M3 20c0-3.3 2.7-5 6-5s6 1.7 6 5"/><path d="m16 11 2 2 4-4"/></svg><span>Pedidos dos vendedores</span><span class="tab-count" id="sellerOrdersTabCount">0</span></button>
           <button type="button" class="tab-btn" data-tab="clientes" id="customersTabBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16"/><path d="M16 9h3a1 1 0 0 1 1 1v11"/><path d="M2 21h20"/><path d="M8 7h2m-2 4h2m-2 4h2"/></svg><span>Empresas cadastradas</span><span class="tab-count" id="customersTabCount">0</span></button>
         </div>
       </div>
@@ -2452,6 +2487,29 @@ html.pwa-installed .admin-install-banner{display:none!important}
       </div>
       <div id="orderFilterNotice"></div>
       <div id="adminOrderList"></div>
+    </div>
+
+    <!-- Pedidos dos vendedores (Vendedor 1, 2 e 3) -->
+    <div id="tab-vendedores" hidden>
+      <div class="orders-head admin-section-head">
+        <div>
+          <h3>Pedidos dos vendedores <span class="tab-count" id="sellerOrdersHeadCount">0</span></h3>
+          <p>Aqui chegam os pedidos enviados pelo <b>Vendedor 1, Vendedor 2 e Vendedor 3</b>, separados dos pedidos que os clientes fazem pela loja.</p>
+        </div>
+        <button type="button" class="btn btn-ghost" id="refreshSellerOrdersBtn">Atualizar pedidos</button>
+      </div>
+      <div class="panel-card admin-list-tools">
+        <div class="search-row admin-search">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          <input type="search" id="sellerOrderSearch" placeholder="Buscar por vendedor, empresa, telefone ou produto…" aria-label="Buscar pedido de vendedor por vendedor, empresa, responsável, telefone, CPF ou CNPJ ou produto" />
+        </div>
+        <p class="seller-filter-label">Vendedor</p>
+        <div class="order-status-filters" id="sellerFilters" role="group" aria-label="Filtrar pedidos por vendedor"></div>
+        <p class="seller-filter-label">Status do pedido</p>
+        <div class="order-status-filters" id="sellerOrderStatusFilters" role="group" aria-label="Filtrar pedidos dos vendedores por status"></div>
+        <p class="admin-list-count" id="sellerOrdersCountLine" aria-live="polite"></p>
+      </div>
+      <div id="adminSellerOrderList"></div>
     </div>
 
     <!-- Empresas cadastradas -->
@@ -3452,7 +3510,7 @@ function loadAdminData(){
     customers = sortCustomersNewestFirst((results[2].data || []).map(mapProfile)
       .filter(function(c){ return c && c.email !== ADMIN_EMAIL; }));
     renderAdminStats(); renderAdminProducts(); renderAdminStock(); renderAdminOrders();
-    renderAdminCustomers(); renderCategories();
+    renderAdminSellerOrders(); renderAdminCustomers(); renderCategories();
     return true;
   }).catch(function(error){
     toast(serverErrorMessage(error, "Não foi possível carregar os dados do servidor."));
@@ -4878,6 +4936,9 @@ var customerSearchTerm = "";
 var customerSort = "recentes";
 var orderSearchTerm = "";
 var orderStatusFilter = "todos";
+var sellerOrderSearchTerm = "";
+var sellerOrderStatusFilter = "todos";
+var sellerFilter = "todos"; /* todos | 1 | 2 | 3 | outro */
 var selectedCustomerId = null;
 var orderCustomerFilter = null; /* { id, email, nome } ao ver pedidos de uma empresa */
 function updateCustomerCounters(){
@@ -5263,11 +5324,12 @@ function renderAdmin(){
   renderAdminProducts();
   renderAdminStock();
   renderAdminOrders();
+  renderAdminSellerOrders();
   renderAdminCustomers();
   renderCategories();
 }
 function renderAdminStats(){
-  $("statNewOrders").textContent = orders.filter(function(o){ return o.status === "novo"; }).length;
+  $("statNewOrders").textContent = storeOrders().filter(function(o){ return o.status === "novo"; }).length;
   $("statProducts").textContent = adminProducts.length;
   ["productsTabCount", "productsHeadCount"].forEach(function(id){
     var el = $(id); if(el) el.textContent = adminProducts.length;
@@ -5275,9 +5337,7 @@ function renderAdminStats(){
   $("statStockAlert").textContent = adminProducts.filter(function(p){
     return stockOf(p) <= STOCK_LOW_LIMIT;
   }).length;
-  ["ordersTabCount", "ordersHeadCount"].forEach(function(id){
-    var el = $(id); if(el) el.textContent = orders.length;
-  });
+  updateOrderCounters();
   updateCustomerCounters();
   var revenue = orders.filter(function(o){ return o.status !== "cancelado"; })
     .reduce(function(s,o){ return s + (o.total || 0); }, 0);
@@ -5541,10 +5601,55 @@ function ajustarStock(id, btn){
 
 var STATUS_LABELS = { novo:"Novo", preparo:"Confirmado", entregue:"Entregue", cancelado:"Cancelado" };
 var armedDeleteOrderId = null;
+/* Pedido de vendedor: gravado na mesma tabela de pedidos, identificado
+   pelo e-mail cliente_email começando com "vendedor" (ex.:
+   vendedor1@pecaleve.local) e/ou pelo nome cliente_nome começando com
+   "Vendedor 1 — " (seguido do cliente/empresa). Esses pedidos NÃO entram
+   em "Pedidos recebidos" (clientes da loja): ficam na aba própria
+   "Pedidos dos vendedores". */
+function sellerOrderInfo(o){
+  var c = (o && o.customer) || {};
+  var email = String(c.email || "").trim().toLowerCase();
+  var nome = String(c.nome || "").trim();
+  var mNome = nome.match(/^vendedor\s*(\d+)?\s*[—\-:]\s*(.*)$/i);
+  var mEmail = email.match(/^vendedor\s*(\d+)?/i);
+  if(!mNome && !mEmail) return null;
+  var numero = (mNome && mNome[1]) || (mEmail && mEmail[1]) || "";
+  var resto = mNome ? String(mNome[2] || "").trim() : "";
+  var partes = resto ? splitCompanyName(resto) : { empresa:"", responsavel:"" };
+  return {
+    numero: numero,
+    vendedor: numero ? "Vendedor " + numero : "Vendedor",
+    empresa: partes.empresa || c.empresa || resto || "(cliente sem nome)",
+    responsavel: partes.responsavel || c.responsavel || ""
+  };
+}
+function isSellerOrder(o){ return !!sellerOrderInfo(o); }
+function storeOrders(){ return orders.filter(function(o){ return !isSellerOrder(o); }); }
+function sellerOrders(){ return orders.filter(isSellerOrder); }
+function updateOrderCounters(){
+  var loja = storeOrders().length;
+  var vendedores = sellerOrders();
+  ["ordersTabCount", "ordersHeadCount"].forEach(function(id){
+    var el = $(id); if(el) el.textContent = loja;
+  });
+  ["sellerOrdersTabCount", "sellerOrdersHeadCount", "sellerOrdersSummaryCount"].forEach(function(id){
+    var el = $(id); if(el) el.textContent = vendedores.length;
+  });
+  var hint = $("sellerOrdersSummaryHint");
+  if(hint){
+    var novos = vendedores.filter(function(o){ return o.status === "novo"; }).length;
+    hint.textContent = novos
+      ? novos + (novos === 1 ? " pedido novo — ver agora →" : " pedidos novos — ver agora →")
+      : "Ver pedidos dos vendedores →";
+  }
+}
 function orderMatchesSearch(o, term, termDigits){
   if(!term) return true;
   var c = o.customer || {};
-  var hay = [o.number, c.empresa, c.nome, c.responsavel, c.email, c.telefone,
+  var seller = sellerOrderInfo(o);
+  var hay = [o.number, seller ? seller.vendedor : "", seller ? seller.empresa : "",
+    c.empresa, c.nome, c.responsavel, c.email, c.telefone,
     c.documento, c.endereco, c.bairro, c.cidade, o.paymentLabel,
     STATUS_LABELS[o.status] || o.status]
     .concat((o.items || []).map(function(it){ return it.name; })).join(" ");
@@ -5572,6 +5677,9 @@ function renderOrderStatusFilters(base){
 }
 function orderCardHtml(o){
   var c = o.customer || {};
+  var seller = sellerOrderInfo(o);
+  var empresaNome = seller ? seller.empresa : (c.empresa || c.nome || "(empresa sem nome)");
+  var responsavelNome = seller ? seller.responsavel : c.responsavel;
   var items = (o.items || []).map(function(it){
     return '<li><span>'+it.qty+'x '+esc(it.name)+'</span><b>'+money(it.price*it.qty)+'</b></li>';
   }).join("");
@@ -5579,7 +5687,7 @@ function orderCardHtml(o){
     return '<option value="'+st+'"'+(o.status===st?" selected":"")+'>'+STATUS_LABELS[st]+'</option>';
   }).join("");
   var waNumber = whatsAppNumber(c.telefone);
-  var waMsg = "Olá, " + (firstName(c.responsavel) || "") + "! Aqui é da Peça & Leve, sobre o pedido "
+  var waMsg = "Olá, " + (firstName(responsavelNome) || "") + "! Aqui é da Peça & Leve, sobre o pedido "
     + o.number + " (total de " + money(o.total) + ", status: " + (STATUS_LABELS[o.status] || o.status) + ").";
   var address = [c.endereco, c.referencia ? "Ref.: " + c.referencia : "", c.cep ? "CEP " + c.cep : ""]
     .filter(Boolean).join(" · ");
@@ -5591,12 +5699,15 @@ function orderCardHtml(o){
   ];
   if(o.observation) fields.push(["Observação", o.observation, " span2"]);
   return '<article class="order-card status-' + esc(o.status) + '">'
+    + (seller
+        ? '<p class="seller-order-banner"><small>Pedido enviado por</small> ' + esc(seller.vendedor) + '</p>'
+        : '')
     + '<div class="order-top"><div><b>Pedido '+esc(o.number)+'</b> '
     + '<span class="badge badge-'+esc(o.status)+'">'+esc(STATUS_LABELS[o.status]||o.status)+'</span>'
     + '<small>'+esc(o.dateLabel || "")+'</small></div>'
     + '<span class="order-top-total">'+money(o.total)+'</span></div>'
-    + '<p class="order-company"><b>'+esc(c.empresa || c.nome || "(empresa sem nome)")+'</b>'
-    + (c.responsavel ? '<span>Responsável: '+esc(c.responsavel)+'</span>' : '') + '</p>'
+    + '<p class="order-company"><b>'+esc(empresaNome)+'</b>'
+    + (responsavelNome ? '<span>Responsável: '+esc(responsavelNome)+'</span>' : '') + '</p>'
     + '<ul class="order-items">'+items
     + '<li><span>Entrega</span><b>'+deliveryLabel(o.delivery)+'</b></li>'
     + (o.interest > 0 ? '<li><span>Juros do prazo</span><b>'+money(o.interest)+'</b></li>' : '')
@@ -5619,7 +5730,7 @@ function orderCardHtml(o){
     + '</div>'
     + (armedDeleteOrderId === o.id
       ? '<div class="order-delete-confirm"><b>Excluir este pedido?</b><br>'
-        + 'Pedido <b>'+esc(o.number)+'</b> da empresa <b>'+esc(c.empresa || c.nome)+'</b>, total de <b>'+money(o.total)+'</b> (status: '+esc(STATUS_LABELS[o.status]||o.status)+'). '
+        + 'Pedido <b>'+esc(o.number)+'</b> da empresa <b>'+esc(empresaNome)+'</b>'+(seller ? ' (enviado pelo <b>'+esc(seller.vendedor)+'</b>)' : '')+', total de <b>'+money(o.total)+'</b> (status: '+esc(STATUS_LABELS[o.status]||o.status)+'). '
         + 'Ele some da lista do painel e do histórico da empresa. Não dá para desfazer.'
         + '<span class="auth-row"><button type="button" class="btn btn-danger-solid" data-confirm-delete-order="'+esc(o.id)+'">Confirmar exclusão</button>'
         + '<button type="button" class="btn btn-ghost" data-cancel-delete-order="1">Cancelar</button></span></div>'
@@ -5629,12 +5740,11 @@ function orderCardHtml(o){
 function renderAdminOrders(){
   var box = $("adminOrderList");
   var notice = $("orderFilterNotice");
-  ["ordersTabCount", "ordersHeadCount"].forEach(function(id){
-    var el = $(id); if(el) el.textContent = orders.length;
-  });
-  var base = orders;
+  updateOrderCounters();
+  /* Só os pedidos dos clientes da loja; os dos vendedores têm aba própria. */
+  var base = storeOrders();
   if(orderCustomerFilter){
-    base = orders.filter(function(o){
+    base = base.filter(function(o){
       return (o.customerId && o.customerId === orderCustomerFilter.id)
         || (o.customer && String(o.customer.email || "").trim().toLowerCase() === orderCustomerFilter.email);
     });
@@ -5664,14 +5774,106 @@ function renderAdminOrders(){
         + (term ? " na busca" : "") + ", do mais recente para o mais antigo.";
   }
   if(!visible.length){
+    var qtdVendedores = sellerOrders().length;
     box.innerHTML = orderCustomerFilter && !base.length
       ? '<div class="empty"><b>Esta empresa ainda não fez pedidos</b>Quando ' + esc(orderCustomerFilter.nome || "esta empresa") + ' finalizar um pedido, ele aparece aqui em Pedidos recebidos.</div>'
-      : !orders.length
-        ? '<div class="empty"><b>Nenhum pedido recebido ainda</b>Quando uma empresa finalizar um pedido, ele aparece aqui na hora — e também chega pelo WhatsApp da loja.</div>'
+      : !base.length
+        ? '<div class="empty"><b>Nenhum pedido recebido ainda</b>Quando uma empresa finalizar um pedido pela loja, ele aparece aqui na hora — e também chega pelo WhatsApp da loja.'
+          + (qtdVendedores ? '<br>Os pedidos dos vendedores ficam na aba <b>Pedidos dos vendedores</b> (' + qtdVendedores + (qtdVendedores === 1 ? ' pedido' : ' pedidos') + ').' : '')
+          + '</div>'
         : '<div class="empty"><b>Nenhum pedido neste filtro</b>Nenhum pedido recebido bate com o status ou a busca escolhida. Toque em “Todos” ou apague a busca para ver os ' + base.length + ' pedidos.</div>';
     return;
   }
   if(orderStatusFilter !== "todos"){
+    box.innerHTML = visible.map(orderCardHtml).join("");
+    return;
+  }
+  /* Todos: agrupado por status — novo, confirmado, entregue, cancelado */
+  box.innerHTML = Object.keys(STATUS_LABELS).map(function(st){
+    var group = visible.filter(function(o){ return o.status === st; });
+    if(!group.length) return "";
+    return '<h4 class="order-group-head status-' + st + '"><span class="badge badge-' + st + '">'
+      + esc(STATUS_LABELS[st]) + '</span> ' + group.length
+      + (group.length === 1 ? " pedido" : " pedidos") + '</h4>'
+      + group.map(orderCardHtml).join("");
+  }).join("");
+}
+function renderSellerFilters(base){
+  var box = $("sellerFilters");
+  if(!box) return;
+  var opts = [["todos", "Todos os vendedores", base.length]];
+  ["1", "2", "3"].forEach(function(n){
+    opts.push([n, "Vendedor " + n, base.filter(function(o){
+      var info = sellerOrderInfo(o); return info && info.numero === n;
+    }).length]);
+  });
+  var outros = base.filter(function(o){
+    var info = sellerOrderInfo(o);
+    return info && ["1", "2", "3"].indexOf(info.numero) === -1;
+  }).length;
+  if(outros) opts.push(["outro", "Outro vendedor", outros]);
+  box.innerHTML = opts.map(function(opt){
+    var active = sellerFilter === opt[0];
+    return '<button type="button" class="status-chip ' + (opt[0] === "todos" ? "status-chip-todos" : "status-chip-novo")
+      + (active ? " active" : "") + '" data-seller-filter="' + opt[0]
+      + '" aria-pressed="' + (active ? "true" : "false") + '">'
+      + esc(opt[1]) + '<span class="status-chip-count">' + opt[2] + '</span></button>';
+  }).join("");
+}
+function renderSellerOrderStatusFilters(base){
+  var box = $("sellerOrderStatusFilters");
+  if(!box) return;
+  var counts = { todos: base.length };
+  Object.keys(STATUS_LABELS).forEach(function(st){ counts[st] = 0; });
+  base.forEach(function(o){ if(counts[o.status] != null) counts[o.status]++; });
+  var opts = [["todos", "Todos"]].concat(Object.keys(STATUS_LABELS).map(function(st){
+    return [st, STATUS_LABELS[st]];
+  }));
+  box.innerHTML = opts.map(function(opt){
+    var active = sellerOrderStatusFilter === opt[0];
+    return '<button type="button" class="status-chip status-chip-' + opt[0] + (active ? " active" : "")
+      + '" data-seller-status-filter="' + opt[0] + '" aria-pressed="' + (active ? "true" : "false") + '">'
+      + esc(opt[1]) + '<span class="status-chip-count">' + counts[opt[0]] + '</span></button>';
+  }).join("");
+}
+function renderAdminSellerOrders(){
+  var box = $("adminSellerOrderList");
+  if(!box) return;
+  updateOrderCounters();
+  var base = sellerOrders();
+  renderSellerFilters(base);
+  renderSellerOrderStatusFilters(base);
+  var term = normalize(sellerOrderSearchTerm).trim();
+  var termDigits = onlyDigits(sellerOrderSearchTerm);
+  var visible = base.filter(function(o){
+    var info = sellerOrderInfo(o);
+    var sellerOk = sellerFilter === "todos"
+      || (sellerFilter === "outro"
+          ? ["1", "2", "3"].indexOf(info ? info.numero : "") === -1
+          : !!info && info.numero === sellerFilter);
+    return sellerOk
+      && (sellerOrderStatusFilter === "todos" || o.status === sellerOrderStatusFilter)
+      && orderMatchesSearch(o, term, termDigits);
+  });
+  var countLine = $("sellerOrdersCountLine");
+  if(countLine){
+    var statusLabel = sellerOrderStatusFilter === "todos" ? "" : " com status " + STATUS_LABELS[sellerOrderStatusFilter];
+    var sellerLabel = sellerFilter === "todos" ? ""
+      : sellerFilter === "outro" ? " de outro vendedor" : " do Vendedor " + sellerFilter;
+    countLine.textContent = !base.length
+      ? "Nenhum pedido de vendedor ainda."
+      : "Mostrando " + visible.length + " de " + base.length
+        + (base.length === 1 ? " pedido de vendedor" : " pedidos dos vendedores")
+        + sellerLabel + statusLabel + (term ? " na busca" : "")
+        + ", do mais recente para o mais antigo.";
+  }
+  if(!visible.length){
+    box.innerHTML = !base.length
+      ? '<div class="empty"><b>Nenhum pedido de vendedor ainda</b>Quando o Vendedor 1, o Vendedor 2 ou o Vendedor 3 enviar um pedido pelo link dele, o pedido aparece aqui nesta aba <b>Pedidos dos vendedores</b> — com o nome do vendedor, o cliente, os produtos e o total.</div>'
+      : '<div class="empty"><b>Nenhum pedido neste filtro</b>Nenhum pedido de vendedor bate com o vendedor, o status ou a busca escolhida. Toque em “Todos os vendedores” e “Todos” ou apague a busca para ver os ' + base.length + ' pedidos.</div>';
+    return;
+  }
+  if(sellerOrderStatusFilter !== "todos"){
     box.innerHTML = visible.map(orderCardHtml).join("");
     return;
   }
@@ -5865,11 +6067,11 @@ document.addEventListener("change", function(ev){
       sb.from("pedidos").update({ status: wantedStatus }).eq("id", id).then(function(res){
         if(res.error) throw res.error;
         orders.forEach(function(o){ if(o.id === id) o.status = wantedStatus; });
-        renderAdminOrders(); renderAdminStats();
+        renderAdminOrders(); renderAdminSellerOrders(); renderAdminStats();
         toast("Status do pedido atualizado");
       }).catch(function(error){
         toast(serverErrorMessage(error, "Não foi possível atualizar o status. Tente de novo."));
-        renderAdminOrders();
+        renderAdminOrders(); renderAdminSellerOrders();
       });
     }
   }
@@ -6064,6 +6266,35 @@ $("refreshCustomersBtn").addEventListener("click", function(){
       : customers.length + " empresas cadastradas na loja");
   });
 });
+$("sellerOrderSearch").addEventListener("input", function(){
+  sellerOrderSearchTerm = this.value;
+  renderAdminSellerOrders();
+});
+$("sellerFilters").addEventListener("click", function(ev){
+  var chip = ev.target.closest ? ev.target.closest("[data-seller-filter]") : null;
+  if(!chip) return;
+  sellerFilter = chip.getAttribute("data-seller-filter");
+  renderAdminSellerOrders();
+});
+$("sellerOrderStatusFilters").addEventListener("click", function(ev){
+  var chip = ev.target.closest ? ev.target.closest("[data-seller-status-filter]") : null;
+  if(!chip) return;
+  sellerOrderStatusFilter = chip.getAttribute("data-seller-status-filter");
+  renderAdminSellerOrders();
+});
+$("refreshSellerOrdersBtn").addEventListener("click", function(){
+  var btn = this;
+  btn.disabled = true;
+  btn.textContent = "Atualizando…";
+  loadAdminData().then(function(ok){
+    btn.disabled = false;
+    btn.textContent = "Atualizar pedidos";
+    if(ok){
+      var n = sellerOrders().length;
+      toast(n === 1 ? "1 pedido de vendedor no painel" : n + " pedidos dos vendedores no painel");
+    }
+  });
+});
 $("orderFilterNotice").addEventListener("click", function(ev){
   var clearBtn = ev.target.closest ? ev.target.closest("[data-clear-order-filter]") : null;
   if(clearBtn){
@@ -6071,17 +6302,17 @@ $("orderFilterNotice").addEventListener("click", function(ev){
     renderAdminOrders();
   }
 });
-$("adminOrderList").addEventListener("click", function(ev){
+function handleOrderListClick(ev){
   var delBtn = ev.target.closest ? ev.target.closest("[data-delete-order]") : null;
   if(delBtn){
     armedDeleteOrderId = delBtn.getAttribute("data-delete-order");
-    renderAdminOrders();
+    renderAdminOrders(); renderAdminSellerOrders();
     return;
   }
   var cancelBtn = ev.target.closest ? ev.target.closest("[data-cancel-delete-order]") : null;
   if(cancelBtn){
     armedDeleteOrderId = null;
-    renderAdminOrders();
+    renderAdminOrders(); renderAdminSellerOrders();
     return;
   }
   var confirmBtn = ev.target.closest ? ev.target.closest("[data-confirm-delete-order]") : null;
@@ -6097,15 +6328,17 @@ $("adminOrderList").addEventListener("click", function(ev){
       orders = orders.filter(function(o){ return o.id !== id; });
       myOrders = myOrders.filter(function(o){ return o.id !== id; });
       armedDeleteOrderId = null;
-      renderAdminOrders();
+      renderAdminOrders(); renderAdminSellerOrders();
       renderAdminStats();
       toast(order ? ("Pedido " + order.number + " excluído") : "Pedido excluído");
     }).catch(function(error){
       toast(serverErrorMessage(error, "Não foi possível excluir o pedido. Tente de novo."));
-      renderAdminOrders();
+      renderAdminOrders(); renderAdminSellerOrders();
     });
   }
-});
+}
+$("adminOrderList").addEventListener("click", handleOrderListClick);
+$("adminSellerOrderList").addEventListener("click", handleOrderListClick);
 $("customerEditForm").addEventListener("submit", handleCustomerEdit);
 $("customerEditCancelBtn").addEventListener("click", function(){
   editingCustomerId = null;
@@ -6251,6 +6484,9 @@ $("logoutBtn").addEventListener("click", function(){
     customerSort = "recentes";
     orderSearchTerm = "";
     orderStatusFilter = "todos";
+    sellerOrderSearchTerm = "";
+    sellerOrderStatusFilter = "todos";
+    sellerFilter = "todos";
     stockSearchTerm = "";
     adminProductSearchTerm = "";
     adminCategoryFilter = "Todos";
@@ -6263,6 +6499,7 @@ $("logoutBtn").addEventListener("click", function(){
     if($("customerSearch")) $("customerSearch").value = "";
     if($("customerSort")) $("customerSort").value = "recentes";
     if($("orderSearch")) $("orderSearch").value = "";
+    if($("sellerOrderSearch")) $("sellerOrderSearch").value = "";
     updateCustomerCounters();
     switchAdminTab("pedidos");
     renderAdmin();
@@ -6285,11 +6522,13 @@ function switchAdminTab(tab){
   $("tab-produtos").hidden = tab !== "produtos";
   $("tab-estoque").hidden = tab !== "estoque";
   $("tab-pedidos").hidden = tab !== "pedidos";
+  $("tab-vendedores").hidden = tab !== "vendedores";
   $("tab-clientes").hidden = tab !== "clientes";
   $("tab-pagamentos").hidden = tab !== "pagamentos";
   $("tab-senha").hidden = tab !== "senha";
   if(tab === "estoque") renderAdminStock();
   if(tab === "pedidos") renderAdminOrders();
+  if(tab === "vendedores") renderAdminSellerOrders();
   if(tab === "clientes") renderAdminCustomers();
   loadAdminData();
 }
