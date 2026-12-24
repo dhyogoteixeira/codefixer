@@ -13,7 +13,7 @@
 <label>Observação</label><textarea id="obs" rows="2" placeholder="Alguma observação do pedido"></textarea></section>
 <section class="card"><h2>2. Produtos</h2><input id="busca" placeholder="Buscar produto..."><p class="cats" id="cats"></p><div class="grid" id="lista">Carregando produtos...</div></section>
 <section class="card"><h2>3. Resumo</h2><div id="resumo">Nenhum produto escolhido.</div><p class="total" id="total">Total: R$ 0,00</p><p class="note">Ao enviar, o pedido abre no WhatsApp do administrador já preenchido. É só apertar enviar.</p><button class="send" onclick="enviar()">ENVIAR PEDIDO AO ADMINISTRADOR</button></section>
-</main><script>
+</main><div style="position:fixed;left:0;right:0;bottom:0;background:#071b3a;padding:12px;z-index:99"><button class="send" style="margin:0" onclick="enviar()">ENVIAR PEDIDO AO ADMINISTRADOR</button></div><div style="height:90px"></div><script>
 const URLDB='https://kgpkcarvtwbjexbxdycp.supabase.co/rest/v1/produtos?select=id,nome,preco,categoria,foto_url&ativo=eq.true&order=nome.asc&limit=500';
 const KEY='sb_publishable_exy7y-0KcSAXUMfCRu1M4w_tXsQodp1';let produtos=[],cat='Todos',cart={};
 const brl=v=>v.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
