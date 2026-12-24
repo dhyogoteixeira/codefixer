@@ -2272,6 +2272,93 @@ html.pwa-installed .admin-install-banner{display:none!important}
 #adminView .top-products .tp-name{flex:1;min-width:0;font-weight:800;color:#0b3a5e;overflow-wrap:anywhere}
 #adminView .top-products .tp-qty{flex:none;text-align:right;font-weight:900;color:var(--orange-dark);white-space:nowrap}
 #adminView .top-products .tp-qty small{display:block;color:#47617a;font-weight:700}
+
+/* ============================================================
+   Administrador organizado por assunto (ajuste final):
+   1) Resumo da loja: 5 cartões grandes e coloridos, tocáveis
+      (clientes novos · vendedores novos · vendido hoje ·
+       empresas · produtos), sem linha repetida embaixo.
+   2) Menu agrupado com títulos grandes:
+      VENDAS · LOJA · CONFIGURAÇÕES · Sair separado no fim.
+   3) Botões grandes, contador visível, aba ativa laranja.
+   Só o painel muda: loja do cliente e preços ficam iguais.
+   ============================================================ */
+#adminView .admin-summary-head h3{font-size:1.32rem}
+#adminView .admin-summary .stats{grid-template-columns:repeat(2,1fr);gap:11px;margin-bottom:0}
+#adminView .admin-summary .stat{min-height:122px;padding:17px 17px 15px;border-radius:18px}
+#adminView .admin-summary .stat small{font-size:.82rem;min-height:2.2em}
+#adminView .admin-summary .stat b{font-size:clamp(2.1rem,8vw,2.7rem)}
+#adminView .admin-summary .stat .stat-hint{font-size:.86rem;margin-top:6px}
+#adminView .admin-summary .stat.stat-sellers{
+  background:linear-gradient(150deg,#1c7fc4 0%,#0b3a5e 55%,#07263f 100%);
+  box-shadow:0 14px 30px rgba(7,38,63,.38);
+}
+#adminView .admin-summary .stat.stat-money{
+  grid-column:1/-1;min-height:112px;
+  background:linear-gradient(130deg,#22b45e 0%,#128c43 52%,#0a5c2c 100%);
+  box-shadow:0 14px 30px rgba(18,140,67,.38);
+}
+#adminView .admin-summary .stat.stat-money small{min-height:0}
+#adminView .admin-summary .stat.stat-money b{
+  font-size:clamp(1.9rem,8vw,2.6rem);white-space:nowrap;
+}
+#adminView .admin-summary .stat.stat-products{
+  background:linear-gradient(150deg,#ff7a26 0%,var(--orange) 52%,var(--orange-dark) 100%);
+  box-shadow:0 14px 30px rgba(242,98,15,.38);
+}
+
+/* Títulos dos grupos bem grandes e botões folgados */
+#adminView .tabs{padding:18px 16px}
+#adminView .tabs-group + .tabs-group{margin-top:20px}
+#adminView .tabs-group-title{
+  margin:0 2px 11px;color:#fff;font-size:1.08rem;letter-spacing:.1em;gap:11px;
+}
+#adminView .tabs-group-title::before{
+  content:"";width:12px;height:12px;flex:none;border-radius:3px;
+  background:var(--orange);transform:rotate(45deg);
+  box-shadow:0 4px 10px rgba(242,98,15,.55);
+}
+#adminView .tabs-group-title::after{
+  height:2.5px;background:linear-gradient(90deg,var(--orange),rgba(255,255,255,.14));
+}
+#adminView .tabs-group-btns{gap:10px}
+#adminView .tabs .tab-btn{
+  min-height:86px;padding:14px 8px;font-size:.94rem;border-radius:16px;gap:7px;
+}
+#adminView .tabs .tab-btn svg{width:27px;height:27px}
+#adminView .tabs .tab-btn.active{border:3px solid #fff}
+#adminView .tabs .tab-btn .tab-count{min-width:27px;height:27px;font-size:.84rem}
+#adminView .tabs .tab-btn-wide{grid-column:1/-1}
+#adminView .tabs-sair{margin-top:20px;padding-top:16px}
+#adminView .tabs .tab-sair{min-height:60px;font-size:1rem}
+
+@media (max-width:430px){
+  #adminView .admin-summary .stat{min-height:114px;padding:15px 14px 13px}
+  #adminView .admin-summary .stat b{font-size:2rem}
+  #adminView .admin-summary .stat.stat-money b{font-size:1.85rem}
+  #adminView .tabs{padding:16px 12px}
+  #adminView .tabs .tab-btn{font-size:.88rem;padding:13px 5px}
+  #adminView .tabs-group-title{font-size:1rem}
+}
+@media (min-width:760px){
+  #adminView .admin-summary .stats{grid-template-columns:repeat(3,1fr);gap:12px}
+  #adminView .admin-summary .stat.stat-money{grid-column:auto}
+  #adminView .admin-summary .stat small{min-height:2.2em}
+  #adminView .admin-summary .stat.stat-money small{min-height:2.2em}
+}
+@media (min-width:1024px){
+  #adminView .admin-summary .stats{grid-template-columns:repeat(5,1fr);gap:13px}
+  #adminView .admin-summary .stat{min-height:134px}
+  #adminView .tabs{padding:20px 18px}
+  #adminView .tabs-group-btns{grid-template-columns:1fr;gap:10px}
+  #adminView .tabs .tab-btn{
+    flex-direction:row;justify-content:flex-start;text-align:left;gap:13px;
+    min-height:64px;padding:14px 17px;font-size:1.02rem;
+  }
+  #adminView .tabs .tab-btn .tab-count{position:static;margin-left:auto}
+  #adminView .tabs .tab-btn-wide{grid-column:auto}
+  #adminView .tabs .tab-sair{justify-content:flex-start;min-height:60px}
+}
 </style>
 </head>
 <body>
@@ -2482,33 +2569,25 @@ html.pwa-installed .admin-install-banner{display:none!important}
       <div class="stats">
         <button type="button" class="stat stat-alert" data-stat-tab="pedidos" data-stat-order-status="novo" aria-label="Abrir pedidos de clientes novos">
           <small>Pedidos de clientes novos</small><b id="statNewOrders">0</b>
-          <span class="stat-hint">Ver pedidos de clientes novos →</span>
+          <span class="stat-hint">Ver pedidos de clientes →</span>
+        </button>
+        <button type="button" class="stat stat-sellers" data-stat-tab="vendedores" data-stat-seller-status="novo" aria-label="Abrir pedidos dos vendedores novos">
+          <small>Pedidos dos vendedores novos</small><b id="statNewSellerOrders">0</b>
+          <span class="stat-hint">Ver pedidos dos vendedores →</span>
+        </button>
+        <button type="button" class="stat stat-money" data-stat-tab="relatorio" aria-label="Abrir relatório de vendas">
+          <small>Total vendido hoje</small><b id="statTodayRevenue">R$ 0,00</b>
+          <span class="stat-hint">Ver relatório de vendas →</span>
         </button>
         <button type="button" class="stat stat-info" id="statCustomersBtn" data-stat-tab="clientes" aria-label="Abrir empresas cadastradas">
           <small>Empresas cadastradas</small><b id="statCustomers">0</b>
           <span class="stat-hint">Abrir empresas →</span>
         </button>
-        <button type="button" class="stat stat-info" data-stat-tab="produtos" aria-label="Abrir produtos">
-          <small>Produtos</small><b id="statProducts">0</b>
+        <button type="button" class="stat stat-products" data-stat-tab="produtos" aria-label="Abrir produtos cadastrados">
+          <small>Produtos cadastrados</small><b id="statProducts">0</b>
           <span class="stat-hint">Abrir produtos →</span>
         </button>
-        <button type="button" class="stat stat-alert" data-stat-tab="estoque" data-stat-stock-alerts="1" aria-label="Abrir estoque baixo ou zerado">
-          <small>Estoque baixo/zerado</small><b id="statStockAlert">0</b>
-          <span class="stat-hint">Ver estoque →</span>
-        </button>
       </div>
-      <button type="button" class="admin-total-line" data-stat-tab="pedidos" aria-label="Abrir pedidos para ver o total">
-        <span>Total dos pedidos</span><b id="statRevenue">R$ 0,00</b>
-        <span class="atl-hint">Ver pedidos →</span>
-      </button>
-      <button type="button" class="admin-total-line" data-stat-tab="pedidos" aria-label="Abrir pedidos de clientes">
-        <span>Pedidos de clientes</span><b id="clientOrdersSummaryCount">0</b>
-        <span class="atl-hint">Ver pedidos de clientes →</span>
-      </button>
-      <button type="button" class="admin-total-line admin-sellers-line" data-stat-tab="vendedores" aria-label="Abrir pedidos dos vendedores">
-        <span>Pedidos dos vendedores</span><b id="sellerOrdersSummaryCount">0</b>
-        <span class="atl-hint" id="sellerOrdersSummaryHint">Ver pedidos dos vendedores →</span>
-      </button>
     </div>
 
     <nav class="tabs" aria-label="Menu do painel do administrador">
@@ -2519,7 +2598,6 @@ html.pwa-installed .admin-install-banner{display:none!important}
           <button type="button" class="tab-btn" data-tab="vendedores" id="sellerOrdersTabBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M3 20c0-3.3 2.7-5 6-5s6 1.7 6 5"/><path d="m16 11 2 2 4-4"/></svg><span>Pedidos dos vendedores</span><span class="tab-new-count" id="sellerOrdersTabNewCount" hidden></span><span class="tab-count" id="sellerOrdersTabCount">0</span></button>
           <button type="button" class="tab-btn" data-tab="comissoes" id="commissionsTabBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 5 5 19"/><circle cx="7.5" cy="7.5" r="2.5"/><circle cx="16.5" cy="16.5" r="2.5"/></svg><span>Comissões</span></button>
           <button type="button" class="tab-btn" data-tab="relatorio" id="reportTabBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10"/><path d="M10 20V4"/><path d="M16 20v-7"/><path d="M22 20H2"/></svg><span>Relatório de vendas</span></button>
-          <button type="button" class="tab-btn" data-tab="clientes" id="customersTabBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16"/><path d="M16 9h3a1 1 0 0 1 1 1v11"/><path d="M2 21h20"/><path d="M8 7h2m-2 4h2m-2 4h2"/></svg><span>Empresas cadastradas</span><span class="tab-count" id="customersTabCount">0</span></button>
         </div>
       </div>
       <div class="tabs-group" role="group" aria-label="Loja">
@@ -2527,6 +2605,7 @@ html.pwa-installed .admin-install-banner{display:none!important}
         <div class="tabs-group-btns">
           <button type="button" class="tab-btn" data-tab="produtos" id="productsTabBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 8 12 3 3 8v8l9 5 9-5V8Z"/><path d="m3 8 9 5 9-5"/><path d="M12 13v8"/></svg><span>Produtos</span><span class="tab-count" id="productsTabCount">0</span></button>
           <button type="button" class="tab-btn" data-tab="estoque" id="stockTabBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18"/><path d="M5 21V9l7-5 7 5v12"/><path d="M9 21v-6h6v6"/><path d="M9 10h.01M15 10h.01"/></svg><span>Estoque</span><span class="tab-count" id="stockTabCount">0</span></button>
+          <button type="button" class="tab-btn tab-btn-wide" data-tab="clientes" id="customersTabBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16"/><path d="M16 9h3a1 1 0 0 1 1 1v11"/><path d="M2 21h20"/><path d="M8 7h2m-2 4h2m-2 4h2"/></svg><span>Empresas cadastradas</span><span class="tab-count" id="customersTabCount">0</span></button>
         </div>
       </div>
       <div class="tabs-group" role="group" aria-label="Configurações">
@@ -5609,18 +5688,16 @@ function renderAdmin(){
 }
 function renderAdminStats(){
   $("statNewOrders").textContent = storeOrders().filter(function(o){ return o.status === "novo"; }).length;
+  $("statNewSellerOrders").textContent = sellerOrders().filter(function(o){ return o.status === "novo"; }).length;
   $("statProducts").textContent = adminProducts.length;
   ["productsTabCount", "productsHeadCount"].forEach(function(id){
     var el = $(id); if(el) el.textContent = adminProducts.length;
   });
-  $("statStockAlert").textContent = adminProducts.filter(function(p){
-    return stockOf(p) <= STOCK_LOW_LIMIT;
-  }).length;
   updateOrderCounters();
   updateCustomerCounters();
-  var revenue = orders.filter(function(o){ return o.status !== "cancelado"; })
-    .reduce(function(s,o){ return s + (o.total || 0); }, 0);
-  $("statRevenue").textContent = money(revenue);
+  /* Total vendido hoje: clientes + vendedores, sem cancelados
+     (mesma conta do cartão "Vendido hoje" do relatório) */
+  $("statTodayRevenue").textContent = money(sumOrders(salesOrders("hoje")));
 }
 function renderAdminProducts(){
   renderAdminCategoryFilter();
@@ -6175,19 +6252,12 @@ function renderSalesReport(){
 function updateOrderCounters(){
   var loja = storeOrders().length;
   var vendedores = sellerOrders();
-  ["ordersTabCount", "ordersHeadCount", "clientOrdersSummaryCount"].forEach(function(id){
+  ["ordersTabCount", "ordersHeadCount"].forEach(function(id){
     var el = $(id); if(el) el.textContent = loja;
   });
-  ["sellerOrdersTabCount", "sellerOrdersHeadCount", "sellerOrdersSummaryCount"].forEach(function(id){
+  ["sellerOrdersTabCount", "sellerOrdersHeadCount"].forEach(function(id){
     var el = $(id); if(el) el.textContent = vendedores.length;
   });
-  var hint = $("sellerOrdersSummaryHint");
-  if(hint){
-    var novos = vendedores.filter(function(o){ return o.status === "novo"; }).length;
-    hint.textContent = novos
-      ? novos + (novos === 1 ? " pedido novo — ver agora →" : " pedidos novos — ver agora →")
-      : "Ver pedidos dos vendedores →";
-  }
 }
 function orderMatchesSearch(o, term, termDigits){
   if(!term) return true;
@@ -7275,10 +7345,8 @@ for(var sbI=0; sbI<statBtns.length; sbI++){
     var alvo = this.getAttribute("data-stat-tab");
     var status = this.getAttribute("data-stat-order-status");
     if(status){ orderStatusFilter = status; orderCustomerFilter = null; }
-    if(this.getAttribute("data-stat-stock-alerts")){
-      stockStatusFilter = "todos"; stockSort = "alertas";
-      if($("stockSort")) $("stockSort").value = "alertas";
-    }
+    var sellerStatus = this.getAttribute("data-stat-seller-status");
+    if(sellerStatus){ sellerOrderStatusFilter = sellerStatus; sellerFilter = "todos"; }
     switchAdminTab(alvo);
     var secao = $("tab-" + alvo);
     if(secao) secao.scrollIntoView({ behavior:"smooth", block:"start" });
