@@ -3814,6 +3814,144 @@ body:has(#storeView[hidden]) .freight-banner{display:none}
 @media (prefers-reduced-motion:reduce){
   .freight-banner::after,.freight-promo-pill,.freight-promo-pill::before{animation:none}
 }
+
+/* ============================================================
+   Departamentos compactos e com cor (2026-12-25)
+   Pedido do Diogo: os cartões estavam muito brancos e muito
+   grandes, com espaço vazio. Agora são menores e preenchidos:
+   fundo azulado em degradê com brilho laranja no canto, ícone
+   navy sólido, contagem em etiqueta e seta em círculo laranja;
+   o departamento escolhido vira cartão navy. No celular são
+   3 por linha (antes 2 altos), com "Todos" em faixa larga.
+   Só esta seção muda — faixa de frete e o resto ficam iguais.
+   ============================================================ */
+#storeView .dept-section{margin-top:26px}
+#storeView .dept-head{margin-bottom:14px}
+#storeView .dept-head h2{font-size:clamp(1.34rem,2.2vw,1.72rem)}
+#storeView .dept-sub{font-size:.92rem}
+#storeView .dept-grid{
+  grid-template-columns:repeat(4,minmax(0,1fr));gap:11px;
+}
+#storeView .dept-card{
+  display:grid;grid-template-columns:minmax(0,1fr) auto;
+  grid-template-areas:"ic go" "name name" "count count";
+  align-content:start;column-gap:10px;
+  min-height:0;padding:12px 13px 13px;border-radius:16px;
+  background:
+    radial-gradient(130px 84px at 100% 0%,rgba(242,98,15,.16),rgba(242,98,15,0) 72%),
+    linear-gradient(145deg,#f0f6fc 0%,#dfeaf5 100%);
+  border:1px solid #c7daec;
+  box-shadow:0 6px 16px rgba(18,58,92,.08);
+  transition:border-color .16s ease,box-shadow .16s ease,transform .16s ease;
+}
+#storeView .dept-card:hover{
+  border-color:#a9c6de;box-shadow:0 12px 24px rgba(18,58,92,.14);transform:translateY(-2px);
+}
+#storeView .dept-card:focus-visible{
+  outline:3px solid rgba(242,98,15,.55);outline-offset:2px;
+}
+/* "Todos" ocupa duas colunas, deitado, preenchendo a fileira */
+#storeView .dept-card:first-child{
+  grid-column:span 2;
+  grid-template-columns:auto minmax(0,1fr) auto;
+  grid-template-areas:"ic name go" "ic count go";
+  align-items:center;column-gap:13px;
+}
+#storeView .dept-card:first-child .dept-name{margin-top:0;align-self:end}
+#storeView .dept-card:first-child .dept-count{margin-top:4px;align-self:start}
+#storeView .dept-ic{
+  grid-area:ic;justify-self:start;
+  width:38px;height:38px;border-radius:12px;margin:0;
+  background:linear-gradient(145deg,#17537e,#0b2b47);color:#ffb27a;
+  box-shadow:0 6px 14px rgba(11,43,71,.28);
+}
+#storeView .dept-ic svg{width:21px;height:21px}
+#storeView .dept-name{
+  grid-area:name;margin-top:9px;
+  color:#123a5c;font-weight:700;font-size:1rem;line-height:1.18;
+}
+#storeView .dept-count{
+  grid-area:count;justify-self:start;margin-top:6px;
+  padding:2px 8px;border-radius:999px;
+  background:rgba(255,255,255,.72);border:1px solid #cfdfef;
+  color:#55708c;font-weight:600;font-size:.8rem;line-height:1.35;white-space:nowrap;
+}
+#storeView .dept-count b{color:#d94f04;font-weight:800}
+/* "Ver produtos" vira só a seta em círculo laranja (o texto
+   continua no botão para leitores de tela) */
+#storeView .dept-go{
+  grid-area:go;justify-self:end;align-self:start;
+  display:grid;place-items:center;
+  width:28px;height:28px;margin:0;padding:0;border-radius:50%;
+  background:linear-gradient(145deg,#ff7a26,#f2620f);color:#fff;
+  font-size:0;line-height:0;
+  box-shadow:0 5px 12px rgba(242,98,15,.38);
+}
+#storeView .dept-go svg{width:15px;height:15px}
+/* Departamento escolhido: cartão navy, sem branco */
+#storeView .dept-card.active{
+  background:
+    radial-gradient(150px 96px at 100% 0%,rgba(242,98,15,.38),rgba(242,98,15,0) 72%),
+    linear-gradient(125deg,#0b2b47 0%,#17537e 100%);
+  border-color:#0b2b47;
+  box-shadow:0 12px 26px rgba(11,43,71,.30);
+}
+#storeView .dept-card.active .dept-ic{
+  background:linear-gradient(145deg,#ff7a26,#d94f04);color:#fff;
+  box-shadow:0 6px 14px rgba(242,98,15,.45);
+}
+#storeView .dept-card.active .dept-name{color:#fff}
+#storeView .dept-card.active .dept-count{
+  background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.24);color:#d7e6f3;
+}
+#storeView .dept-card.active .dept-count b{color:#ffa25e}
+#storeView .dept-card.active .dept-go{
+  background:rgba(255,255,255,.16);color:#fff;
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.35);
+}
+/* Tela larga: os 7 departamentos numa fileira só, compactos */
+@media (min-width:1100px){
+  #storeView .dept-grid{grid-template-columns:repeat(7,minmax(0,1fr));gap:10px}
+  #storeView .dept-card:first-child{
+    grid-column:span 1;
+    grid-template-columns:minmax(0,1fr) auto;
+    grid-template-areas:"ic go" "name name" "count count";
+    align-items:normal;column-gap:10px;
+  }
+  #storeView .dept-card:first-child .dept-name{margin-top:9px;align-self:auto}
+  #storeView .dept-card:first-child .dept-count{margin-top:6px;align-self:auto}
+}
+/* Celular: 3 cartões por linha, baixos e preenchidos */
+@media (max-width:760px){
+  #storeView .dept-section{margin-top:20px;padding:2px 12px 0}
+  #storeView .dept-head{margin-bottom:11px}
+  #storeView .dept-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+  #storeView .dept-card{padding:11px 10px 12px;border-radius:15px}
+  #storeView .dept-card:first-child{grid-column:span 3;padding:12px 14px}
+  #storeView .dept-ic{width:36px;height:36px;border-radius:11px}
+  #storeView .dept-ic svg{width:20px;height:20px}
+  #storeView .dept-name{margin-top:8px;font-size:.88rem}
+  #storeView .dept-card:first-child .dept-name{margin-top:0;font-size:1rem}
+  #storeView .dept-count{margin-top:5px;padding:1px 7px;font-size:.76rem}
+  #storeView .dept-card:first-child .dept-count{margin-top:4px}
+  #storeView .dept-go{width:27px;height:27px}
+}
+@media (max-width:400px){
+  #storeView .dept-card{padding:10px 9px 11px}
+  #storeView .dept-ic{width:34px;height:34px}
+  #storeView .dept-name{font-size:.84rem;letter-spacing:-.01em}
+  #storeView .dept-count{font-size:.73rem;padding:1px 6px}
+}
+/* Celular bem estreito: volta para 2 por linha, sem apertar o nome */
+@media (max-width:350px){
+  #storeView .dept-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  #storeView .dept-card:first-child{grid-column:span 2}
+  #storeView .dept-name{font-size:.95rem}
+}
+@media (prefers-reduced-motion:reduce){
+  #storeView .dept-card{transition:none}
+  #storeView .dept-card:hover{transform:none}
+}
 </style>
 </head>
 <body>
