@@ -1,4 +1,4 @@
-const CACHE = 'peca-leve-v7';
+const CACHE = 'peca-leve-v8';
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(['loja.html','admin.html','manifest.webmanifest','icon-192.png','icon-512.png'])).then(() => self.skipWaiting()));
 });
