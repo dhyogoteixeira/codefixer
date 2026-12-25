@@ -32,7 +32,7 @@
 <title>Peça &amp; Leve Atacado — Distribuidora para empresas, comércios e MEI</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800;900&family=Barlow:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800;900&family=Barlow:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{
   --bg:#f3f4f6; --surface:#ffffff; --surface2:#eef0f3; --ink:#17202b; --muted:#5b6774;
@@ -3046,6 +3046,683 @@ footer{margin-top:30px;padding:44px 0 112px;border-top:3px solid var(--orange)}
   .card:hover,.dept-card:hover{transform:none}
 }
 
+/* ============================================================
+   Frente delicada e refinada (2026-12-25)
+   Claro e arejado: hero branco com a foto ao lado (sem bloco
+   escuro pesado), navy e laranja suavizados, fontes mais
+   leves, botões menores em pílula, sombras suaves e cartões
+   delicados. Só a frente da loja muda — departamentos sem
+   duplicar, horário só no rodapé, pagamento 7/14/30, preços,
+   carrinho, cadastro, idiomas, admin e vendedores intactos.
+   ============================================================ */
+body:has(#storeView:not([hidden])){background:#f7f9fb;color:#2b3a4a}
+
+/* Topo fino e claro */
+body:has(#storeView:not([hidden])) .utility-bar{
+  background:#fbfcfd;color:#71839a;border-bottom:1px solid #e9eff5;font-weight:500;
+}
+body:has(#storeView:not([hidden])) .utility-phone{color:#33506e;font-weight:600}
+body:has(#storeView:not([hidden])) .utility-bar .lang-switch{
+  background:#eef3f8;border:none;padding:2px;
+}
+body:has(#storeView:not([hidden])) .utility-bar .lang-switch button{color:#71839a;font-weight:600}
+body:has(#storeView:not([hidden])) .utility-bar .lang-switch button:hover{background:rgba(255,255,255,.7)}
+body:has(#storeView:not([hidden])) .utility-bar .lang-switch button.active{
+  background:#fff;color:#24425e;box-shadow:0 2px 8px rgba(36,66,94,.10);
+}
+
+/* Cabeçalho leve */
+body:has(#storeView:not([hidden])) header{
+  background:rgba(255,255,255,.94);border-bottom:1px solid #e9eff5;box-shadow:none;
+}
+body:has(#storeView:not([hidden])) .header-in{padding-top:10px;padding-bottom:10px;gap:18px}
+body:has(#storeView:not([hidden])) header .logo{gap:10px;min-height:42px}
+body:has(#storeView:not([hidden])) header .logo-badge{
+  width:42px;height:42px;border-radius:13px;border:1px solid #e9eff5;
+  box-shadow:0 3px 10px rgba(36,66,94,.08);
+}
+body:has(#storeView:not([hidden])) .logo-name{
+  font-size:1.06rem;font-weight:700;color:#24425e;letter-spacing:-.01em;
+}
+body:has(#storeView:not([hidden])) .logo-name em{color:#cf5f27}
+body:has(#storeView:not([hidden])) .logo-selo{
+  background:#fdf0e6;color:#b84f1a;font-weight:700;letter-spacing:.1em;
+  padding:3px 8px;border-radius:999px;vertical-align:2px;
+}
+body:has(#storeView:not([hidden])) .logo-sub{color:#8496ab;font-weight:500;font-size:.72rem}
+body:has(#storeView:not([hidden])) .header-actions{gap:8px}
+body:has(#storeView:not([hidden])) .header-actions .btn{
+  min-height:40px;padding:8px 16px;font-size:.88rem;font-weight:600;border-radius:999px;
+}
+body:has(#storeView:not([hidden])) #headerLoginBtn{
+  border:1px solid #dbe5ef;color:#33506e;background:#fff;font-weight:600;
+}
+body:has(#storeView:not([hidden])) #headerLoginBtn:hover{border-color:#aebfd2}
+body:has(#storeView:not([hidden])) #headerRegisterBtn{
+  background:#cf5f27;color:#fff;box-shadow:0 4px 14px rgba(207,95,39,.22);font-weight:600;
+}
+body:has(#storeView:not([hidden])) #headerRegisterBtn:hover{background:#ba521f}
+body:has(#storeView:not([hidden])) .install-btn-header{
+  background:#f2f6fa;color:#33506e;border:1px solid #e3ebf3;box-shadow:none;
+}
+body:has(#storeView:not([hidden])) .cart-btn{
+  background:#33506e;color:#fff;box-shadow:0 4px 14px rgba(51,80,110,.20);
+}
+body:has(#storeView:not([hidden])) .cart-btn:hover{background:#24425e}
+body:has(#storeView:not([hidden])) .cart-count{background:#cf5f27;border-color:#fff}
+body:has(#storeView:not([hidden])) .header-search{
+  background:#f6f9fc;border:1px solid #e3ebf3;border-radius:999px;
+}
+body:has(#storeView:not([hidden])) .header-search:focus-within{border-color:#cf5f27;background:#fff}
+body:has(#storeView:not([hidden])) .header-search button{
+  background:#33506e;border-radius:999px;margin:3px;padding:0 18px;
+  min-height:36px;font-weight:600;font-size:.88rem;
+}
+body:has(#storeView:not([hidden])) .header-search button:hover{background:#24425e}
+body:has(#storeView:not([hidden])) .header-search input{font-weight:500;color:#2b3a4a}
+
+/* Hero claro e elegante: texto sobre branco, foto ao lado */
+#storeView .hero{padding-top:22px}
+#storeView .hero-card{
+  display:grid;grid-template-columns:1.04fr .96fr;
+  background:linear-gradient(120deg,#ffffff 0%,#f4f8fb 100%);
+  border:1px solid #e6edf4;border-radius:28px;
+  box-shadow:0 14px 40px rgba(36,66,94,.08);color:#2b3a4a;
+}
+#storeView .hero-text{
+  padding:48px 18px 40px 48px;gap:16px;max-width:none;justify-content:center;
+}
+#storeView .hero-kicker{
+  color:#b84f1a;font-weight:700;font-size:.72rem;letter-spacing:.16em;gap:10px;
+}
+#storeView .hero-kicker::before{width:26px;height:2px;background:#e8a173}
+#storeView .hero h1{
+  color:#21364d;font-weight:600;letter-spacing:-.018em;line-height:1.1;
+  font-size:clamp(2.2rem,3.8vw,3.3rem);
+}
+#storeView .hero h1 .hl{color:#cf5f27}
+#storeView .hero p{color:#5d6f82;font-size:1.02rem;line-height:1.65;font-weight:400;max-width:47ch}
+#storeView .hero-ctas{gap:10px;margin-top:4px}
+#storeView .hero-ctas .btn{
+  min-height:44px;padding:11px 22px;font-size:.92rem;font-weight:600;border-radius:999px;
+}
+#storeView .hero-ctas .btn-orange{
+  background:#cf5f27;box-shadow:0 6px 18px rgba(207,95,39,.24);
+}
+#storeView .hero-ctas .btn-orange:hover{background:#ba521f}
+#storeView .hero-ctas .btn-wa{
+  background:#1e8f4e;box-shadow:0 6px 18px rgba(30,143,78,.22);
+}
+#storeView .hero-ctas .btn-wa:hover{background:#187a41}
+#storeView .hero-img{
+  position:relative;inset:auto;min-height:340px;height:auto;
+  margin:20px 20px 20px 6px;border-radius:22px;overflow:hidden;
+}
+#storeView .hero-img img{width:100%;height:100%;object-fit:cover;object-position:72% center}
+#storeView .hero-img::after{
+  background:linear-gradient(180deg,rgba(255,255,255,0) 62%,rgba(33,54,77,.14) 100%);
+}
+#storeView .hero-stats{gap:10px;margin-top:12px}
+#storeView .hero-stats>div{
+  background:#f2f6fa;border:none;border-radius:16px;padding:12px 17px;min-width:138px;
+  backdrop-filter:none;
+}
+#storeView .hero-stats>div:last-child{padding-right:17px;border-right:none}
+#storeView .hero-stats b{color:#24425e;font-weight:700;font-size:1.38rem}
+#storeView .hero-stats span{color:#71839a;font-weight:500;font-size:.8rem}
+#storeView .hero-trust{
+  grid-column:1/-1;background:#fbfcfd;backdrop-filter:none;
+  border-top:1px solid #e9eff5;padding:18px 48px;gap:14px 22px;
+}
+#storeView .trust-item{gap:11px;padding-right:16px}
+#storeView .trust-item+.trust-item{border-left:1px solid #e9eff5;padding-left:20px}
+#storeView .trust-ic{
+  width:36px;height:36px;border-radius:50%;background:#fdf0e6;color:#cf5f27;
+}
+#storeView .trust-ic svg{width:18px;height:18px}
+#storeView .trust-item b{color:#33506e;font-weight:600;font-size:.9rem;font-family:"Barlow",sans-serif}
+#storeView .trust-item small{color:#8496ab;font-size:.79rem;font-weight:500}
+
+/* Departamentos delicados */
+#storeView .dept-section{margin-top:34px}
+#storeView .dept-head{margin-bottom:18px}
+#storeView .hero-cats-label{color:#b84f1a;font-weight:700;font-size:.72rem;letter-spacing:.15em}
+#storeView .hero-cats-label::before{width:7px;height:7px;background:#e8a173}
+#storeView .dept-head h2{
+  color:#24425e;font-weight:600;font-size:clamp(1.4rem,2.4vw,1.8rem);letter-spacing:-.015em;
+}
+#storeView .dept-sub{color:#71839a;font-weight:400;font-size:.94rem;line-height:1.6}
+#storeView .dept-grid{gap:12px}
+#storeView .dept-card{
+  background:#fff;border:1px solid #e6edf4;border-radius:20px;
+  padding:18px 17px 15px;min-height:142px;
+  box-shadow:0 4px 16px rgba(36,66,94,.04);
+}
+#storeView .dept-card:hover{
+  border-color:#d3e0ec;box-shadow:0 10px 26px rgba(36,66,94,.08);transform:translateY(-2px);
+}
+#storeView .dept-card.active{border-color:#e8a173;box-shadow:0 10px 26px rgba(207,95,39,.12)}
+#storeView .dept-ic{
+  width:44px;height:44px;border-radius:14px;margin-bottom:12px;
+  background:#eef4fa;color:#33506e;
+}
+#storeView .dept-card.active .dept-ic{background:#fdf0e6;color:#cf5f27}
+#storeView .dept-ic svg{width:23px;height:23px}
+#storeView .dept-name{color:#2b3a4a;font-weight:600;font-size:1rem}
+#storeView .dept-count{color:#8496ab;font-weight:500;font-size:.83rem}
+#storeView .dept-count b{color:#cf5f27;font-weight:700}
+#storeView .dept-go{color:#71839a;font-weight:600;font-size:.83rem}
+#storeView .dept-card.active .dept-go{color:#b84f1a}
+
+/* Faixa do aplicativo discreta */
+#storeView .install-banner{
+  background:#fff;border:1px solid #e6edf4;border-radius:20px;
+  box-shadow:0 4px 16px rgba(36,66,94,.04);padding:14px 50px 14px 16px;
+}
+#storeView .install-banner-text b{color:#24425e;font-weight:600;font-size:.97rem}
+#storeView .install-banner-text small{color:#8496ab;font-weight:400}
+#storeView .install-banner .btn{
+  background:#cf5f27;border-radius:999px;padding:10px 18px;min-height:42px;
+  font-size:.9rem;font-weight:600;box-shadow:0 5px 15px rgba(207,95,39,.20);
+}
+#storeView .install-banner .btn:hover{background:#ba521f}
+
+/* Catálogo leve */
+#storeView .catalog{padding-top:32px}
+#storeView .catalog-head-row h2{
+  color:#24425e;font-weight:600;font-size:clamp(1.4rem,2.4vw,1.8rem);letter-spacing:-.015em;
+}
+#storeView .example-note{
+  background:#fdf6f0;border:1px solid #f3ddcb;border-radius:16px;color:#5d6f82;font-weight:400;
+}
+#storeView .example-note b{color:#b84f1a;font-weight:700}
+#storeView .catalog-toolbar .search-row input{
+  border:1px solid #dbe5ef;border-radius:999px;background:#fff;
+  padding:12px 18px 12px 46px;min-height:48px;font-size:.95rem;font-weight:500;
+  box-shadow:0 4px 16px rgba(36,66,94,.04);
+}
+#storeView .catalog-toolbar .search-row input::placeholder{color:#9db0c3;font-weight:400}
+#storeView .catalog-toolbar .search-row input:focus{
+  border-color:#e8a173;box-shadow:0 0 0 3px rgba(207,95,39,.12);
+}
+#storeView .grid{gap:14px;padding:18px 0 30px}
+#storeView .card{
+  background:#fff;border:1px solid #e6edf4;border-radius:20px;
+  box-shadow:0 4px 16px rgba(36,66,94,.04);
+}
+#storeView .card:hover{
+  border-color:#d3e0ec;box-shadow:0 10px 26px rgba(36,66,94,.08);transform:translateY(-2px);
+}
+#storeView .card-cat{background:#eef4fa;color:#33506e;font-weight:700}
+#storeView .card-body{padding:14px 16px 16px;gap:4px}
+#storeView .card-body h3{color:#2b3a4a;font-weight:600;font-size:.95rem}
+#storeView .card-desc{color:#8496ab;font-weight:400}
+#storeView .card-price{color:#24425e;font-weight:700;font-size:1.22rem;margin-top:10px}
+#storeView .card-price small{color:#cf5f27;font-weight:700}
+#storeView .card .add-btn{
+  background:#cf5f27;border-radius:999px;padding:10px 12px;min-height:42px;
+  font-size:.88rem;font-weight:600;box-shadow:0 5px 15px rgba(207,95,39,.20);
+}
+#storeView .card .add-btn:hover:not(:disabled){background:#ba521f}
+#storeView .card .add-btn:disabled{background:#f2f6fa;color:#8496ab;box-shadow:none}
+#storeView .card .stepper{background:#f2f6fa;border:1px solid #e3ebf3;border-radius:999px;padding:3px}
+#storeView .card .stepper button{
+  border-radius:999px;color:#33506e;box-shadow:0 2px 7px rgba(36,66,94,.08);
+}
+#storeView .card .stepper button:hover{background:#33506e;color:#fff}
+#storeView .card .stepper .qty{color:#24425e;font-weight:700}
+
+/* Quem atendemos, como comprar e chamada final */
+#storeView .segments{
+  background:#fff;border:1px solid #e6edf4;border-radius:20px;
+  box-shadow:0 4px 16px rgba(36,66,94,.04);padding:20px 22px;gap:9px;
+}
+#storeView .segments b{color:#24425e;font-weight:600;font-size:.98rem}
+#storeView .segments span{
+  background:#f2f6fa;border:none;color:#33506e;font-weight:600;font-size:.88rem;padding:8px 15px;
+}
+#storeView .segments span::before{background:#e8a173}
+#storeView .how{padding-top:34px}
+#storeView .how h2{
+  color:#24425e;font-weight:600;font-size:clamp(1.4rem,2.4vw,1.8rem);letter-spacing:-.015em;
+}
+#storeView .how>p{color:#71839a;font-weight:400;margin-bottom:18px}
+#storeView .how-grid{gap:14px}
+#storeView .how-step{
+  background:#fff;border:1px solid #e6edf4;border-radius:20px;padding:22px;
+  box-shadow:0 4px 16px rgba(36,66,94,.04);
+}
+#storeView .how-step .n{
+  width:34px;height:34px;background:#eef4fa;color:#33506e;font-weight:700;font-size:.95rem;
+}
+#storeView .how-step b{color:#24425e;font-weight:600;font-size:1rem}
+#storeView .how-step p{color:#71839a;font-weight:400;line-height:1.62}
+#storeView .cta-banner{
+  background:linear-gradient(120deg,#eef4fa 0%,#fdf3ec 100%);
+  border:1px solid #e6edf4;border-radius:24px;padding:32px 36px;margin-top:22px;
+  box-shadow:0 10px 30px rgba(36,66,94,.06);color:#2b3a4a;
+}
+#storeView .cta-banner h2,#storeView .how .cta-banner h2{
+  color:#21364d;font-weight:600;font-size:clamp(1.3rem,2.6vw,1.7rem);letter-spacing:-.015em;
+}
+#storeView .cta-banner p{color:#5d6f82;font-weight:400;line-height:1.62}
+#storeView .cta-banner .btn{
+  min-height:44px;padding:11px 21px;font-size:.92rem;font-weight:600;border-radius:999px;
+}
+#storeView .cta-banner .btn-orange{
+  background:#cf5f27;box-shadow:0 6px 18px rgba(207,95,39,.22);
+}
+#storeView .cta-banner .btn-orange:hover{background:#ba521f}
+#storeView .cta-banner .btn-hero-ghost{
+  background:#fff;border:1px solid #dbe5ef;color:#33506e;
+}
+#storeView .cta-banner .btn-hero-ghost:hover{border-color:#aebfd2;background:#fff}
+
+/* Rodapé claro (horário continua só aqui) */
+#storeView footer{
+  background:#fbfcfd;border-top:1px solid #e6edf4;margin-top:38px;padding:44px 0 112px;
+  color:#71839a;
+}
+#storeView .footer-brand .footer-logo-card{
+  border:1px solid #e6edf4;border-radius:14px;box-shadow:0 3px 12px rgba(36,66,94,.05);
+}
+#storeView .footer-brand p{color:#71839a;font-weight:400;line-height:1.65}
+#storeView .footer-col h3{
+  color:#24425e;font-weight:700;font-size:.78rem;letter-spacing:.12em;
+}
+#storeView .footer-link{color:#52667a;font-weight:500}
+#storeView .footer-link:hover{color:#24425e}
+#storeView .footer-col p{color:#71839a;font-weight:400;line-height:1.6}
+#storeView .footer-col p b{color:#33506e;font-weight:600}
+#storeView .footer-phone{color:#24425e;font-weight:700;font-size:1.14rem}
+#storeView .footer-bottom{border-top:1px solid #e6edf4;color:#8496ab;font-weight:500}
+
+/* Barra flutuante do pedido, em pílula suave */
+body:has(#storeView:not([hidden])) .float-cart{
+  background:#cf5f27;border-radius:999px;padding:13px 20px;font-weight:600;
+  box-shadow:0 12px 30px rgba(207,95,39,.30);
+}
+
+/* Celular: delicado e proporcional */
+@media (max-width:760px){
+  body:has(#storeView:not([hidden])) .header-in{padding:9px 14px 11px;gap:10px}
+  body:has(#storeView:not([hidden])) header .logo-badge{width:40px;height:40px;border-radius:12px}
+  body:has(#storeView:not([hidden])) .logo-name{font-size:1rem}
+  body:has(#storeView:not([hidden])) .logo-sub{font-size:.66rem}
+  body:has(#storeView:not([hidden])) #cartBtn{
+    width:42px;height:42px;min-height:42px;border-radius:999px;padding:0;
+  }
+  body:has(#storeView:not([hidden])) .account-actions{gap:8px}
+  body:has(#storeView:not([hidden])) .account-actions .btn{
+    min-height:42px;padding:9px 12px;font-size:.9rem;border-radius:999px;
+  }
+  #storeView .hero{padding:14px 14px 0}
+  #storeView .hero-card{grid-template-columns:1fr;border-radius:24px}
+  #storeView .hero-text{padding:26px 22px 6px;gap:13px;text-shadow:none}
+  #storeView .hero-kicker{font-size:.66rem;letter-spacing:.14em}
+  #storeView .hero h1{font-size:clamp(1.9rem,8.2vw,2.3rem)}
+  #storeView .hero p{font-size:.97rem;line-height:1.6}
+  #storeView .hero-ctas{flex-direction:row;gap:9px}
+  #storeView .hero-ctas .btn{
+    flex:1;width:auto;min-height:44px;padding:10px 12px;font-size:.88rem;line-height:1.25;
+  }
+  #storeView .hero-img{min-height:0;height:196px;margin:16px 16px 18px;border-radius:18px}
+  #storeView .hero-stats{gap:8px;margin-top:10px}
+  #storeView .hero-stats>div{padding:10px 11px;border-radius:14px}
+  #storeView .hero-stats>div:last-child{padding-right:11px}
+  #storeView .hero-stats b{font-size:1.02rem}
+  #storeView .hero-stats span{font-size:.64rem}
+  #storeView .hero-trust{grid-template-columns:1fr 1fr;gap:14px;padding:16px 20px}
+  #storeView .trust-item{padding-right:0;gap:9px}
+  #storeView .trust-item+.trust-item{border-left:none;padding-left:0;border-top:none}
+  #storeView .trust-ic{width:32px;height:32px}
+  #storeView .trust-ic svg{width:16px;height:16px}
+  #storeView .trust-item b{font-size:.82rem}
+  #storeView .trust-item small{font-size:.72rem}
+  #storeView .dept-section{margin-top:26px;padding:2px 14px 0}
+  #storeView .dept-grid{gap:10px}
+  #storeView .dept-card{min-height:130px;padding:16px 15px 13px;border-radius:18px}
+  #storeView .dept-ic{width:40px;height:40px;border-radius:13px}
+  #storeView .install-banner{border-radius:18px;padding:13px 46px 13px 14px}
+  #storeView .catalog{padding:24px 14px 6px}
+  #storeView .grid{gap:10px}
+  #storeView .card{border-radius:18px}
+  #storeView .card-body{padding:12px 13px 14px}
+  #storeView .card-price{font-size:1.16rem}
+  #storeView .segments{margin:16px 14px 0;padding:18px;border-radius:18px}
+  #storeView .how{padding:26px 14px 4px}
+  #storeView .how-step{border-radius:18px;padding:19px}
+  #storeView .cta-banner{border-radius:20px;padding:24px 20px}
+  #storeView .cta-banner .cta-actions{gap:9px}
+  #storeView footer{padding:38px 0 108px}
+}
+@media (prefers-reduced-motion:reduce){
+  #storeView .card,#storeView .dept-card{transition:none}
+  #storeView .card:hover,#storeView .dept-card:hover{transform:none}
+}
+
+/* ============================================================
+   Correção urgente do celular (2026-12-25)
+   A frente delicada estourava na horizontal: os cartões de
+   números tinham largura mínima fixa (138px cada) e os
+   botões/selos não encolhiam, empurrando o hero para fora
+   da tela e cortando título, texto e WhatsApp à direita.
+   Aqui tudo encolhe e quebra linha: hero em 1 coluna,
+   grades com minmax(0,1fr), flex com min-width:0 e
+   flex-wrap. Nada passa da largura da tela.
+   ============================================================ */
+html,body{max-width:100%;overflow-x:hidden;overflow-x:clip}
+img{max-width:100%}
+@media (max-width:760px){
+  .wrap{max-width:100%}
+  /* Barra de idiomas + telefone */
+  .utility-in{flex-wrap:wrap;gap:6px 10px;padding-left:14px;padding-right:14px}
+  .utility-phone{min-width:0;white-space:normal}
+  .utility-bar .lang-switch{max-width:100%;flex-wrap:wrap}
+  .utility-bar .lang-switch button{min-width:0}
+  /* Cabeçalho */
+  body:has(#storeView:not([hidden])) .header-in{flex-wrap:wrap;min-width:0}
+  body:has(#storeView:not([hidden])) header .logo{flex:1 1 0;min-width:0}
+  header .logo>span:last-child{min-width:0}
+  .logo-name,.logo-sub{overflow-wrap:break-word}
+  .logo-selo{white-space:nowrap}
+  body:has(#storeView:not([hidden])) #cartBtn{flex:none}
+  body:has(#storeView:not([hidden])) .account-actions{
+    flex:1 1 100%;min-width:0;flex-wrap:wrap;
+  }
+  body:has(#storeView:not([hidden])) .account-actions .btn{
+    flex:1 1 0;min-width:0;white-space:normal;text-align:center;line-height:1.25;
+  }
+  /* Hero: 1 coluna de verdade, nada cortado */
+  #storeView .hero{padding:12px 12px 0}
+  #storeView .hero-card{
+    grid-template-columns:minmax(0,1fr);width:100%;max-width:100%;
+  }
+  #storeView .hero-text,#storeView .hero-img,#storeView .hero-trust{
+    min-width:0;max-width:100%;
+  }
+  #storeView .hero-text{padding:24px 20px 4px}
+  #storeView .hero-kicker{
+    display:flex;flex-wrap:wrap;align-items:center;min-width:0;
+    font-size:.64rem;letter-spacing:.12em;line-height:1.5;overflow-wrap:break-word;
+  }
+  #storeView .hero h1{
+    font-size:clamp(1.8rem,8vw,2.2rem);max-width:100%;overflow-wrap:break-word;
+  }
+  #storeView .hero p{max-width:100%;overflow-wrap:break-word}
+  #storeView .hero-ctas{display:flex;flex-wrap:wrap;width:100%;min-width:0}
+  #storeView .hero-ctas .btn{
+    flex:1 1 132px;min-width:0;max-width:100%;width:auto;
+    white-space:normal;text-align:center;line-height:1.25;padding:10px 12px;
+  }
+  #storeView .hero-ctas .btn svg{flex:none}
+  /* Números: 3 colunas que encolhem (sem largura mínima fixa) */
+  #storeView .hero-stats{
+    display:grid;grid-template-columns:repeat(3,minmax(0,1fr));
+    width:100%;min-width:0;gap:8px;
+  }
+  #storeView .hero-stats>div{min-width:0;margin:0;padding:10px 9px}
+  #storeView .hero-stats>div:last-child{padding-right:9px}
+  #storeView .hero-stats b{
+    font-size:.98rem;white-space:normal;overflow-wrap:break-word;line-height:1.15;
+  }
+  #storeView .hero-stats span{font-size:.63rem;line-height:1.3;overflow-wrap:break-word}
+  #storeView .hero-img{height:190px;margin:14px 14px 16px}
+  /* Selos de confiança: 2 colunas que encolhem e quebram linha */
+  #storeView .hero-trust{
+    grid-template-columns:repeat(2,minmax(0,1fr));padding:16px 18px;gap:14px 12px;
+  }
+  #storeView .trust-item{min-width:0}
+  #storeView .trust-item>span:last-child{min-width:0}
+  #storeView .trust-item b,#storeView .trust-item small{overflow-wrap:break-word}
+  /* Departamentos (uma vez só) */
+  #storeView .dept-section{padding:2px 12px 0}
+  #storeView .dept-head{min-width:0}
+  #storeView .dept-head>div{min-width:0}
+  #storeView .dept-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  #storeView .dept-card{min-width:0;max-width:100%}
+  #storeView .dept-name,#storeView .dept-count,#storeView .dept-go{overflow-wrap:break-word}
+  /* Faixa do aplicativo */
+  #storeView .install-banner-wrap{padding:14px 12px 0}
+  #storeView .install-banner{flex-wrap:wrap;min-width:0;max-width:100%}
+  #storeView .install-banner-text{flex:1 1 180px;min-width:0}
+  #storeView .install-banner .btn{
+    flex:1 1 100%;min-width:0;white-space:normal;text-align:center;line-height:1.25;
+  }
+  /* Catálogo e produtos */
+  #storeView .catalog{padding:24px 12px 6px}
+  #storeView .catalog-toolbar,#storeView .search-row{min-width:0;max-width:100%}
+  #storeView .catalog-toolbar .search-row input{min-width:0;width:100%}
+  #storeView .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  #storeView .card{min-width:0;max-width:100%}
+  #storeView .card-body h3,#storeView .card-desc{overflow-wrap:break-word}
+  #storeView .card .add-btn{white-space:normal;line-height:1.3;min-width:0}
+  /* Quem atendemos, como comprar, chamada final e rodapé */
+  #storeView .segments{margin:16px 12px 0;min-width:0;max-width:calc(100% - 24px)}
+  #storeView .segments span{min-width:0;overflow-wrap:break-word}
+  #storeView .how{padding:26px 12px 4px}
+  #storeView .how-grid{grid-template-columns:minmax(0,1fr)}
+  #storeView .how-step{min-width:0;overflow-wrap:break-word}
+  #storeView .cta-banner{min-width:0;max-width:100%}
+  #storeView .cta-banner>div{min-width:0}
+  #storeView .cta-banner .cta-actions{display:flex;flex-wrap:wrap;width:100%;min-width:0}
+  #storeView .cta-banner .cta-actions .btn{
+    flex:1 1 132px;min-width:0;white-space:normal;text-align:center;line-height:1.25;
+  }
+  #storeView .footer-grid{grid-template-columns:minmax(0,1fr)}
+  #storeView .footer-col,#storeView .footer-brand{min-width:0;overflow-wrap:break-word}
+  #storeView .footer-bottom{flex-wrap:wrap}
+  #storeView .footer-bottom span{min-width:0;overflow-wrap:break-word}
+  /* Barra flutuante do pedido dentro da tela */
+  body:has(#storeView:not([hidden])) .float-cart{
+    left:12px;right:12px;max-width:calc(100vw - 24px);min-width:0;
+  }
+}
+@media (max-width:380px){
+  #storeView .hero-text{padding:22px 18px 4px}
+  #storeView .hero h1{font-size:1.78rem}
+  #storeView .hero-ctas .btn{flex-basis:100%}
+  #storeView .hero-stats b{font-size:.92rem}
+  #storeView .hero-trust{padding:15px 16px;gap:13px 10px}
+  #storeView .trust-ic{width:30px;height:30px}
+  #storeView .dept-card{padding:15px 13px 12px}
+}
+
+/* ============================================================
+   Equilíbrio de cor (2026-12-25) — delicado, mas não branco
+   demais: navy elegante em degradê suave no cabeçalho e no
+   hero, laranja vivo nos botões e detalhes, fundo levemente
+   azulado e cartões brancos com sombra. O layout delicado
+   (pílulas menores, fontes leves, cantos arredondados) e o
+   conserto do celular acima continuam valendo.
+   ============================================================ */
+body:has(#storeView:not([hidden])){background:#e7edf4;color:#2b3a4a}
+
+/* Barra fina + cabeçalho em navy */
+body:has(#storeView:not([hidden])) .utility-bar{
+  background:#081f36;color:#bcd2e6;border-bottom:none;
+}
+body:has(#storeView:not([hidden])) .utility-phone{color:#fff}
+body:has(#storeView:not([hidden])) .utility-bar .lang-switch{
+  background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.22);
+}
+body:has(#storeView:not([hidden])) .utility-bar .lang-switch button{color:#c7d8e8}
+body:has(#storeView:not([hidden])) .utility-bar .lang-switch button:hover{background:rgba(255,255,255,.16)}
+body:has(#storeView:not([hidden])) .utility-bar .lang-switch button.active{
+  background:#fff;color:#123a5c;box-shadow:0 2px 8px rgba(0,0,0,.25);
+}
+body:has(#storeView:not([hidden])) header{
+  background:linear-gradient(118deg,#0b2b47 0%,#123f63 58%,#17537e 100%);
+  border-bottom:3px solid #f2620f;box-shadow:0 12px 30px rgba(11,43,71,.28);
+}
+body:has(#storeView:not([hidden])) header .logo-badge{
+  border:2px solid rgba(255,255,255,.92);box-shadow:0 6px 16px rgba(0,0,0,.30);
+}
+body:has(#storeView:not([hidden])) .logo-name{color:#fff}
+body:has(#storeView:not([hidden])) .logo-name em{color:#ff8a3d}
+body:has(#storeView:not([hidden])) .logo-selo{
+  background:#f2620f;color:#fff;box-shadow:0 4px 12px rgba(242,98,15,.45);
+}
+body:has(#storeView:not([hidden])) .logo-sub{color:#bcd2e6}
+body:has(#storeView:not([hidden])) .header-search{
+  background:#fff;border:1px solid rgba(255,255,255,.65);
+  box-shadow:0 6px 18px rgba(0,0,0,.18);
+}
+body:has(#storeView:not([hidden])) .header-search:focus-within{border-color:#ff8a3d;background:#fff}
+body:has(#storeView:not([hidden])) .header-search button{
+  background:#f2620f;color:#fff;box-shadow:0 4px 12px rgba(242,98,15,.35);
+}
+body:has(#storeView:not([hidden])) .header-search button:hover{background:#d94f04}
+body:has(#storeView:not([hidden])) #headerLoginBtn{
+  border:1.5px solid rgba(255,255,255,.65);color:#fff;background:transparent;
+}
+body:has(#storeView:not([hidden])) #headerLoginBtn:hover{border-color:#fff;background:rgba(255,255,255,.10)}
+body:has(#storeView:not([hidden])) #headerRegisterBtn{
+  background:#f2620f;color:#fff;box-shadow:0 7px 20px rgba(242,98,15,.45);
+}
+body:has(#storeView:not([hidden])) #headerRegisterBtn:hover{background:#d94f04}
+body:has(#storeView:not([hidden])) .install-btn-header{
+  background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.35);box-shadow:none;
+}
+body:has(#storeView:not([hidden])) .install-btn-header:hover{background:rgba(255,255,255,.2)}
+body:has(#storeView:not([hidden])) .cart-btn{
+  background:#fff;color:#123a5c;box-shadow:0 6px 16px rgba(0,0,0,.22);
+}
+body:has(#storeView:not([hidden])) .cart-btn:hover{background:#fdeadd;color:#b84f1a}
+body:has(#storeView:not([hidden])) .cart-count{background:#f2620f;border-color:#123a5c}
+
+/* Hero em navy elegante com degradê suave */
+#storeView .hero-card{
+  background:linear-gradient(120deg,#0b2b47 0%,#12456e 56%,#18628f 100%);
+  border:none;color:#fff;box-shadow:0 24px 52px rgba(11,43,71,.34);
+}
+#storeView .hero-kicker{color:#ffa25e}
+#storeView .hero-kicker::before{background:#f2620f}
+#storeView .hero h1{color:#fff}
+#storeView .hero h1 .hl{color:#ff8a3d}
+#storeView .hero p{color:rgba(255,255,255,.88)}
+#storeView .hero-ctas .btn-orange{
+  background:#f2620f;box-shadow:0 9px 24px rgba(242,98,15,.45);
+}
+#storeView .hero-ctas .btn-orange:hover{background:#d94f04}
+#storeView .hero-ctas .btn-wa{
+  background:#1faa55;box-shadow:0 9px 24px rgba(31,170,85,.38);
+}
+#storeView .hero-ctas .btn-wa:hover{background:#178a44}
+#storeView .hero-img{
+  border:1px solid rgba(255,255,255,.28);box-shadow:0 18px 38px rgba(0,0,0,.32);
+}
+#storeView .hero-img::after{
+  background:linear-gradient(180deg,rgba(255,255,255,0) 62%,rgba(8,31,54,.22) 100%);
+}
+#storeView .hero-stats>div{
+  background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.17);
+}
+#storeView .hero-stats b{color:#fff}
+#storeView .hero-stats span{color:#c7d8e8}
+#storeView .hero-trust{
+  background:rgba(7,30,51,.58);border-top:1px solid rgba(255,255,255,.15);
+}
+#storeView .trust-item+.trust-item{border-left-color:rgba(255,255,255,.14)}
+#storeView .trust-ic{background:rgba(242,98,15,.20);color:#ffa25e}
+#storeView .trust-item b{color:#fff}
+#storeView .trust-item small{color:#bcd2e6}
+
+/* Cartões brancos com sombra sobre o fundo azulado */
+#storeView .dept-head h2{color:#123a5c}
+#storeView .hero-cats-label{color:#d94f04}
+#storeView .hero-cats-label::before{background:#f2620f}
+#storeView .dept-sub{color:#5d7288}
+#storeView .dept-card{
+  border:1px solid #dbe5ef;box-shadow:0 10px 26px rgba(18,58,92,.10);
+}
+#storeView .dept-card:hover{
+  border-color:#b9cbdc;box-shadow:0 16px 34px rgba(18,58,92,.15);
+}
+#storeView .dept-card.active{
+  border-color:#f2620f;box-shadow:0 14px 32px rgba(242,98,15,.20);
+}
+#storeView .dept-ic{background:#e7f0f8;color:#17537e}
+#storeView .dept-card.active .dept-ic{background:#fdeadd;color:#d94f04}
+#storeView .dept-count b{color:#d94f04}
+#storeView .dept-card.active .dept-go{color:#d94f04}
+#storeView .install-banner{
+  border:1px solid #dbe5ef;box-shadow:0 10px 26px rgba(18,58,92,.10);
+}
+#storeView .install-banner .btn{
+  background:#f2620f;box-shadow:0 7px 18px rgba(242,98,15,.35);
+}
+#storeView .install-banner .btn:hover{background:#d94f04}
+#storeView .catalog-head-row h2{color:#123a5c}
+#storeView .example-note{background:#fff4ea;border-color:#f6cfab;color:#5d6f82}
+#storeView .example-note b{color:#d94f04}
+#storeView .catalog-toolbar .search-row input{
+  border-color:#cfdde9;box-shadow:0 8px 22px rgba(18,58,92,.09);
+}
+#storeView .catalog-toolbar .search-row input:focus{
+  border-color:#f2620f;box-shadow:0 0 0 3px rgba(242,98,15,.16);
+}
+#storeView .card{
+  border:1px solid #dbe5ef;box-shadow:0 10px 26px rgba(18,58,92,.10);
+}
+#storeView .card:hover{
+  border-color:#b9cbdc;box-shadow:0 16px 34px rgba(18,58,92,.15);
+}
+#storeView .card-cat{background:#e7f0f8;color:#17537e}
+#storeView .card-price{color:#123a5c}
+#storeView .card-price small{color:#d94f04}
+#storeView .card .add-btn{
+  background:#f2620f;box-shadow:0 7px 18px rgba(242,98,15,.32);
+}
+#storeView .card .add-btn:hover:not(:disabled){background:#d94f04}
+#storeView .segments,#storeView .how-step{
+  border:1px solid #dbe5ef;box-shadow:0 10px 26px rgba(18,58,92,.09);
+}
+#storeView .segments b{color:#123a5c}
+#storeView .segments span{background:#e7f0f8;color:#17537e}
+#storeView .segments span::before{background:#f2620f}
+#storeView .how h2{color:#123a5c}
+#storeView .how-step .n{background:#fdeadd;color:#d94f04}
+#storeView .how-step b{color:#123a5c}
+
+/* Chamada final e rodapé em navy, fechando com cor */
+#storeView .cta-banner{
+  background:linear-gradient(118deg,#0b2b47 0%,#12456e 60%,#18628f 100%);
+  border:none;color:#fff;box-shadow:0 22px 46px rgba(11,43,71,.32);
+}
+#storeView .cta-banner h2,#storeView .how .cta-banner h2{color:#fff}
+#storeView .cta-banner p{color:rgba(255,255,255,.88)}
+#storeView .cta-banner .btn-orange{
+  background:#f2620f;box-shadow:0 9px 24px rgba(242,98,15,.45);
+}
+#storeView .cta-banner .btn-orange:hover{background:#d94f04}
+#storeView .cta-banner .btn-hero-ghost{
+  background:transparent;border:1.5px solid rgba(255,255,255,.65);color:#fff;
+}
+#storeView .cta-banner .btn-hero-ghost:hover{border-color:#fff;background:rgba(255,255,255,.10)}
+#storeView footer{
+  background:linear-gradient(180deg,#0d304e 0%,#081f36 100%);
+  border-top:3px solid #f2620f;color:#bcd2e6;
+}
+#storeView .footer-brand .footer-logo-card{
+  border:none;box-shadow:0 10px 24px rgba(0,0,0,.30);
+}
+#storeView .footer-brand p{color:#bcd2e6}
+#storeView .footer-col h3{color:#fff}
+#storeView .footer-link{color:#c7d8e8}
+#storeView .footer-link:hover{color:#ffa25e}
+#storeView .footer-col p{color:#bcd2e6}
+#storeView .footer-col p b{color:#fff}
+#storeView .footer-phone{color:#ffa25e}
+#storeView .footer-bottom{border-top-color:rgba(255,255,255,.16);color:#93aec6}
+body:has(#storeView:not([hidden])) .float-cart{
+  background:#f2620f;box-shadow:0 14px 34px rgba(242,98,15,.45);
+}
+
+/* Celular: selos sem divisória lateral sobre o navy */
+@media (max-width:760px){
+  #storeView .trust-item+.trust-item{border-left:none}
+}
 </style>
 </head>
 <body>
