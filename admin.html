@@ -2368,7 +2368,7 @@ html.pwa-installed .admin-install-banner{display:none!important}
 }
 /* ============================================================
    Frente da loja profissional (2026-12-23)
-   Barra utilitária fina (horário + telefone + idiomas) →
+   Barra utilitária fina (telefone + idiomas) →
    cabeçalho limpo com a logo uma vez só → hero compacto
    navy/laranja com título, 2 botões e selos de confiança →
    departamentos em destaque → catálogo. Sem logo repetida,
@@ -2376,8 +2376,6 @@ html.pwa-installed .admin-install-banner{display:none!important}
    ============================================================ */
 .utility-bar{background:#051e33;color:#b9cddd;font-size:.82rem;font-weight:600}
 .utility-in{display:flex;align-items:center;gap:18px;padding-top:6px;padding-bottom:6px}
-.utility-hours{display:inline-flex;align-items:center;gap:7px;white-space:nowrap}
-.utility-hours svg{width:15px;height:15px;color:#ff9a52;flex:none}
 .utility-phone{margin-left:auto;color:#fff;font-weight:800;text-decoration:none;white-space:nowrap}
 .utility-phone:hover{text-decoration:underline}
 .utility-bar .lang-switch{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.35);padding:3px;flex:none}
@@ -2422,7 +2420,7 @@ header .logo-badge{width:48px;height:48px;border-radius:13px}
 }
 .hero-trust{
   grid-column:1/-1;position:relative;z-index:1;
-  display:grid;grid-template-columns:repeat(3,1fr);gap:10px 26px;
+  display:grid;grid-template-columns:repeat(2,1fr);gap:10px 26px;
   background:rgba(3,20,36,.55);border-top:1px solid rgba(255,255,255,.15);
   padding:17px 38px;
 }
@@ -2479,8 +2477,6 @@ header .logo-badge{width:48px;height:48px;border-radius:13px}
 /* Celular */
 @media (max-width:760px){
   .utility-in{gap:12px;padding-top:6px;padding-bottom:6px}
-  .utility-hours{font-size:.8rem}
-  .utility-hours .uh-label{display:none}
   .utility-phone{display:none}
   .utility-bar .lang-switch{margin-left:auto}
   .utility-bar .lang-switch button{padding:5px 8px}
@@ -2757,7 +2753,7 @@ footer{background:linear-gradient(180deg,#0a2e4f,#051e33);padding:48px 0 118px;m
 </head>
 <body>
 
-<div class="utility-bar"><div class="wrap utility-in"><span class="utility-hours"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span><span class="uh-label">Atendimento</span> <span>das 08:00 às 17:00</span></span></span><a class="utility-phone" href="tel:+5521999212228">(21) 99921-2228</a><div class="lang-switch" role="group" aria-label="Idioma / Language / Idioma" data-no-i18n><button type="button" data-lang="pt" aria-label="Português" aria-pressed="true"><span class="flag" aria-hidden="true">🇧🇷</span>PT</button><button type="button" data-lang="en" aria-label="English" aria-pressed="false"><span class="flag" aria-hidden="true">🇺🇸</span>EN</button><button type="button" data-lang="es" aria-label="Español" aria-pressed="false"><span class="flag" aria-hidden="true">🇪🇸</span>ES</button></div></div></div>
+<div class="utility-bar"><div class="wrap utility-in"><a class="utility-phone" href="tel:+5521999212228">(21) 99921-2228</a><div class="lang-switch" role="group" aria-label="Idioma / Language / Idioma" data-no-i18n><button type="button" data-lang="pt" aria-label="Português" aria-pressed="true"><span class="flag" aria-hidden="true">🇧🇷</span>PT</button><button type="button" data-lang="en" aria-label="English" aria-pressed="false"><span class="flag" aria-hidden="true">🇺🇸</span>EN</button><button type="button" data-lang="es" aria-label="Español" aria-pressed="false"><span class="flag" aria-hidden="true">🇪🇸</span>ES</button></div></div></div>
 <header id="siteHeader">
   <div class="wrap header-in">
     <a class="logo" href="#" id="logoLink" aria-label="Peça e Leve Atacado — voltar para a loja">
@@ -2807,7 +2803,6 @@ footer{background:linear-gradient(180deg,#0a2e4f,#051e33);padding:48px 0 118px;m
       <div class="hero-trust">
         <div class="trust-item"><span class="trust-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.6 13.4 11 3.8A2 2 0 0 0 9.6 3.2H4a1 1 0 0 0-1 1v5.6c0 .5.2 1 .6 1.4l9.6 9.6a2 2 0 0 0 2.8 0l4.6-4.6a2 2 0 0 0 0-2.8z"/><circle cx="7.5" cy="7.5" r="1.3"/></svg></span><span><b>Preço de atacado</b><small>direto da distribuidora, sem varejo</small></span></div>
         <div class="trust-item"><span class="trust-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" aria-hidden="true"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M7 15h4"/></svg></span><span><b>Pix, cartão ou prazo</b><small>14 dias (+20%) · 30 dias (+30%)</small></span></div>
-        <div class="trust-item"><span class="trust-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><span><b>Atendimento</b><small>das 08:00 às 17:00</small></span></div>
       </div>
     </div>
   </section>
@@ -2866,7 +2861,7 @@ footer{background:linear-gradient(180deg,#0a2e4f,#051e33);padding:48px 0 118px;m
     <div class="cta-banner">
       <div>
         <h2>Cadastre sua empresa e comece a comprar</h2>
-        <p>Venda exclusiva em atacado para empresas, comércios e MEI. Preço de atacado, entrega grátis na sua empresa e pedido organizado pelo WhatsApp. Atendimento pelo WhatsApp ou ligação das 08:00 às 17:00.</p>
+        <p>Venda exclusiva em atacado para empresas, comércios e MEI. Preço de atacado, entrega grátis na sua empresa e pedido organizado pelo WhatsApp.</p>
       </div>
       <div class="cta-actions">
         <button type="button" class="btn btn-orange" id="ctaRegisterBtn">Cadastrar minha empresa</button>
@@ -2908,6 +2903,7 @@ footer{background:linear-gradient(180deg,#0a2e4f,#051e33);padding:48px 0 118px;m
           <h3>Atendimento</h3>
           <p>Horário de atendimento<br /><b>das 08:00 às 17:00</b></p>
           <p><a class="footer-phone" href="tel:+5521999212228">(21) 99921-2228</a></p>
+          <p><a class="footer-link" href="https://wa.me/5521999212228" target="_blank" rel="noopener">Falar no WhatsApp</a></p>
           <p>Formas de pagamento<br /><b>Pix, cartão ou prazo de 14 dias (+20%) / 30 dias (+30%)</b></p>
           <p>Entrega grátis na sua empresa, em até <b>3 dias úteis</b>.</p>
         </div>
