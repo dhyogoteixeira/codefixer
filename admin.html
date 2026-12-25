@@ -3741,10 +3741,21 @@ body:has(#storeView:not([hidden])) .float-cart{
 /* Frete no resumo: grátis em verde; dica de quanto falta p/ o frete grátis */
 .summary-row.freight-free b{color:var(--green,#12805c)}
 .summary-hint{font-size:.83rem;color:var(--muted,#52677a);line-height:1.45;padding:2px 0 4px}
+
+/* Faixa de frete grátis no comecinho do site */
+.freight-banner{
+  background:linear-gradient(90deg,#e85a0c 0%,#f2620f 55%,#ff7a26 100%);
+  color:#fff;text-align:center;padding:9px 16px;
+  font-family:"Archivo","Barlow",sans-serif;font-weight:800;
+  font-size:.94rem;letter-spacing:.045em;line-height:1.35;
+}
+body:has(#storeView[hidden]) .freight-banner{display:none}
+@media (max-width:560px){.freight-banner{font-size:.86rem;padding:8px 12px;letter-spacing:.03em}}
 </style>
 </head>
 <body>
 
+<div class="freight-banner" role="note"><span>🚚 FRETE GRÁTIS em pedidos acima de R$ 350</span></div>
 <div class="utility-bar"><div class="wrap utility-in"><a class="utility-phone" href="tel:+5521999212228">(21) 99921-2228</a><div class="lang-switch" role="group" aria-label="Idioma / Language / Idioma" data-no-i18n><button type="button" data-lang="pt" aria-label="Português" aria-pressed="true"><span class="flag" aria-hidden="true">🇧🇷</span>PT</button><button type="button" data-lang="en" aria-label="English" aria-pressed="false"><span class="flag" aria-hidden="true">🇺🇸</span>EN</button><button type="button" data-lang="es" aria-label="Español" aria-pressed="false"><span class="flag" aria-hidden="true">🇪🇸</span>ES</button></div></div></div>
 <header id="siteHeader">
   <div class="wrap header-in">
@@ -9950,6 +9961,7 @@ if(sb){
     "Pedido mínimo de R$ 200,00 em produtos. Frete grátis a partir de R$ 350,00 em produtos; abaixo disso, frete de R$ 30,00.": ["Minimum order of R$ 200.00 in products. Free shipping on products from R$ 350.00; below that, shipping is R$ 30.00.", "Pedido mínimo de R$ 200,00 en productos. Envío gratis en productos desde R$ 350,00; por debajo, el envío cuesta R$ 30,00."],
     "frete grátis a partir de R$ 350,00 em produtos": ["free shipping on products from R$ 350.00", "envío gratis en productos desde R$ 350,00"],
     "Frete grátis a partir de R$ 350,00": ["Free shipping from R$ 350.00", "Envío gratis desde R$ 350,00"],
+    "🚚 FRETE GRÁTIS em pedidos acima de R$ 350": ["🚚 FREE SHIPPING on orders over R$ 350", "🚚 ENVÍO GRATIS en pedidos superiores a R$ 350"],
     "em produtos · abaixo disso, frete de R$ 30,00 · 3 dias úteis": ["in products · below that, shipping R$ 30.00 · 3 business days", "en productos · por debajo, envío R$ 30,00 · 3 días hábiles"],
     "Escolha os produtos em atacado para revenda ou abastecimento do seu comércio e confira o resumo: subtotal, frete (grátis a partir de R$ 350,00 em produtos; abaixo disso, R$ 30,00) e total final.": ["Pick the wholesale products to resell or stock your business and check the summary: subtotal, shipping (free on products from R$ 350.00; below that, R$ 30.00) and final total.", "Elige los productos al por mayor para reventa o abastecimiento de tu comercio y revisa el resumen: subtotal, envío (gratis en productos desde R$ 350,00; por debajo, R$ 30,00) y total final."],
     "À vista no Pix (QR Code no valor exato, já com o frete) ou no cartão, sem juros. No prazo de 7 dias (+15%) / 14 dias (+20%) / 30 dias (+30%), a porcentagem é sobre os produtos e o frete entra no total final. Entrega no endereço do seu comércio em até 3 dias úteis.": ["Pay upfront by Pix (QR code with the exact amount, shipping included) or by card, with no interest. On 7-day (+15%) / 14-day (+20%) / 30-day (+30%) terms, the percentage applies to the products and shipping is added to the final total. Delivery to your business address within 3 business days.", "Al contado con Pix (código QR con el valor exacto, envío incluido) o con tarjeta, sin intereses. A plazo de 7 días (+15%) / 14 días (+20%) / 30 días (+30%), el porcentaje es sobre los productos y el envío entra en el total final. Entrega en la dirección de tu comercio en hasta 3 días hábiles."],
