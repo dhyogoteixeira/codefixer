@@ -4008,6 +4008,75 @@ body:has(#storeView[hidden]) .freight-banner{display:none}
   .reminder-item{padding:12px}
   .reminder-date{width:46px}
 }
+
+/* ---------- Recados aos vendedores (caixa de mensagens) ---------- */
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+#tab-recados .panel-card{margin-bottom:0}
+.chat-card{padding:0;overflow:hidden}
+.chat-head{
+  display:flex;align-items:center;gap:11px;padding:15px 18px;
+  background:var(--green-dark);color:#fff;
+}
+.chat-head-avatar{
+  flex:none;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;
+  background:var(--orange);color:#fff;font-family:"Archivo",sans-serif;font-weight:900;font-size:1rem;
+}
+.chat-head-main{flex:1;min-width:0}
+.chat-head-main b{display:block;font-family:"Archivo",sans-serif;font-size:1.05rem;line-height:1.25;word-break:break-word}
+.chat-head-main small{display:block;color:#bcd2e4;font-size:.83rem;line-height:1.4;margin-top:1px}
+.chat-messages{
+  display:flex;flex-direction:column;gap:12px;padding:18px;
+  background:var(--surface2);min-height:280px;max-height:540px;overflow-y:auto;
+  overscroll-behavior:contain;
+}
+.chat-day{align-self:center;background:#fff;border:1px solid var(--line);color:var(--muted);
+  font-size:.76rem;font-weight:800;padding:4px 13px;border-radius:999px}
+.chat-empty{
+  margin:auto;text-align:center;color:var(--muted);max-width:420px;line-height:1.6;
+  padding:26px 18px;background:#fff;border:1.5px dashed var(--line);border-radius:16px;font-size:.94rem;
+}
+.chat-empty b{color:var(--ink);display:block;margin-bottom:5px;font-size:1.02rem}
+.chat-row{display:flex;flex-direction:column;align-items:flex-end;gap:5px}
+.chat-bubble{
+  max-width:min(78%,560px);background:var(--green-dark);color:#fff;
+  border-radius:17px 17px 5px 17px;padding:11px 14px 9px;
+  box-shadow:0 5px 14px rgba(7,38,63,.18);
+}
+.chat-bubble-to{
+  display:inline-block;background:rgba(255,255,255,.16);color:#ffd9bd;
+  font-size:.72rem;font-weight:800;letter-spacing:.02em;
+  padding:2px 9px;border-radius:999px;margin-bottom:6px;
+}
+.chat-bubble-text{margin:0;line-height:1.5;white-space:pre-wrap;word-break:break-word}
+.chat-bubble-meta{
+  display:flex;align-items:center;justify-content:flex-end;gap:9px;flex-wrap:wrap;
+  margin-top:7px;font-size:.76rem;color:#bcd2e4;
+}
+.chat-read{font-weight:800}
+.chat-read.is-read{color:#7be2a8}
+.chat-read.not-read{color:#ffb27a}
+.chat-delete-btn{
+  border:0;background:none;color:var(--red);font:inherit;font-size:.8rem;font-weight:800;
+  padding:3px 6px;cursor:pointer;
+}
+.chat-delete-btn:hover{text-decoration:underline}
+.chat-confirm{align-self:stretch}
+#adminView .chat-confirm{margin-top:0}
+.chat-composer{padding:14px 16px 16px;background:#fff;border-top:1px solid var(--line)}
+.chat-composer-to{margin:0 0 10px;color:var(--green-dark);font-weight:800;font-size:.92rem}
+.chat-composer-row{display:flex;gap:10px;align-items:flex-end}
+.chat-composer .field{flex:1;min-width:0;margin:0}
+.chat-composer textarea{min-height:52px;max-height:150px}
+.chat-send-btn{flex:none;display:inline-flex;align-items:center;gap:8px;padding:15px 22px}
+.chat-send-btn svg{width:18px;height:18px;flex:none}
+.chat-send-btn[disabled]{opacity:.65;cursor:wait}
+.chat-composer-hint{margin:9px 0 0;color:var(--muted);font-size:.83rem;line-height:1.5}
+@media (max-width:560px){
+  .chat-messages{padding:14px 12px;max-height:62vh}
+  .chat-bubble{max-width:88%}
+  .chat-composer{padding:12px}
+  .chat-send-btn{padding:15px 16px}
+}
 </style>
 </head>
 <body>
@@ -4273,6 +4342,7 @@ body:has(#storeView[hidden]) .freight-banner{display:none}
         <div class="tabs-group-btns">
           <button type="button" class="tab-btn active" data-tab="pedidos" id="ordersTabBtn" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v18l-2-1.5L14 21l-2-1.5L10 21l-2-1.5L6 21V3Z"/><path d="M9 8h6M9 12h6"/></svg><span>Pedidos de clientes</span><span class="tab-new-count" id="ordersTabNewCount" hidden></span><span class="tab-count" id="ordersTabCount">0</span></button>
           <button type="button" class="tab-btn" data-tab="vendedores" id="sellerOrdersTabBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M3 20c0-3.3 2.7-5 6-5s6 1.7 6 5"/><path d="m16 11 2 2 4-4"/></svg><span>Pedidos dos vendedores</span><span class="tab-new-count" id="sellerOrdersTabNewCount" hidden></span><span class="tab-count" id="sellerOrdersTabCount">0</span></button>
+          <button type="button" class="tab-btn" data-tab="recados" id="sellerMessagesTabBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5c-1.5 0-3-.4-4.2-1.1L3 20l1.1-5.3A8.5 8.5 0 1 1 21 11.5Z"/><path d="M8.5 10.5h7M8.5 13.5h4"/></svg><span>Recados aos vendedores</span><span class="tab-count" id="sellerMessagesTabCount" title="Recados ainda não lidos">0</span></button>
           <button type="button" class="tab-btn" data-tab="comissoes" id="commissionsTabBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 5 5 19"/><circle cx="7.5" cy="7.5" r="2.5"/><circle cx="16.5" cy="16.5" r="2.5"/></svg><span>Comissões</span></button>
           <button type="button" class="tab-btn" data-tab="relatorio" id="reportTabBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10"/><path d="M10 20V4"/><path d="M16 20v-7"/><path d="M22 20H2"/></svg><span>Relatório de vendas</span></button>
         </div>
@@ -4461,6 +4531,48 @@ body:has(#storeView[hidden]) .freight-banner{display:none}
         <p class="admin-list-count" id="sellerOrdersCountLine" aria-live="polite"></p>
       </div>
       <div id="adminSellerOrderList"></div>
+    </div>
+
+    <!-- Recados aos vendedores (caixa de mensagens do administrador) -->
+    <div id="tab-recados" hidden>
+      <div class="admin-section-head">
+        <div>
+          <h3>Recados aos vendedores <span class="tab-count" id="sellerMessagesHeadCount">0</span></h3>
+          <p>Escolha o vendedor (ou <b>Todos</b>), veja a conversa e mande o recado. Ele aparece na área do vendedor e aqui você vê se já foi <b>lido</b>.</p>
+        </div>
+        <button type="button" class="btn btn-ghost" id="refreshSellerMessagesBtn">Atualizar recados</button>
+      </div>
+      <div class="panel-card admin-list-tools">
+        <p class="seller-filter-label" style="margin-top:0">Conversa com</p>
+        <div class="order-status-filters" id="sellerMessageFilters" role="group" aria-label="Escolher o vendedor da conversa"></div>
+        <p class="admin-list-count" id="sellerMessagesCountLine" aria-live="polite"></p>
+      </div>
+      <div class="notice info" id="sellerMessagesNotice" hidden></div>
+      <div class="panel-card chat-card">
+        <div class="chat-head">
+          <span class="chat-head-avatar" id="chatHeadAvatar" aria-hidden="true">T</span>
+          <span class="chat-head-main">
+            <b id="chatHeadName">Todos os vendedores</b>
+            <small id="chatHeadSub">Recados enviados pelo administrador</small>
+          </span>
+        </div>
+        <div class="chat-messages" id="chatMessages" aria-live="polite" aria-label="Conversa de recados"></div>
+        <form class="chat-composer" id="sellerMessageForm" novalidate>
+          <p class="chat-composer-to" id="chatComposerTo">Enviando para: Todos os vendedores</p>
+          <div class="chat-composer-row">
+            <div class="field" id="sm-text-wrap">
+              <label for="sellerMessageText" class="sr-only">Escrever recado</label>
+              <textarea id="sellerMessageText" rows="2" maxlength="1000" placeholder="Escrever recado para todos os vendedores…" aria-label="Escrever recado"></textarea>
+              <span class="error">Escreva o recado antes de enviar.</span>
+            </div>
+            <button type="submit" class="btn btn-orange chat-send-btn" id="sellerMessageSendBtn">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg>
+              <span>Enviar</span>
+            </button>
+          </div>
+          <p class="chat-composer-hint">O recado fica salvo no servidor e aparece na área do vendedor. Quando ele ler, o balão mostra <b>Lido</b>.</p>
+        </form>
+      </div>
     </div>
 
     <!-- Comissões dos vendedores -->
@@ -5621,6 +5733,7 @@ function loadAdminData(){
   /* Lembretes do calendário: leitura própria, para a falta da tabela
      no servidor nunca travar produtos/pedidos/empresas do painel. */
   if(typeof loadReminders === "function") loadReminders();
+  if(typeof loadSellerMessages === "function") loadSellerMessages();
   if(!sb || !adminAuthed) return Promise.resolve(false);
   return Promise.all([
     sb.from("produtos").select("*").order("criado_em", { ascending: true }),
@@ -9764,6 +9877,11 @@ $("logoutBtn").addEventListener("click", function(){
     reminderStorageChecked = false;
     resetReminderForm();
     renderCalendar();
+    sellerMessages = [];
+    sellerMessageTarget = "todos";
+    armedDeleteMessageId = null;
+    if($("sellerMessageText")) $("sellerMessageText").value = "";
+    renderSellerMessages();
     switchAdminTab("pedidos");
     renderAdmin();
     renderAccountUI();
@@ -9786,6 +9904,7 @@ function switchAdminTab(tab){
   $("tab-estoque").hidden = tab !== "estoque";
   $("tab-pedidos").hidden = tab !== "pedidos";
   $("tab-vendedores").hidden = tab !== "vendedores";
+  $("tab-recados").hidden = tab !== "recados";
   $("tab-comissoes").hidden = tab !== "comissoes";
   $("tab-relatorio").hidden = tab !== "relatorio";
   $("tab-clientes").hidden = tab !== "clientes";
@@ -9795,6 +9914,7 @@ function switchAdminTab(tab){
   if(tab === "estoque") renderAdminStock();
   if(tab === "pedidos"){ clearUnseenNewOrders("clientes"); renderAdminOrders(); }
   if(tab === "vendedores"){ clearUnseenNewOrders("vendedores"); renderAdminSellerOrders(); }
+  if(tab === "recados"){ renderSellerMessages(true); loadSellerMessages(); }
   if(tab === "comissoes") renderCommissions();
   if(tab === "relatorio") renderSalesReport();
   if(tab === "clientes") renderAdminCustomers();
@@ -10312,6 +10432,330 @@ reminderSelectedDate = reminderTodayKey();
 })();
 renderCalendar();
 
+/* ---------- Recados aos vendedores (caixa de mensagens) ----------
+   Caixa de conversa do administrador: escolhe o vendedor (Sergio
+   Teixeira, Diogo Teixeira, Vendedor 3) ou Todos, vê os recados em
+   balões e escreve embaixo, igual aplicativo de mensagem.
+   Os recados ficam no servidor da loja (Supabase), na tabela
+   "mensagens_vendedor" (id, vendedor, mensagem, lida, criado_em):
+   o administrador envia com lida=false e, quando o vendedor lê na
+   área dele, o balão passa a mostrar "Lido". */
+var sellerMessages = [];
+var sellerMessageTarget = "todos"; // todos | 1 | 2 | 3
+var armedDeleteMessageId = null;   // recado aguardando confirmação de exclusão
+var sellerMessagesLoaded = false;
+var SELLER_MESSAGE_TARGETS = [
+  { key: "todos", label: "Todos os vendedores", short: "Todos", value: "Todos", avatar: "T" },
+  { key: "1", label: "Sergio Teixeira", short: "Sergio Teixeira", value: "Sergio Teixeira", avatar: "ST" },
+  { key: "2", label: "Diogo Teixeira", short: "Diogo Teixeira", value: "Diogo Teixeira", avatar: "DT" },
+  { key: "3", label: "Vendedor 3", short: "Vendedor 3", value: "Vendedor 3", avatar: "V3" }
+];
+function sellerMessageTargetInfo(key){
+  for(var i = 0; i < SELLER_MESSAGE_TARGETS.length; i++){
+    if(SELLER_MESSAGE_TARGETS[i].key === key) return SELLER_MESSAGE_TARGETS[i];
+  }
+  return SELLER_MESSAGE_TARGETS[0];
+}
+/* Aceita o vendedor gravado como nome ("Sergio Teixeira"), número
+   ("1") ou "Todos", para a conversa abrir certa de qualquer jeito. */
+function sellerMessageKey(raw){
+  var v = String(raw === null || raw === undefined ? "" : raw).trim().toLowerCase();
+  if(v === "todos" || v === "todo" || v === "all" || v === "todos os vendedores") return "todos";
+  if(v === "1" || v === "sergio teixeira" || v === "sergio") return "1";
+  if(v === "2" || v === "diogo teixeira" || v === "diogo") return "2";
+  if(v === "3" || v === "vendedor 3" || v === "vendedor3") return "3";
+  return "outro";
+}
+function normalizeSellerMessage(row){
+  if(!row) return null;
+  var key = sellerMessageKey(row.vendedor);
+  return {
+    id: row.id,
+    vendedor: row.vendedor || "",
+    key: key,
+    paraLabel: key === "outro"
+      ? String(row.vendedor || "Vendedor")
+      : sellerMessageTargetInfo(key).label,
+    mensagem: String(row.mensagem || ""),
+    lida: row.lida === true,
+    criadoEm: row.criado_em || row.created_at || ""
+  };
+}
+function sellerMessageTime(m){
+  var t = m.criadoEm ? new Date(m.criadoEm).getTime() : 0;
+  return isNaN(t) ? 0 : t;
+}
+function sortSellerMessages(list){
+  return list.slice().sort(function(a, b){
+    var diff = sellerMessageTime(a) - sellerMessageTime(b);
+    if(diff) return diff;
+    return String(a.id).localeCompare(String(b.id));
+  });
+}
+/* Conversa aberta: "Todos" mostra todos os recados enviados; um
+   vendedor mostra os recados dele e os enviados para Todos. */
+function visibleSellerMessages(){
+  var list = sellerMessageTarget === "todos"
+    ? sellerMessages.slice()
+    : sellerMessages.filter(function(m){
+        return m.key === sellerMessageTarget || m.key === "todos";
+      });
+  return sortSellerMessages(list);
+}
+function sellerMessageDateLabel(m){
+  if(!m.criadoEm) return "";
+  var d = new Date(m.criadoEm);
+  if(isNaN(d.getTime())) return "";
+  return d.toLocaleString("pt-BR", {
+    day: "2-digit", month: "2-digit", year: "numeric",
+    hour: "2-digit", minute: "2-digit"
+  });
+}
+function sellerMessageDayKey(m){
+  var d = m.criadoEm ? new Date(m.criadoEm) : null;
+  if(!d || isNaN(d.getTime())) return "";
+  return d.getFullYear() + "-" + (d.getMonth() + 1) + "-" + d.getDate();
+}
+function sellerMessageDayLabel(m){
+  var d = new Date(m.criadoEm);
+  var today = new Date();
+  var yesterday = new Date(today.getFullYear(), today.getMonth(), today.getDate() - 1);
+  function sameDay(a, b){
+    return a.getFullYear() === b.getFullYear()
+      && a.getMonth() === b.getMonth() && a.getDate() === b.getDate();
+  }
+  if(sameDay(d, today)) return "Hoje";
+  if(sameDay(d, yesterday)) return "Ontem";
+  var label = d.toLocaleDateString("pt-BR", {
+    weekday: "long", day: "numeric", month: "long", year: "numeric"
+  });
+  return label.charAt(0).toUpperCase() + label.slice(1);
+}
+function sellerMessageBubbleHtml(m){
+  var showTo = sellerMessageTarget === "todos" || m.key === "todos";
+  var confirm = String(armedDeleteMessageId) === String(m.id)
+    ? '<div class="order-delete-confirm chat-confirm"><b>Excluir este recado?</b><br>'
+      + "Para " + esc(m.paraLabel) + ": “" + esc(m.mensagem) + "”"
+      + '<div class="auth-row">'
+      + '<button type="button" class="btn btn-danger-solid" data-confirm-delete-message="' + esc(m.id) + '">Sim, excluir recado</button>'
+      + '<button type="button" class="btn btn-ghost" data-cancel-delete-message="1">Cancelar</button>'
+      + "</div></div>"
+    : "";
+  return '<div class="chat-row">'
+    + '<div class="chat-bubble">'
+    + (showTo ? '<span class="chat-bubble-to">Para: ' + esc(m.paraLabel) + "</span>" : "")
+    + '<p class="chat-bubble-text">' + esc(m.mensagem) + "</p>"
+    + '<div class="chat-bubble-meta"><span>' + esc(sellerMessageDateLabel(m)) + "</span>"
+    + (m.lida
+      ? '<span class="chat-read is-read" title="O vendedor já leu este recado">✓✓ Lido</span>'
+      : '<span class="chat-read not-read" title="O vendedor ainda não leu este recado">Não lido ainda</span>')
+    + "</div></div>"
+    + '<button type="button" class="chat-delete-btn" data-delete-message="' + esc(m.id)
+    + '" aria-label="Excluir recado para ' + esc(m.paraLabel) + '">Excluir recado</button>'
+    + confirm
+    + "</div>";
+}
+function renderSellerMessages(scrollToEnd){
+  var box = $("chatMessages");
+  if(!box) return;
+  var target = sellerMessageTargetInfo(sellerMessageTarget);
+  var visible = visibleSellerMessages();
+  var unreadTotal = sellerMessages.filter(function(m){ return !m.lida; }).length;
+
+  /* Botões de conversa (Todos + cada vendedor), com a quantidade */
+  var filters = $("sellerMessageFilters");
+  if(filters){
+    filters.innerHTML = SELLER_MESSAGE_TARGETS.map(function(t){
+      var count = t.key === "todos"
+        ? sellerMessages.length
+        : sellerMessages.filter(function(m){
+            return m.key === t.key || m.key === "todos";
+          }).length;
+      var active = sellerMessageTarget === t.key;
+      return '<button type="button" class="status-chip '
+        + (t.key === "todos" ? "status-chip-todos" : "status-chip-novo")
+        + (active ? " active" : "") + '" data-message-target="' + t.key
+        + '" aria-pressed="' + (active ? "true" : "false") + '">'
+        + esc(t.short) + '<span class="status-chip-count">' + count + "</span></button>";
+    }).join("");
+  }
+  if($("sellerMessagesTabCount")) $("sellerMessagesTabCount").textContent = unreadTotal;
+  if($("sellerMessagesHeadCount")) $("sellerMessagesHeadCount").textContent = sellerMessages.length;
+  if($("chatHeadAvatar")) $("chatHeadAvatar").textContent = target.avatar;
+  if($("chatHeadName")) $("chatHeadName").textContent = target.label;
+  if($("chatHeadSub")){
+    $("chatHeadSub").textContent = sellerMessageTarget === "todos"
+      ? "Todos os recados enviados aos vendedores"
+      : "Recados para " + target.label + " (e os enviados para Todos)";
+  }
+  if($("chatComposerTo")){
+    $("chatComposerTo").textContent = "Enviando para: " + target.label;
+  }
+  var input = $("sellerMessageText");
+  if(input){
+    input.placeholder = sellerMessageTarget === "todos"
+      ? "Escrever recado para todos os vendedores…"
+      : "Escrever recado para " + target.label + "…";
+  }
+  if($("sellerMessagesCountLine")){
+    $("sellerMessagesCountLine").textContent = !sellerMessagesLoaded
+      ? "Carregando os recados do servidor…"
+      : visible.length === 0
+        ? "Nenhum recado nesta conversa ainda."
+        : visible.length + (visible.length === 1 ? " recado" : " recados")
+          + " nesta conversa · " + unreadTotal
+          + (unreadTotal === 1 ? " ainda não lido no total." : " ainda não lidos no total.");
+  }
+
+  /* Balões da conversa, do mais antigo para o mais novo */
+  var nearBottom = box.scrollHeight - box.scrollTop - box.clientHeight < 140;
+  if(!visible.length){
+    box.innerHTML = '<div class="chat-empty"><b>Nenhum recado ainda</b>'
+      + (sellerMessageTarget === "todos"
+        ? "Escreva o primeiro recado aqui embaixo e toque em <b>Enviar</b> — ele vai para os 3 vendedores."
+        : "Escreva o primeiro recado para <b>" + esc(target.label)
+          + "</b> aqui embaixo e toque em <b>Enviar</b>.")
+      + "</div>";
+    return;
+  }
+  var html = "";
+  var lastDay = "";
+  visible.forEach(function(m){
+    var day = sellerMessageDayKey(m);
+    if(day && day !== lastDay){
+      html += '<span class="chat-day">' + esc(sellerMessageDayLabel(m)) + "</span>";
+      lastDay = day;
+    }
+    html += sellerMessageBubbleHtml(m);
+  });
+  box.innerHTML = html;
+  if(scrollToEnd || nearBottom) box.scrollTop = box.scrollHeight;
+}
+/* Lê os recados do servidor. Nunca derruba o resto do painel: se a
+   leitura falhar, avisa na aba e mantém o que já estava na tela. */
+function loadSellerMessages(){
+  if(!adminAuthed) return Promise.resolve(false);
+  if(!sb){
+    sellerMessagesLoaded = true;
+    renderSellerMessages();
+    return Promise.resolve(false);
+  }
+  return sb.from("mensagens_vendedor").select("*")
+    .order("criado_em", { ascending: true })
+    .then(function(res){
+      if(res.error) throw res.error;
+      sellerMessages = (res.data || []).map(normalizeSellerMessage)
+        .filter(function(m){ return m && m.id !== null && m.id !== undefined && m.mensagem; });
+      sellerMessagesLoaded = true;
+      var notice = $("sellerMessagesNotice");
+      if(notice) notice.hidden = true;
+      renderSellerMessages();
+      return true;
+    })
+    .catch(function(){
+      sellerMessagesLoaded = true;
+      var notice = $("sellerMessagesNotice");
+      if(notice){
+        notice.hidden = false;
+        notice.innerHTML = "<b>Não foi possível carregar os recados do servidor agora.</b> "
+          + "Confira sua internet e toque em <b>Atualizar recados</b>.";
+      }
+      renderSellerMessages();
+      return false;
+    });
+}
+function sendSellerMessage(){
+  var input = $("sellerMessageText");
+  var texto = input ? input.value.trim().slice(0, 1000) : "";
+  var target = sellerMessageTargetInfo(sellerMessageTarget);
+  $("sm-text-wrap").classList.toggle("invalid", !texto);
+  if(!texto){
+    toast("Escreva o recado antes de enviar");
+    if(input) input.focus();
+    return;
+  }
+  if(!sb || !adminAuthed){
+    toast("Entre no painel do administrador para mandar o recado");
+    return;
+  }
+  var btn = $("sellerMessageSendBtn");
+  if(btn) btn.disabled = true;
+  sb.from("mensagens_vendedor")
+    .insert({ vendedor: target.value, mensagem: texto, lida: false })
+    .select().single()
+    .then(function(res){
+      if(res.error) throw res.error;
+      var saved = normalizeSellerMessage(res.data);
+      if(saved) sellerMessages.push(saved);
+      sellerMessagesLoaded = true;
+      if(input) input.value = "";
+      $("sm-text-wrap").classList.remove("invalid");
+      renderSellerMessages(true);
+      toast(sellerMessageTarget === "todos"
+        ? "Recado enviado para todos os vendedores"
+        : "Recado enviado para " + target.label);
+    })
+    .catch(function(){
+      toast("Não foi possível enviar o recado. Confira sua internet e tente de novo.");
+    })
+    .then(function(){ if(btn) btn.disabled = false; });
+}
+function deleteSellerMessage(id){
+  armedDeleteMessageId = null;
+  sellerMessages = sellerMessages.filter(function(m){
+    return String(m.id) !== String(id);
+  });
+  renderSellerMessages();
+  if(!sb) return;
+  sb.from("mensagens_vendedor").delete().eq("id", id)
+    .then(function(res){
+      if(res.error) throw res.error;
+      toast("Recado excluído");
+    })
+    .catch(function(){
+      toast("Não foi possível excluir no servidor. Confira sua internet e tente de novo.");
+      loadSellerMessages();
+    });
+}
+$("sellerMessageFilters").addEventListener("click", function(ev){
+  var btn = ev.target.closest("[data-message-target]");
+  if(!btn) return;
+  sellerMessageTarget = btn.getAttribute("data-message-target");
+  armedDeleteMessageId = null;
+  renderSellerMessages(true);
+});
+$("chatMessages").addEventListener("click", function(ev){
+  var delBtn = ev.target.closest("[data-delete-message]");
+  if(delBtn){
+    armedDeleteMessageId = delBtn.getAttribute("data-delete-message");
+    renderSellerMessages();
+    return;
+  }
+  var confirmBtn = ev.target.closest("[data-confirm-delete-message]");
+  if(confirmBtn){
+    deleteSellerMessage(confirmBtn.getAttribute("data-confirm-delete-message"));
+    return;
+  }
+  if(ev.target.closest("[data-cancel-delete-message]")){
+    armedDeleteMessageId = null;
+    renderSellerMessages();
+  }
+});
+$("sellerMessageForm").addEventListener("submit", function(ev){
+  ev.preventDefault();
+  sendSellerMessage();
+});
+$("sellerMessageText").addEventListener("input", function(){
+  $("sm-text-wrap").classList.remove("invalid");
+});
+$("refreshSellerMessagesBtn").addEventListener("click", function(){
+  loadSellerMessages().then(function(ok){
+    if(ok) toast("Recados atualizados");
+  });
+});
+/* Estado inicial da caixa de recados (antes de entrar no painel) */
+renderSellerMessages();
+
 /* Foto do produto: reduz no aparelho e envia ao servidor ao salvar */
 $("pfPhotoFile").addEventListener("change", function(){
   var file = this.files && this.files[0];
@@ -10675,6 +11119,9 @@ if(sb){
       .on("postgres_changes", { event: "*", schema: "public", table: "perfis" }, function(){
         if(adminAuthed) loadAdminData();
       })
+      .on("postgres_changes", { event: "*", schema: "public", table: "mensagens_vendedor" }, function(){
+        if(adminAuthed) loadSellerMessages();
+      })
       .subscribe();
   }catch(e){}
   /* E uma conferência periódica, para aparecer mesmo sem aviso ao vivo.
@@ -10689,7 +11136,7 @@ if(sb){
       var typing = panelVisible && active
         && /^(INPUT|TEXTAREA|SELECT)$/.test(active.tagName || "")
         && $("adminPanel").contains(active);
-      if(!typing && !(panelVisible && (armedDeleteOrderId || armedDeleteCustomerId || armedDeleteReminderId))) loadAdminData();
+      if(!typing && !(panelVisible && (armedDeleteOrderId || armedDeleteCustomerId || armedDeleteReminderId || armedDeleteMessageId))) loadAdminData();
     }
   }, 30000);
   document.addEventListener("visibilitychange", function(){
