@@ -3920,6 +3920,94 @@ body:has(#storeView[hidden]) .freight-banner{display:none}
   #storeView .dept-card{transition:none}
   #storeView .dept-card:hover{transform:none}
 }
+
+/* ---------- Calendário de lembretes (administrador) ---------- */
+#tab-calendario .cal-layout{display:grid;gap:16px;align-items:start}
+#tab-calendario .panel-card{margin-bottom:0}
+.cal-head{display:flex;align-items:center;gap:9px;margin-bottom:14px}
+.cal-month{font-family:"Archivo",sans-serif;font-weight:900;font-size:1.28rem;letter-spacing:-.01em;color:var(--green-dark);margin:0 auto 0 2px;line-height:1.15}
+.cal-nav-btn{
+  width:46px;height:46px;flex:none;border-radius:12px;border:1.5px solid var(--line);
+  background:var(--surface);color:var(--green-dark);font-size:1.5rem;font-weight:800;
+  display:grid;place-items:center;line-height:1;
+}
+.cal-nav-btn:hover{border-color:var(--orange);color:var(--orange-dark)}
+.cal-today-btn{flex:none;padding:11px 16px}
+.cal-weekdays{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin-bottom:6px}
+.cal-weekdays span{text-align:center;font-size:.74rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);padding:2px 0}
+.cal-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+.cal-day{
+  min-height:66px;border:1.5px solid var(--line);border-radius:13px;background:var(--surface);
+  padding:7px 8px;text-align:left;display:flex;flex-direction:column;gap:3px;color:var(--ink);
+  font:inherit;min-width:0;
+}
+.cal-day:hover{border-color:var(--orange)}
+.cal-day .cal-num{font-family:"Archivo",sans-serif;font-weight:800;font-size:1rem;line-height:1.1}
+.cal-day .cal-today-tag{font-size:.64rem;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:var(--orange-dark)}
+.cal-day.other-month{opacity:.42;background:var(--surface2)}
+.cal-day.today{border:2.5px solid var(--orange);background:var(--orange-soft)}
+.cal-day.today .cal-num{color:var(--orange-dark)}
+.cal-day.selected{background:var(--green-dark);border-color:var(--green-dark);color:#fff}
+.cal-day.selected .cal-num{color:#fff}
+.cal-day.selected .cal-today-tag{color:#ffb27a}
+.cal-day.selected.today{box-shadow:inset 0 0 0 2px var(--orange)}
+.cal-dots{display:flex;align-items:center;gap:3px;margin-top:auto;min-height:9px}
+.cal-dots i{width:8px;height:8px;border-radius:50%;background:var(--orange);flex:none}
+.cal-day.selected .cal-dots i{background:#ffb27a}
+.cal-dots .cal-more{font-size:.68rem;font-weight:800;color:var(--orange-dark)}
+.cal-day.selected .cal-dots .cal-more{color:#ffb27a}
+.cal-day-titles{display:none}
+.cal-hint{color:var(--muted);font-size:.87rem;line-height:1.5;margin:13px 0 0}
+.reminder-list{display:grid;gap:10px}
+.reminder-item{
+  display:flex;gap:12px;align-items:flex-start;background:var(--surface);
+  border:1px solid var(--line);border-top:3px solid var(--orange);border-radius:14px;padding:13px 14px;
+}
+.reminder-date{
+  flex:none;width:52px;text-align:center;background:var(--green-dark);color:#fff;
+  border-radius:11px;padding:7px 2px 6px;line-height:1.1;
+}
+.reminder-date b{display:block;font-family:"Archivo",sans-serif;font-size:1.25rem;font-weight:900}
+.reminder-date span{display:block;font-size:.68rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#ffb27a;margin-top:2px}
+.reminder-main{flex:1;min-width:0}
+.reminder-main b{display:block;line-height:1.35;word-break:break-word}
+.reminder-main small{color:var(--muted);display:block;font-size:.84rem;line-height:1.45;margin-top:2px;word-break:break-word}
+.reminder-main .reminder-when{color:var(--orange-dark);font-weight:800}
+.reminder-actions{display:flex;flex-direction:column;gap:6px;flex:none}
+.reminder-actions .btn{padding:8px 13px;font-size:.82rem;min-height:38px;border-radius:10px}
+.reminder-confirm{grid-column:1/-1}
+.reminder-item-wrap{display:grid}
+.reminder-empty{
+  text-align:center;color:var(--muted);padding:24px 16px;background:var(--surface2);
+  border:1.5px dashed var(--line);border-radius:14px;line-height:1.55;font-size:.92rem;
+}
+.reminder-empty b{color:var(--ink);display:block;margin-bottom:4px;font-size:1rem}
+.reminder-form{margin-top:18px;border-top:1.5px dashed var(--line);padding-top:16px}
+.reminder-form-title{font-family:"Archivo",sans-serif;font-weight:800;font-size:1.02rem;color:var(--green-dark);margin:0 0 13px}
+.reminder-form-actions{display:flex;gap:9px;flex-wrap:wrap}
+.reminder-form-actions .btn{flex:1;min-width:150px;padding:14px}
+@media (min-width:1024px){
+  #tab-calendario .cal-layout{grid-template-columns:minmax(0,1.12fr) minmax(330px,.88fr);gap:18px}
+  .cal-day{min-height:98px;padding:9px 10px;overflow:hidden}
+  .cal-day-titles{display:grid;gap:3px;margin-top:2px;min-width:0}
+  .cal-day-titles span{
+    font-size:.72rem;font-weight:700;line-height:1.3;background:var(--orange-soft);color:var(--ink);
+    border-radius:6px;padding:2px 6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;
+  }
+  .cal-day.selected .cal-day-titles span{background:rgba(255,255,255,.18);color:#fff}
+  .cal-day-titles span.cal-title-more{background:none;color:var(--orange-dark);font-weight:800;padding-left:2px}
+  .cal-day.selected .cal-day-titles span.cal-title-more{color:#ffb27a}
+}
+@media (max-width:430px){
+  .cal-grid,.cal-weekdays{gap:4px}
+  .cal-day{min-height:58px;padding:6px 6px;border-radius:11px}
+  .cal-day .cal-num{font-size:.92rem}
+  .cal-month{font-size:1.12rem}
+  .cal-nav-btn{width:42px;height:44px}
+  .cal-today-btn{padding:11px 12px}
+  .reminder-item{padding:12px}
+  .reminder-date{width:46px}
+}
 </style>
 </head>
 <body>
@@ -4195,6 +4283,12 @@ body:has(#storeView[hidden]) .freight-banner{display:none}
           <button type="button" class="tab-btn" data-tab="produtos" id="productsTabBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 8 12 3 3 8v8l9 5 9-5V8Z"/><path d="m3 8 9 5 9-5"/><path d="M12 13v8"/></svg><span>Produtos</span><span class="tab-count" id="productsTabCount">0</span></button>
           <button type="button" class="tab-btn" data-tab="estoque" id="stockTabBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18"/><path d="M5 21V9l7-5 7 5v12"/><path d="M9 21v-6h6v6"/><path d="M9 10h.01M15 10h.01"/></svg><span>Estoque</span><span class="tab-count" id="stockTabCount">0</span></button>
           <button type="button" class="tab-btn tab-btn-wide" data-tab="clientes" id="customersTabBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16"/><path d="M16 9h3a1 1 0 0 1 1 1v11"/><path d="M2 21h20"/><path d="M8 7h2m-2 4h2m-2 4h2"/></svg><span>Empresas cadastradas</span><span class="tab-count" id="customersTabCount">0</span></button>
+        </div>
+      </div>
+      <div class="tabs-group" role="group" aria-label="Organização">
+        <p class="tabs-group-title">Organização</p>
+        <div class="tabs-group-btns">
+          <button type="button" class="tab-btn tab-btn-wide" data-tab="calendario" id="calendarTabBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/><path d="M7.5 14h.01M12 14h.01M16.5 14h.01M7.5 17.5h.01M12 17.5h.01"/></svg><span>Calendário</span><span class="tab-count" id="calendarTabCount">0</span></button>
         </div>
       </div>
       <div class="tabs-group" role="group" aria-label="Configurações">
@@ -4608,6 +4702,66 @@ body:has(#storeView[hidden]) .freight-banner{display:none}
           </div>
           <button type="submit" class="btn btn-green">Salvar nova senha do administrador</button>
         </form>
+      </div>
+    </div>
+
+    <!-- Calendário de lembretes -->
+    <div id="tab-calendario" hidden>
+      <div class="admin-section-head">
+        <div><h3>Calendário <span class="tab-count" id="calendarHeadCount">0</span></h3><p>Organize os dias e os lembretes da loja. Toque num dia para ver e adicionar lembretes daquele dia.</p></div>
+        <button type="button" class="btn btn-ghost" id="newReminderBtn">+ Novo lembrete</button>
+      </div>
+      <div class="notice info" id="reminderStorageNotice" hidden></div>
+      <div class="cal-layout">
+        <div class="panel-card cal-card">
+          <div class="cal-head">
+            <button type="button" class="cal-nav-btn" id="calPrevBtn" aria-label="Mês anterior">‹</button>
+            <p class="cal-month" id="calMonthLabel"></p>
+            <button type="button" class="btn btn-ghost cal-today-btn" id="calTodayBtn">Hoje</button>
+            <button type="button" class="cal-nav-btn" id="calNextBtn" aria-label="Próximo mês">›</button>
+          </div>
+          <div class="cal-weekdays" aria-hidden="true"><span>Dom</span><span>Seg</span><span>Ter</span><span>Qua</span><span>Qui</span><span>Sex</span><span>Sáb</span></div>
+          <div class="cal-grid" id="calGrid" role="group" aria-label="Calendário mensal — toque num dia para ver os lembretes"></div>
+          <p class="cal-hint">O dia de <b>hoje</b> fica marcado em laranja. Os pontinhos laranja mostram os dias que já têm lembrete.</p>
+        </div>
+        <div class="cal-side" style="display:grid;gap:16px;align-items:start">
+          <div class="panel-card" id="reminderDayCard">
+            <h3 id="reminderDayTitle">Lembretes do dia</h3>
+            <div class="reminder-list" id="reminderDayList"></div>
+            <form class="reminder-form" id="reminderForm" novalidate>
+              <p class="reminder-form-title" id="reminderFormTitle">Adicionar lembrete</p>
+              <div class="field" id="rf-title-wrap">
+                <label for="reminderTitle">Título do lembrete <span class="req">*</span></label>
+                <input type="text" id="reminderTitle" maxlength="120" placeholder="Ex.: Pagar fornecedor, entrega do mercado…" autocomplete="off" />
+                <span class="error">Escreva o título do lembrete.</span>
+              </div>
+              <div class="form-2col">
+                <div class="field" id="rf-date-wrap">
+                  <label for="reminderDate">Dia <span class="req">*</span></label>
+                  <input type="date" id="reminderDate" />
+                  <span class="error">Escolha o dia do lembrete.</span>
+                </div>
+                <div class="field" id="rf-time-wrap">
+                  <label for="reminderTime">Hora (opcional)</label>
+                  <input type="time" id="reminderTime" />
+                  <span class="hint">Deixe em branco se for o dia todo.</span>
+                </div>
+              </div>
+              <div class="field" id="rf-note-wrap">
+                <label for="reminderNote">Observação (opcional)</label>
+                <textarea id="reminderNote" maxlength="500" rows="3" placeholder="Ex.: levar o boleto, falar com o Sergio…"></textarea>
+              </div>
+              <div class="reminder-form-actions">
+                <button type="submit" class="btn btn-orange" id="reminderSubmitBtn">Salvar lembrete</button>
+                <button type="button" class="btn btn-ghost" id="reminderCancelEditBtn" hidden>Cancelar edição</button>
+              </div>
+            </form>
+          </div>
+          <div class="panel-card">
+            <h3>Próximos lembretes</h3>
+            <div class="reminder-list" id="reminderUpcomingList"></div>
+          </div>
+        </div>
       </div>
     </div>
   </div>
@@ -5464,6 +5618,9 @@ function loadCustomersFromServer(){
     });
 }
 function loadAdminData(){
+  /* Lembretes do calendário: leitura própria, para a falta da tabela
+     no servidor nunca travar produtos/pedidos/empresas do painel. */
+  if(typeof loadReminders === "function") loadReminders();
   if(!sb || !adminAuthed) return Promise.resolve(false);
   return Promise.all([
     sb.from("produtos").select("*").order("criado_em", { ascending: true }),
@@ -7663,6 +7820,7 @@ function renderAdmin(){
   renderCategories();
   renderCommissions();
   renderSalesReport();
+  if(typeof renderCalendar === "function") renderCalendar();
   updateNewOrderAlertUI();
 }
 function renderAdminStats(){
@@ -9602,6 +9760,10 @@ $("logoutBtn").addEventListener("click", function(){
     if($("customerEditForm")) $("customerEditForm").reset();
     if($("customerEditCard")) $("customerEditCard").hidden = true;
     resetProductForm();
+    reminders = [];
+    reminderStorageChecked = false;
+    resetReminderForm();
+    renderCalendar();
     switchAdminTab("pedidos");
     renderAdmin();
     renderAccountUI();
@@ -9629,12 +9791,14 @@ function switchAdminTab(tab){
   $("tab-clientes").hidden = tab !== "clientes";
   $("tab-pagamentos").hidden = tab !== "pagamentos";
   $("tab-senha").hidden = tab !== "senha";
+  $("tab-calendario").hidden = tab !== "calendario";
   if(tab === "estoque") renderAdminStock();
   if(tab === "pedidos"){ clearUnseenNewOrders("clientes"); renderAdminOrders(); }
   if(tab === "vendedores"){ clearUnseenNewOrders("vendedores"); renderAdminSellerOrders(); }
   if(tab === "comissoes") renderCommissions();
   if(tab === "relatorio") renderSalesReport();
   if(tab === "clientes") renderAdminCustomers();
+  if(tab === "calendario") renderCalendar();
   loadAdminData();
 }
 for(var tb=0; tb<tabBtns.length; tb++){
@@ -9655,6 +9819,498 @@ for(var sbI=0; sbI<statBtns.length; sbI++){
     if(secao) secao.scrollIntoView({ behavior:"smooth", block:"start" });
   });
 }
+
+/* ---------- Calendário de lembretes do administrador ----------
+   Lembretes (título, dia, hora opcional e observação) só do painel do
+   administrador. Eles são salvos no servidor da loja (Supabase), na
+   tabela "lembretes", para aparecer em qualquer aparelho.
+
+   ATENÇÃO: pelo site (chave pública) não dá para criar a tabela — criar
+   tabela é comando de banco de dados, só pelo painel do Supabase
+   (SQL Editor). Enquanto a tabela não existir, os lembretes ficam
+   salvos NESTE APARELHO (localStorage) e a aba Calendário avisa isso
+   na tela. Assim que a tabela for criada com o SQL abaixo, o código
+   passa a salvar no servidor sozinho e envia para lá os lembretes que
+   estavam neste aparelho — sem precisar mexer no site de novo.
+
+   SQL para criar a tabela (rodar uma vez no SQL Editor do Supabase):
+
+     create table public.lembretes (
+       id uuid primary key default gen_random_uuid(),
+       titulo text not null,
+       data date not null,
+       hora time,
+       observacao text not null default '',
+       criado_em timestamptz not null default now()
+     );
+     alter table public.lembretes enable row level security;
+     create policy "lembretes so do administrador"
+       on public.lembretes
+       for all to authenticated
+       using ((auth.jwt() ->> 'email') = 'pecaleva26@gmail.com')
+       with check ((auth.jwt() ->> 'email') = 'pecaleva26@gmail.com');
+
+   Com essa regra, só o administrador logado lê, cria, edita e exclui
+   lembretes; empresas e visitantes não têm acesso à tabela. */
+var reminders = [];                 // [{id, titulo, data, hora, observacao}]
+var reminderStorageMode = "local";  // "local" (neste aparelho) | "servidor"
+var reminderStorageChecked = false; // já tentou ler do servidor nesta sessão
+var reminderMonthCursor = null;     // Date no dia 1 do mês exibido
+var reminderSelectedDate = "";      // dia tocado, "AAAA-MM-DD"
+var editingReminderId = null;
+var armedDeleteReminderId = null;   // lembrete aguardando confirmação de exclusão
+var REMINDERS_LOCAL_KEY = "peca-leve-lembretes-admin";
+
+function reminderPad2(n){ return (n < 10 ? "0" : "") + n; }
+function reminderDateKey(y, m, d){
+  return y + "-" + reminderPad2(m + 1) + "-" + reminderPad2(d);
+}
+function reminderTodayKey(){
+  var now = new Date();
+  return reminderDateKey(now.getFullYear(), now.getMonth(), now.getDate());
+}
+function parseReminderDateKey(key){
+  var m = String(key || "").match(/^(\d{4})-(\d{2})-(\d{2})$/);
+  if(!m) return null;
+  var y = Number(m[1]), mo = Number(m[2]) - 1, d = Number(m[3]);
+  var dt = new Date(y, mo, d);
+  if(dt.getFullYear() !== y || dt.getMonth() !== mo || dt.getDate() !== d) return null;
+  return dt;
+}
+function reminderSort(a, b){
+  if(a.data !== b.data) return a.data < b.data ? -1 : 1;
+  var ha = a.hora || "", hb = b.hora || "";
+  if(ha !== hb) return ha < hb ? -1 : 1;
+  return String(a.titulo || "").localeCompare(String(b.titulo || ""), "pt-BR");
+}
+function normalizeReminder(raw){
+  if(!raw) return null;
+  var data = String(raw.data || "").slice(0, 10);
+  if(!parseReminderDateKey(data)) return null;
+  var hora = String(raw.hora || "").slice(0, 5);
+  if(!/^([01]\d|2[0-3]):[0-5]\d$/.test(hora)) hora = "";
+  return {
+    id: String(raw.id || ""),
+    titulo: String(raw.titulo || "").trim().slice(0, 120),
+    data: data,
+    hora: hora,
+    observacao: String(raw.observacao || "").trim().slice(0, 500)
+  };
+}
+function readLocalReminders(){
+  try{
+    var parsed = JSON.parse(window.localStorage.getItem(REMINDERS_LOCAL_KEY) || "[]");
+    if(!Array.isArray(parsed)) return [];
+    return parsed.map(normalizeReminder)
+      .filter(function(r){ return r && r.id && r.titulo; })
+      .sort(reminderSort);
+  }catch(e){ return []; }
+}
+function writeLocalReminders(list){
+  try{ window.localStorage.setItem(REMINDERS_LOCAL_KEY, JSON.stringify(list)); }catch(e){}
+}
+function upsertLocalReminder(reminder){
+  var list = readLocalReminders().filter(function(r){ return r.id !== reminder.id; });
+  list.push(reminder);
+  writeLocalReminders(list.sort(reminderSort));
+}
+function removeLocalReminder(id){
+  writeLocalReminders(readLocalReminders().filter(function(r){ return r.id !== id; }));
+}
+function newReminderId(){
+  if(window.crypto && typeof window.crypto.randomUUID === "function")
+    return window.crypto.randomUUID();
+  return "xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx".replace(/[xy]/g, function(c){
+    var r = Math.floor(Math.random() * 16);
+    return (c === "x" ? r : (r & 0x3) | 0x8).toString(16);
+  });
+}
+function reminderToRow(r){
+  return {
+    id: r.id, titulo: r.titulo, data: r.data,
+    hora: r.hora ? r.hora : null, observacao: r.observacao || ""
+  };
+}
+/* Lê os lembretes: primeiro tenta o servidor (tabela lembretes); se a
+   tabela ainda não existir ou não houver conexão, usa os salvos neste
+   aparelho. Nunca derruba o resto do painel. */
+function loadReminders(){
+  if(!adminAuthed) return Promise.resolve(false);
+  var local = readLocalReminders();
+  if(!sb){
+    reminderStorageMode = "local";
+    reminderStorageChecked = true;
+    reminders = local;
+    renderCalendar();
+    return Promise.resolve(false);
+  }
+  return sb.from("lembretes").select("*")
+    .order("data", { ascending: true })
+    .then(function(res){
+      if(res.error) throw res.error;
+      reminderStorageMode = "servidor";
+      reminderStorageChecked = true;
+      var server = (res.data || []).map(normalizeReminder)
+        .filter(function(r){ return r && r.id && r.titulo; });
+      var serverIds = {};
+      server.forEach(function(r){ serverIds[r.id] = true; });
+      /* Lembretes criados neste aparelho antes da tabela existir sobem
+         para o servidor agora, para aparecer nos outros aparelhos. */
+      var extras = local.filter(function(r){ return !serverIds[r.id]; });
+      reminders = server.concat(extras).sort(reminderSort);
+      renderCalendar();
+      if(extras.length){
+        sb.from("lembretes").upsert(extras.map(reminderToRow))
+          .then(function(up){
+            if(!up.error) writeLocalReminders([]);
+          })
+          .catch(function(){});
+      }
+      return true;
+    })
+    .catch(function(){
+      reminderStorageMode = "local";
+      reminderStorageChecked = true;
+      reminders = local;
+      renderCalendar();
+      return false;
+    });
+}
+function upcomingReminders(){
+  var today = reminderTodayKey();
+  return reminders.filter(function(r){ return r.data >= today; }).sort(reminderSort);
+}
+function reminderDayLabel(key, withYear){
+  var dt = parseReminderDateKey(key);
+  if(!dt) return key;
+  var label = dt.toLocaleDateString("pt-BR", withYear
+    ? { weekday: "long", day: "numeric", month: "long", year: "numeric" }
+    : { weekday: "long", day: "numeric", month: "long" });
+  return label.charAt(0).toUpperCase() + label.slice(1);
+}
+function reminderItemHtml(r){
+  var dt = parseReminderDateKey(r.data);
+  var monthShort = dt
+    ? dt.toLocaleDateString("pt-BR", { month: "short" }).replace(".", "")
+    : "";
+  var when = reminderDayLabel(r.data, false)
+    + (r.data === reminderTodayKey() ? " (hoje)" : "")
+    + (r.hora ? " · às " + r.hora : " · dia todo");
+  var confirm = armedDeleteReminderId === r.id
+    ? '<div class="order-delete-confirm reminder-confirm"><b>Excluir este lembrete?</b><br>'
+      + esc(r.titulo) + " — " + esc(reminderDayLabel(r.data, true))
+      + (r.hora ? ", às " + esc(r.hora) : "")
+      + '.<div class="auth-row">'
+      + '<button type="button" class="btn btn-danger-solid" data-confirm-delete-reminder="' + esc(r.id) + '">Sim, excluir lembrete</button>'
+      + '<button type="button" class="btn btn-ghost" data-cancel-delete-reminder="1">Cancelar</button>'
+      + "</div></div>"
+    : "";
+  return '<div class="reminder-item-wrap"><div class="reminder-item">'
+    + '<div class="reminder-date" aria-hidden="true"><b>' + (dt ? dt.getDate() : "?") + "</b><span>"
+    + esc(monthShort) + "</span></div>"
+    + '<div class="reminder-main"><b>' + esc(r.titulo) + "</b>"
+    + '<small class="reminder-when">' + esc(when) + "</small>"
+    + (r.observacao ? "<small>" + esc(r.observacao) + "</small>" : "")
+    + "</div>"
+    + '<div class="reminder-actions">'
+    + '<button type="button" class="btn btn-ghost" data-edit-reminder="' + esc(r.id) + '">Editar</button>'
+    + '<button type="button" class="btn btn-danger" data-delete-reminder="' + esc(r.id) + '">Excluir</button>'
+    + "</div></div>" + confirm + "</div>";
+}
+function renderCalendar(){
+  var grid = $("calGrid");
+  if(!grid) return;
+  if(!reminderMonthCursor){
+    var now = new Date();
+    reminderMonthCursor = new Date(now.getFullYear(), now.getMonth(), 1);
+  }
+  if(!reminderSelectedDate) reminderSelectedDate = reminderTodayKey();
+  var today = reminderTodayKey();
+  var cursor = reminderMonthCursor;
+  var monthLabel = cursor.toLocaleDateString("pt-BR", { month: "long", year: "numeric" });
+  $("calMonthLabel").textContent =
+    monthLabel.charAt(0).toUpperCase() + monthLabel.slice(1);
+
+  var byDate = {};
+  reminders.forEach(function(r){
+    if(!byDate[r.data]) byDate[r.data] = [];
+    byDate[r.data].push(r);
+  });
+  Object.keys(byDate).forEach(function(k){ byDate[k].sort(reminderSort); });
+
+  var year = cursor.getFullYear(), month = cursor.getMonth();
+  var firstWeekday = new Date(year, month, 1).getDay();
+  var daysInMonth = new Date(year, month + 1, 0).getDate();
+  var totalCells = Math.ceil((firstWeekday + daysInMonth) / 7) * 7;
+  var html = "";
+  for(var i = 0; i < totalCells; i++){
+    var dt = new Date(year, month, 1 - firstWeekday + i);
+    var key = reminderDateKey(dt.getFullYear(), dt.getMonth(), dt.getDate());
+    var dayReminders = byDate[key] || [];
+    var classes = "cal-day"
+      + (dt.getMonth() !== month ? " other-month" : "")
+      + (key === today ? " today" : "")
+      + (key === reminderSelectedDate ? " selected" : "");
+    var aria = reminderDayLabel(key, true)
+      + (key === today ? ", hoje" : "")
+      + (dayReminders.length
+          ? ", " + dayReminders.length + (dayReminders.length === 1 ? " lembrete" : " lembretes")
+          : ", sem lembretes");
+    var titles = "";
+    if(dayReminders.length){
+      titles = '<span class="cal-day-titles">'
+        + dayReminders.slice(0, 2).map(function(r){
+            return "<span>" + esc((r.hora ? r.hora + " " : "") + r.titulo) + "</span>";
+          }).join("")
+        + (dayReminders.length > 2
+            ? '<span class="cal-title-more">+' + (dayReminders.length - 2) + " lembrete(s)</span>"
+            : "")
+        + "</span>";
+    }
+    var dots = '<span class="cal-dots" aria-hidden="true">'
+      + dayReminders.slice(0, 3).map(function(){ return "<i></i>"; }).join("")
+      + (dayReminders.length > 3
+          ? '<span class="cal-more">+' + (dayReminders.length - 3) + "</span>" : "")
+      + "</span>";
+    html += '<button type="button" class="' + classes + '" data-cal-day="' + key + '"'
+      + ' aria-label="' + esc(aria) + '"'
+      + (key === reminderSelectedDate ? ' aria-current="date"' : "") + ">"
+      + '<span class="cal-num">' + dt.getDate() + "</span>"
+      + (key === today ? '<span class="cal-today-tag">Hoje</span>' : "")
+      + titles + dots + "</button>";
+  }
+  grid.innerHTML = html;
+
+  /* Lembretes do dia tocado */
+  $("reminderDayTitle").textContent = "Lembretes de " + reminderDayLabel(reminderSelectedDate, false).toLowerCase();
+  var dayList = (byDate[reminderSelectedDate] || []).slice().sort(reminderSort);
+  $("reminderDayList").innerHTML = dayList.length
+    ? dayList.map(reminderItemHtml).join("")
+    : '<div class="reminder-empty"><b>Nenhum lembrete neste dia</b>'
+      + "Preencha o formulário abaixo para adicionar um lembrete em "
+      + esc(reminderDayLabel(reminderSelectedDate, false).toLowerCase()) + ".</div>";
+  if(!editingReminderId && $("reminderDate") && !$("reminderDate").value)
+    $("reminderDate").value = reminderSelectedDate;
+
+  /* Próximos lembretes (de hoje em diante) */
+  var upcoming = upcomingReminders();
+  var shown = upcoming.slice(0, 30);
+  $("reminderUpcomingList").innerHTML = shown.length
+    ? shown.map(reminderItemHtml).join("")
+      + (upcoming.length > shown.length
+          ? '<p class="cal-hint">E mais ' + (upcoming.length - shown.length)
+            + " lembrete(s) depois destes — toque nos dias do calendário para ver.</p>"
+          : "")
+    : '<div class="reminder-empty"><b>Nenhum lembrete próximo</b>'
+      + "Toque num dia do calendário e adicione o primeiro lembrete da loja.</div>";
+
+  ["calendarTabCount", "calendarHeadCount"].forEach(function(id){
+    var el = $(id);
+    if(el) el.textContent = upcoming.length;
+  });
+
+  var notice = $("reminderStorageNotice");
+  if(notice){
+    if(!reminderStorageChecked){
+      notice.hidden = true;
+    }else if(reminderStorageMode === "servidor"){
+      notice.hidden = false;
+      notice.innerHTML = "<b>Lembretes salvos no servidor da loja.</b> "
+        + "Eles aparecem em qualquer aparelho em que você entrar no painel do administrador.";
+    }else{
+      notice.hidden = false;
+      notice.innerHTML = "<b>Por enquanto, os lembretes ficam salvos neste aparelho.</b> "
+        + "Assim que a tabela de lembretes for criada no servidor da loja, "
+        + "eles passam a aparecer em qualquer aparelho automaticamente.";
+    }
+  }
+}
+
+function scrollReminderDayCard(){
+  if(window.innerWidth >= 1024) return;
+  var card = $("reminderDayCard");
+  if(card) card.scrollIntoView({ behavior: "smooth", block: "start" });
+}
+function selectReminderDay(key, scroll){
+  var dt = parseReminderDateKey(key);
+  if(!dt) return;
+  reminderSelectedDate = key;
+  reminderMonthCursor = new Date(dt.getFullYear(), dt.getMonth(), 1);
+  armedDeleteReminderId = null;
+  if(!editingReminderId && $("reminderDate")) $("reminderDate").value = key;
+  renderCalendar();
+  if(scroll) scrollReminderDayCard();
+}
+function resetReminderForm(){
+  editingReminderId = null;
+  armedDeleteReminderId = null;
+  var form = $("reminderForm");
+  if(form) form.reset();
+  ["rf-title-wrap", "rf-date-wrap"].forEach(function(id){
+    var el = $(id);
+    if(el) el.classList.remove("invalid");
+  });
+  if($("reminderFormTitle")) $("reminderFormTitle").textContent = "Adicionar lembrete";
+  if($("reminderSubmitBtn")) $("reminderSubmitBtn").textContent = "Salvar lembrete";
+  if($("reminderCancelEditBtn")) $("reminderCancelEditBtn").hidden = true;
+  if($("reminderDate")) $("reminderDate").value = reminderSelectedDate || reminderTodayKey();
+}
+function startEditReminder(id){
+  var found = null;
+  reminders.forEach(function(r){ if(r.id === id) found = r; });
+  if(!found) return;
+  editingReminderId = found.id;
+  armedDeleteReminderId = null;
+  reminderSelectedDate = found.data;
+  var dt = parseReminderDateKey(found.data);
+  if(dt) reminderMonthCursor = new Date(dt.getFullYear(), dt.getMonth(), 1);
+  $("reminderTitle").value = found.titulo;
+  $("reminderDate").value = found.data;
+  $("reminderTime").value = found.hora || "";
+  $("reminderNote").value = found.observacao || "";
+  $("reminderFormTitle").textContent = "Editar lembrete";
+  $("reminderSubmitBtn").textContent = "Salvar alterações";
+  $("reminderCancelEditBtn").hidden = false;
+  renderCalendar();
+  scrollReminderDayCard();
+  $("reminderTitle").focus();
+}
+function applySavedReminder(reminder){
+  reminders = reminders.filter(function(r){ return r.id !== reminder.id; });
+  reminders.push(reminder);
+  reminders.sort(reminderSort);
+  reminderSelectedDate = reminder.data;
+  var dt = parseReminderDateKey(reminder.data);
+  if(dt) reminderMonthCursor = new Date(dt.getFullYear(), dt.getMonth(), 1);
+  resetReminderForm();
+  renderCalendar();
+}
+function saveReminder(reminder){
+  var wasEditing = !!editingReminderId;
+  var btn = $("reminderSubmitBtn");
+  if(btn) btn.disabled = true;
+  function done(){ if(btn) btn.disabled = false; }
+  function saveOnDevice(message){
+    reminderStorageMode = "local";
+    reminderStorageChecked = true;
+    upsertLocalReminder(reminder);
+    applySavedReminder(reminder);
+    toast(message);
+    done();
+  }
+  if(reminderStorageMode === "servidor" && sb){
+    sb.from("lembretes").upsert(reminderToRow(reminder)).select().single()
+      .then(function(res){
+        if(res.error) throw res.error;
+        removeLocalReminder(reminder.id);
+        applySavedReminder(normalizeReminder(res.data) || reminder);
+        toast(wasEditing ? "Lembrete atualizado no servidor" : "Lembrete salvo no servidor");
+        done();
+      })
+      .catch(function(){
+        /* Servidor indisponível: guarda neste aparelho para não perder
+           o lembrete; ele sobe sozinho na próxima leitura do servidor. */
+        saveOnDevice("Sem conexão com o servidor: lembrete salvo neste aparelho");
+      });
+    return;
+  }
+  saveOnDevice(wasEditing
+    ? "Lembrete atualizado neste aparelho"
+    : "Lembrete salvo neste aparelho");
+}
+function deleteReminder(id){
+  var found = null;
+  reminders.forEach(function(r){ if(r.id === id) found = r; });
+  armedDeleteReminderId = null;
+  if(editingReminderId === id) resetReminderForm();
+  reminders = reminders.filter(function(r){ return r.id !== id; });
+  removeLocalReminder(id);
+  renderCalendar();
+  if(reminderStorageMode === "servidor" && sb){
+    sb.from("lembretes").delete().eq("id", id)
+      .then(function(res){
+        if(res.error) throw res.error;
+        toast("Lembrete excluído");
+      })
+      .catch(function(){
+        toast("Não foi possível excluir no servidor. Confira sua internet e tente de novo.");
+        loadReminders();
+      });
+  }else{
+    toast("Lembrete excluído");
+  }
+  return found;
+}
+$("calPrevBtn").addEventListener("click", function(){
+  var c = reminderMonthCursor || new Date();
+  reminderMonthCursor = new Date(c.getFullYear(), c.getMonth() - 1, 1);
+  renderCalendar();
+});
+$("calNextBtn").addEventListener("click", function(){
+  var c = reminderMonthCursor || new Date();
+  reminderMonthCursor = new Date(c.getFullYear(), c.getMonth() + 1, 1);
+  renderCalendar();
+});
+$("calTodayBtn").addEventListener("click", function(){
+  selectReminderDay(reminderTodayKey(), false);
+});
+$("newReminderBtn").addEventListener("click", function(){
+  resetReminderForm();
+  selectReminderDay(reminderSelectedDate || reminderTodayKey(), true);
+  $("reminderTitle").focus();
+});
+$("reminderCancelEditBtn").addEventListener("click", function(){
+  resetReminderForm();
+  renderCalendar();
+});
+$("tab-calendario").addEventListener("click", function(ev){
+  var dayBtn = ev.target.closest("[data-cal-day]");
+  if(dayBtn){ selectReminderDay(dayBtn.getAttribute("data-cal-day"), true); return; }
+  var editBtn = ev.target.closest("[data-edit-reminder]");
+  if(editBtn){ startEditReminder(editBtn.getAttribute("data-edit-reminder")); return; }
+  var delBtn = ev.target.closest("[data-delete-reminder]");
+  if(delBtn){
+    armedDeleteReminderId = delBtn.getAttribute("data-delete-reminder");
+    renderCalendar();
+    return;
+  }
+  var confirmBtn = ev.target.closest("[data-confirm-delete-reminder]");
+  if(confirmBtn){ deleteReminder(confirmBtn.getAttribute("data-confirm-delete-reminder")); return; }
+  if(ev.target.closest("[data-cancel-delete-reminder]")){
+    armedDeleteReminderId = null;
+    renderCalendar();
+  }
+});
+$("reminderForm").addEventListener("submit", function(ev){
+  ev.preventDefault();
+  var titulo = $("reminderTitle").value.trim().slice(0, 120);
+  var data = $("reminderDate").value;
+  var hora = $("reminderTime").value;
+  var observacao = $("reminderNote").value.trim().slice(0, 500);
+  var titleOk = !!titulo;
+  var dateOk = !!parseReminderDateKey(data);
+  $("rf-title-wrap").classList.toggle("invalid", !titleOk);
+  $("rf-date-wrap").classList.toggle("invalid", !dateOk);
+  if(!titleOk || !dateOk){
+    toast(!titleOk ? "Escreva o título do lembrete" : "Escolha o dia do lembrete");
+    if(!titleOk) $("reminderTitle").focus();
+    else $("reminderDate").focus();
+    return;
+  }
+  saveReminder({
+    id: editingReminderId || newReminderId(),
+    titulo: titulo, data: data,
+    hora: /^([01]\d|2[0-3]):[0-5]\d$/.test(hora) ? hora : "",
+    observacao: observacao
+  });
+});
+/* Estado inicial do calendário (antes de entrar no painel) */
+reminderSelectedDate = reminderTodayKey();
+(function(){
+  var now = new Date();
+  reminderMonthCursor = new Date(now.getFullYear(), now.getMonth(), 1);
+})();
+renderCalendar();
 
 /* Foto do produto: reduz no aparelho e envia ao servidor ao salvar */
 $("pfPhotoFile").addEventListener("change", function(){
@@ -10033,7 +10689,7 @@ if(sb){
       var typing = panelVisible && active
         && /^(INPUT|TEXTAREA|SELECT)$/.test(active.tagName || "")
         && $("adminPanel").contains(active);
-      if(!typing && !(panelVisible && (armedDeleteOrderId || armedDeleteCustomerId))) loadAdminData();
+      if(!typing && !(panelVisible && (armedDeleteOrderId || armedDeleteCustomerId || armedDeleteReminderId))) loadAdminData();
     }
   }, 30000);
   document.addEventListener("visibilitychange", function(){
