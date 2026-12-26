@@ -4047,6 +4047,19 @@ body:has(#storeView[hidden]) .freight-banner{display:none}
   font-size:.72rem;font-weight:800;letter-spacing:.02em;
   padding:2px 9px;border-radius:999px;margin-bottom:6px;
 }
+/* Resposta do vendedor: balão do lado oposto ao do administrador */
+.chat-row-vendedor{align-items:flex-start}
+.chat-bubble-vendedor{
+  background:#fff;color:var(--ink);border:1.5px solid var(--line);
+  border-top:3px solid var(--orange);border-radius:17px 17px 17px 5px;
+  box-shadow:0 5px 14px rgba(23,32,43,.10);
+}
+.chat-bubble-from{
+  display:inline-block;background:var(--orange-soft);color:var(--orange-dark);
+  font-size:.72rem;font-weight:800;letter-spacing:.02em;
+  padding:2px 9px;border-radius:999px;margin-bottom:6px;word-break:break-word;
+}
+.chat-bubble-vendedor .chat-bubble-meta{color:var(--muted);justify-content:flex-start}
 .chat-bubble-text{margin:0;line-height:1.5;white-space:pre-wrap;word-break:break-word}
 .chat-bubble-meta{
   display:flex;align-items:center;justify-content:flex-end;gap:9px;flex-wrap:wrap;
@@ -4538,7 +4551,7 @@ body:has(#storeView[hidden]) .freight-banner{display:none}
       <div class="admin-section-head">
         <div>
           <h3>Recados aos vendedores <span class="tab-count" id="sellerMessagesHeadCount">0</span></h3>
-          <p>Escolha o vendedor (ou <b>Todos</b>), veja a conversa e mande o recado. Ele aparece na área do vendedor e aqui você vê se já foi <b>lido</b>.</p>
+          <p>Escolha o vendedor (ou <b>Todos</b>), veja a conversa e mande o recado. Ele aparece na área do vendedor, aqui você vê se já foi <b>lido</b> e a <b>resposta do vendedor</b> aparece na conversa, do lado esquerdo.</p>
         </div>
         <button type="button" class="btn btn-ghost" id="refreshSellerMessagesBtn">Atualizar recados</button>
       </div>
@@ -10439,7 +10452,12 @@ renderCalendar();
    Os recados ficam no servidor da loja (Supabase), na tabela
    "mensagens_vendedor" (id, vendedor, mensagem, lida, criado_em):
    o administrador envia com lida=false e, quando o vendedor lê na
-   área dele, o balão passa a mostrar "Lido". */
+   área dele, o balão passa a mostrar "Lido".
+   A resposta do vendedor vem na mesma tabela com
+   vendedor="Administrador" e a mensagem começando com o nome dele
+   entre colchetes ("[Sergio Teixeira] texto da resposta"): ela entra
+   na conversa daquele vendedor como balão do lado oposto, com o nome
+   dele, e também pode ser excluída com confirmação. */
 var sellerMessages = [];
 var sellerMessageTarget = "todos"; // todos | 1 | 2 | 3
 var armedDeleteMessageId = null;   // recado aguardando confirmação de exclusão
@@ -10468,15 +10486,48 @@ function sellerMessageKey(raw){
 }
 function normalizeSellerMessage(row){
   if(!row) return null;
+  var texto = String(row.mensagem || "");
+  /* Resposta do vendedor: vendedor="Administrador" e o texto começa
+     com "[Nome do vendedor]". Tira o nome da frente do texto e usa
+     esse nome para saber de qual vendedor é a resposta. */
+  var destino = String(row.vendedor === null || row.vendedor === undefined
+    ? "" : row.vendedor).trim().toLowerCase();
+  if(destino === "administrador" || destino === "admin"){
+    var prefixo = texto.match(/^\s*\[([^\]]+)\]\s*[:\-–—]?\s*/);
+    var autor = prefixo ? prefixo[1].trim() : "";
+    var autorKey = autor ? sellerMessageKey(autor) : "outro";
+    if(autorKey === "outro" && autor){
+      var autorBaixo = autor.toLowerCase();
+      if(autorBaixo.indexOf("sergio") !== -1) autorKey = "1";
+      else if(autorBaixo.indexOf("diogo") !== -1) autorKey = "2";
+      else if(autorBaixo.indexOf("vendedor 3") !== -1
+        || autorBaixo.indexOf("vendedor3") !== -1) autorKey = "3";
+    }
+    return {
+      id: row.id,
+      vendedor: row.vendedor || "",
+      key: autorKey,
+      deVendedor: true,
+      autorLabel: autorKey === "outro"
+        ? (autor || "Vendedor")
+        : sellerMessageTargetInfo(autorKey).label,
+      paraLabel: "Administrador",
+      mensagem: prefixo ? texto.slice(prefixo[0].length) : texto,
+      lida: row.lida === true,
+      criadoEm: row.criado_em || row.created_at || ""
+    };
+  }
   var key = sellerMessageKey(row.vendedor);
   return {
     id: row.id,
     vendedor: row.vendedor || "",
     key: key,
+    deVendedor: false,
+    autorLabel: "",
     paraLabel: key === "outro"
       ? String(row.vendedor || "Vendedor")
       : sellerMessageTargetInfo(key).label,
-    mensagem: String(row.mensagem || ""),
+    mensagem: texto,
     lida: row.lida === true,
     criadoEm: row.criado_em || row.created_at || ""
   };
@@ -10492,8 +10543,9 @@ function sortSellerMessages(list){
     return String(a.id).localeCompare(String(b.id));
   });
 }
-/* Conversa aberta: "Todos" mostra todos os recados enviados; um
-   vendedor mostra os recados dele e os enviados para Todos. */
+/* Conversa aberta: "Todos" mostra todos os recados e respostas; um
+   vendedor mostra os recados dele, os enviados para Todos e as
+   respostas dele (a resposta guarda a chave de quem respondeu). */
 function visibleSellerMessages(){
   var list = sellerMessageTarget === "todos"
     ? sellerMessages.slice()
@@ -10532,6 +10584,29 @@ function sellerMessageDayLabel(m){
   return label.charAt(0).toUpperCase() + label.slice(1);
 }
 function sellerMessageBubbleHtml(m){
+  /* Resposta do vendedor: balão à esquerda, com o nome de quem
+     respondeu e a data/hora, sem o "Lido" (isso é do recado do
+     administrador) e com a mesma exclusão com confirmação. */
+  if(m.deVendedor){
+    var confirmResposta = String(armedDeleteMessageId) === String(m.id)
+      ? '<div class="order-delete-confirm chat-confirm"><b>Excluir esta resposta?</b><br>'
+        + "De " + esc(m.autorLabel) + ": “" + esc(m.mensagem) + "”"
+        + '<div class="auth-row">'
+        + '<button type="button" class="btn btn-danger-solid" data-confirm-delete-message="' + esc(m.id) + '">Sim, excluir resposta</button>'
+        + '<button type="button" class="btn btn-ghost" data-cancel-delete-message="1">Cancelar</button>'
+        + "</div></div>"
+      : "";
+    return '<div class="chat-row chat-row-vendedor">'
+      + '<div class="chat-bubble chat-bubble-vendedor">'
+      + '<span class="chat-bubble-from">' + esc(m.autorLabel) + "</span>"
+      + '<p class="chat-bubble-text">' + esc(m.mensagem) + "</p>"
+      + '<div class="chat-bubble-meta"><span>' + esc(sellerMessageDateLabel(m)) + "</span></div>"
+      + "</div>"
+      + '<button type="button" class="chat-delete-btn" data-delete-message="' + esc(m.id)
+      + '" aria-label="Excluir resposta de ' + esc(m.autorLabel) + '">Excluir resposta</button>'
+      + confirmResposta
+      + "</div>";
+  }
   var showTo = sellerMessageTarget === "todos" || m.key === "todos";
   var confirm = String(armedDeleteMessageId) === String(m.id)
     ? '<div class="order-delete-confirm chat-confirm"><b>Excluir este recado?</b><br>'
@@ -10560,7 +10635,11 @@ function renderSellerMessages(scrollToEnd){
   if(!box) return;
   var target = sellerMessageTargetInfo(sellerMessageTarget);
   var visible = visibleSellerMessages();
-  var unreadTotal = sellerMessages.filter(function(m){ return !m.lida; }).length;
+  /* "Não lido" é só recado do administrador que o vendedor ainda
+     não leu; resposta do vendedor não entra nessa conta. */
+  var unreadTotal = sellerMessages.filter(function(m){
+    return !m.deVendedor && !m.lida;
+  }).length;
 
   /* Botões de conversa (Todos + cada vendedor), com a quantidade */
   var filters = $("sellerMessageFilters");
@@ -10585,8 +10664,8 @@ function renderSellerMessages(scrollToEnd){
   if($("chatHeadName")) $("chatHeadName").textContent = target.label;
   if($("chatHeadSub")){
     $("chatHeadSub").textContent = sellerMessageTarget === "todos"
-      ? "Todos os recados enviados aos vendedores"
-      : "Recados para " + target.label + " (e os enviados para Todos)";
+      ? "Recados enviados e respostas dos vendedores"
+      : "Recados para " + target.label + " (e os de Todos) e as respostas dele";
   }
   if($("chatComposerTo")){
     $("chatComposerTo").textContent = "Enviando para: " + target.label;
@@ -10601,10 +10680,12 @@ function renderSellerMessages(scrollToEnd){
     $("sellerMessagesCountLine").textContent = !sellerMessagesLoaded
       ? "Carregando os recados do servidor…"
       : visible.length === 0
-        ? "Nenhum recado nesta conversa ainda."
-        : visible.length + (visible.length === 1 ? " recado" : " recados")
+        ? "Nenhuma mensagem nesta conversa ainda."
+        : visible.length + (visible.length === 1 ? " mensagem" : " mensagens")
           + " nesta conversa · " + unreadTotal
-          + (unreadTotal === 1 ? " ainda não lido no total." : " ainda não lidos no total.");
+          + (unreadTotal === 1
+            ? " recado ainda não lido no total."
+            : " recados ainda não lidos no total.");
   }
 
   /* Balões da conversa, do mais antigo para o mais novo */
@@ -10702,6 +10783,10 @@ function sendSellerMessage(){
 }
 function deleteSellerMessage(id){
   armedDeleteMessageId = null;
+  var alvo = null;
+  sellerMessages.forEach(function(m){
+    if(String(m.id) === String(id)) alvo = m;
+  });
   sellerMessages = sellerMessages.filter(function(m){
     return String(m.id) !== String(id);
   });
@@ -10710,7 +10795,7 @@ function deleteSellerMessage(id){
   sb.from("mensagens_vendedor").delete().eq("id", id)
     .then(function(res){
       if(res.error) throw res.error;
-      toast("Recado excluído");
+      toast(alvo && alvo.deVendedor ? "Resposta excluída" : "Recado excluído");
     })
     .catch(function(){
       toast("Não foi possível excluir no servidor. Confira sua internet e tente de novo.");
