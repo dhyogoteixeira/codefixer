@@ -1842,6 +1842,11 @@ body{
 #adminView .order-total-line b{font-size:1.3rem}
 #adminView .order-actions{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:14px}
 #adminView .order-actions .btn{min-height:52px;font-weight:800;font-size:.96rem;width:100%}
+#adminView .order-actions .btn-delivery-notice{
+  grid-column:1/-1;background:linear-gradient(180deg,#22b45e,#128c43);color:#fff;
+  box-shadow:0 10px 24px rgba(31,170,85,.35);text-align:center;line-height:1.25;white-space:normal;
+}
+#adminView .order-actions .btn-delivery-notice:hover{background:linear-gradient(180deg,#1faa55,#0f7a3a)}
 #adminView .order-status-change{
   grid-column:1/-1;display:flex;align-items:center;gap:11px;
   color:var(--green-dark);font-weight:800;font-size:.94rem;
@@ -8837,6 +8842,12 @@ function orderCardHtml(o){
   var waNumber = whatsAppNumber(c.telefone);
   var waMsg = "Olá, " + (firstName(responsavelNome) || "") + "! Aqui é da Peça & Leve, sobre o pedido "
     + o.number + " (total de " + money(o.total) + ", status: " + (STATUS_LABELS[o.status] || o.status) + ").";
+  var clienteNome = String(responsavelNome || empresaNome || "").trim();
+  var deliveryMsg = "Olá" + (clienteNome ? ", " + clienteNome : "")
+    + "! Aqui é da Peça & Leve Atacado. Seu pedido nº " + (o.number || "")
+    + " saiu para entrega e chega em até 3 dias úteis. Total: " + money(o.total)
+    + ". Forma de pagamento: " + (o.paymentLabel || "a combinar")
+    + ". Qualquer dúvida, é só chamar aqui. Obrigado pela preferência!";
   var address = [c.endereco, c.referencia ? "Ref.: " + c.referencia : "", c.cep ? "CEP " + c.cep : ""]
     .filter(Boolean).join(" · ");
   var fields = [
@@ -8870,6 +8881,9 @@ function orderCardHtml(o){
     + '<div class="order-actions">'
     + '<label class="order-status-change"><span>Mudar status</span>'
     + '<select class="status-select status-select-'+esc(o.status)+'" data-status="'+esc(o.id)+'" aria-label="Mudar status do pedido '+esc(o.number)+'">'+options+'</select></label>'
+    + (waNumber
+        ? '<a class="btn btn-wa btn-delivery-notice" href="https://wa.me/'+waNumber+'?text='+encodeURIComponent(deliveryMsg)+'" target="_blank" rel="noopener noreferrer" aria-label="Avisar no WhatsApp que o pedido '+esc(o.number)+' saiu para entrega">🚚 Avisar: saiu para entrega</a>'
+        : '<button type="button" class="btn btn-wa btn-delivery-notice" data-delivery-no-phone="'+esc(o.id)+'" aria-label="Avisar que o pedido '+esc(o.number)+' saiu para entrega">🚚 Avisar: saiu para entrega</button>')
     + '<button type="button" class="btn btn-print-order" data-print-order="'+esc(o.id)+'" aria-label="Imprimir pedido '+esc(o.number)+'">'
     + '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9V3h12v6"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>'
     + 'Imprimir pedido</button>'
@@ -9698,6 +9712,11 @@ $("orderFilterNotice").addEventListener("click", function(ev){
   }
 });
 function handleOrderListClick(ev){
+  var noPhoneBtn = ev.target.closest ? ev.target.closest("[data-delivery-no-phone]") : null;
+  if(noPhoneBtn){
+    toast("Este pedido não tem telefone/WhatsApp do cliente — não dá para avisar a entrega.");
+    return;
+  }
   var printBtn = ev.target.closest ? ev.target.closest("[data-print-order]") : null;
   if(printBtn){
     openPrintOrder(printBtn.getAttribute("data-print-order"));
