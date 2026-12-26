@@ -8281,9 +8281,11 @@ function sellerOrders(){ return orders.filter(isSellerOrder); }
    Compara os pedidos recém-carregados do servidor (realtime/polling já
    chamam loadAdminData) com os ids já vistos neste painel. Na primeira
    carga nada é "novo"; depois, pedido com id desconhecido acende o aviso
-   visual, soma no contador de novos da aba certa, toca um som curto
-   (WebAudio, sem arquivo) e fala "Peça e Leve! Novo pedido..."
-   (speechSynthesis pt-BR, 3 vezes com pausa).
+   visual, soma no contador de novos da aba certa, toca a campainha
+   ding-dong (WebAudio, sem arquivo) e depois a voz humana gravada
+   do arquivo pedido.mp3 (mesmo endereço da página), 3 vezes com
+   pausa. Se o áudio não carregar, usa a voz do navegador
+   (speechSynthesis pt-BR) como reserva.
    O navegador só libera a voz depois de um toque do usuário: por isso há
    o botão pequeno 🔊/🔇 no topo do painel e qualquer toque
    no painel também desbloqueia a voz. A ativação fica salva no aparelho.
@@ -8300,6 +8302,54 @@ var newOrderAudioCtx = null;
 var voiceUnlocked = false;
 var speechSequenceToken = 0;
 var speechKeepAliveTimer = null;
+/* Voz humana gravada do aviso: arquivo pedido.mp3 no mesmo endereço
+   da página. Se ele não carregar, newOrderVoiceBroken marca o erro e
+   o aviso volta para a voz do navegador (speechSynthesis). */
+var newOrderVoiceAudio = null;
+var newOrderVoiceBroken = false;
+var newOrderVoicePrimed = false;
+function getNewOrderVoiceAudio(){
+  if(newOrderVoiceBroken) return null;
+  if(!newOrderVoiceAudio){
+    try{
+      newOrderVoiceAudio = new Audio("pedido.mp3");
+      newOrderVoiceAudio.preload = "auto";
+    }catch(e){ newOrderVoiceBroken = true; return null; }
+  }
+  return newOrderVoiceAudio;
+}
+/* Destrava o áudio gravado num toque do usuário (toca mudo e pausa),
+   para o navegador deixar tocar sozinho quando chegar pedido novo. */
+function primeNewOrderVoiceAudio(){
+  if(newOrderVoicePrimed) return;
+  var audio = getNewOrderVoiceAudio();
+  if(!audio || !audio.paused) return;
+  newOrderVoicePrimed = true;
+  try{
+    audio.muted = true;
+    var played = audio.play();
+    if(played && played.then){
+      played.then(function(){
+        if(audio.muted){
+          try{ audio.pause(); audio.currentTime = 0; }catch(e){}
+          audio.muted = false;
+        }
+      }, function(err){
+        audio.muted = false;
+        if(err && err.name === "NotAllowedError"){
+          newOrderVoicePrimed = false;
+        }else if(err && err.name === "NotSupportedError"){
+          newOrderVoiceBroken = true;
+        }
+      });
+    }else{
+      audio.muted = false;
+    }
+  }catch(e){
+    audio.muted = false;
+    newOrderVoicePrimed = false;
+  }
+}
 function ensureNewOrderAudio(){
   try{
     var AC = window.AudioContext || window.webkitAudioContext;
@@ -8315,7 +8365,7 @@ function ensureNewOrderAudio(){
 /* Ding-dong alegre de campainha, estilo aviso de pedido de aplicativo
    de entrega (som próprio, criado aqui — nenhum som de terceiros):
    duas notas subindo (dó → sol), timbre de sino com harmônico e
-   decaimento suave. Toca ANTES da voz animada. Retorna quantos ms a
+   decaimento suave. Toca ANTES da voz gravada. Retorna quantos ms a
    voz deve esperar para começar depois do ding-dong. */
 var DING_DONG_MS = 780;
 function playNewOrderTones(ctx){
@@ -8345,7 +8395,8 @@ function playNewOrderSound(){
      retomada e as notas tocam assim que o navegador liberar. */
   return playNewOrderTones(ctx);
 }
-/* Voz bem animada/alegre para o aviso: voz feminina pt-BR do aparelho
+/* Reserva, se o áudio gravado não carregar: voz bem animada/alegre,
+   voz feminina pt-BR do aparelho
    (se houver), sempre com pitch 1.6, ritmo 1.08 e volume máximo, para
    soar entusiasmada — igual aviso de pedido novo de entrega. */
 var FEMALE_VOICE_HINTS = ["francisca", "maria", "camila", "vitoria", "vitória",
@@ -8417,24 +8468,36 @@ function startSpeechKeepAlive(){
 function stopNewOrderSpeech(){
   speechSequenceToken++;
   stopSpeechKeepAlive();
+  try{
+    if(newOrderVoiceAudio){
+      newOrderVoiceAudio.pause();
+      newOrderVoiceAudio.currentTime = 0;
+    }
+  }catch(e){}
   try{ if("speechSynthesis" in window) window.speechSynthesis.cancel(); }catch(e){}
 }
-/* Ding-dong de campainha primeiro, depois a voz animada falando os
-   itens um a um, com pausa entre cada repetição — estilo aviso de
-   pedido novo de aplicativo de entrega. A espera é só o tempo do
-   ding-dong (menos de 1 segundo). */
+/* Ding-dong de campainha primeiro, depois a voz humana gravada
+   (pedido.mp3) repetindo o aviso, com pausa entre cada repetição —
+   estilo aviso de pedido novo de aplicativo de entrega. Se o áudio
+   gravado não carregar, fala com a voz do navegador (reserva).
+   A espera inicial é só o tempo do ding-dong (menos de 1 segundo). */
 function speakSequence(items){
   if(!newOrderSoundOn || !items.length) return;
-  if(!("speechSynthesis" in window) || typeof SpeechSynthesisUtterance === "undefined") return;
   var token = ++speechSequenceToken;
-  try{ window.speechSynthesis.cancel(); }catch(e){}
-  try{ window.speechSynthesis.resume(); }catch(e){}
-  startSpeechKeepAlive();
+  try{ if("speechSynthesis" in window) window.speechSynthesis.cancel(); }catch(e){}
+  try{ if("speechSynthesis" in window) window.speechSynthesis.resume(); }catch(e){}
   var dingWaitMs = playNewOrderSound();
   var index = 0;
-  function speakNext(){
-    if(token !== speechSequenceToken || !newOrderSoundOn){ stopSpeechKeepAlive(); return; }
+  var audio = getNewOrderVoiceAudio();
+  function sequenceAlive(){
+    return token === speechSequenceToken && newOrderSoundOn;
+  }
+  /* Reserva: voz do navegador falando os itens que faltam */
+  function speakNextWithBrowserVoice(){
+    if(!sequenceAlive()){ stopSpeechKeepAlive(); return; }
     if(index >= items.length){ stopSpeechKeepAlive(); return; }
+    if(!("speechSynthesis" in window) || typeof SpeechSynthesisUtterance === "undefined") return;
+    startSpeechKeepAlive();
     var text = items[index++];
     var advanced = false;
     var safetyTimer = null;
@@ -8442,9 +8505,9 @@ function speakSequence(items){
       if(advanced) return;
       advanced = true;
       if(safetyTimer) clearTimeout(safetyTimer);
-      if(token !== speechSequenceToken){ stopSpeechKeepAlive(); return; }
+      if(!sequenceAlive()){ stopSpeechKeepAlive(); return; }
       if(index >= items.length){ stopSpeechKeepAlive(); return; }
-      setTimeout(speakNext, 650);
+      setTimeout(speakNextWithBrowserVoice, 650);
     }
     try{
       var utter = makeSpokenUtterance(text);
@@ -8455,12 +8518,62 @@ function speakSequence(items){
       safetyTimer = setTimeout(advance, 2500 + text.length * 110);
     }catch(e){ advance(); }
   }
+  function playNextRecorded(){
+    if(!sequenceAlive()) return;
+    if(index >= items.length) return;
+    index++;
+    var settled = false;
+    var safetyTimer = null;
+    function advance(){
+      if(settled) return;
+      settled = true;
+      if(safetyTimer) clearTimeout(safetyTimer);
+      if(!sequenceAlive()) return;
+      if(index >= items.length) return;
+      setTimeout(playNextRecorded, 650);
+    }
+    function fallBackToBrowserVoice(err){
+      if(settled) return;
+      /* Play interrompido por pausa (som desligado / aviso fechado):
+         não é erro do arquivo, só encerra esta sequência */
+      if(err && err.name === "AbortError") return;
+      settled = true;
+      if(safetyTimer) clearTimeout(safetyTimer);
+      if(err && err.name === "NotAllowedError"){
+        /* Só faltou o toque do usuário: tenta o áudio de novo no
+           próximo aviso, mas agora fala com a voz do navegador */
+        newOrderVoicePrimed = false;
+      }else{
+        newOrderVoiceBroken = true;
+      }
+      index--;
+      if(sequenceAlive()) speakNextWithBrowserVoice();
+    }
+    try{
+      audio.muted = false;
+      audio.pause();
+      audio.currentTime = 0;
+      audio.onended = advance;
+      audio.onerror = function(){ fallBackToBrowserVoice(null); };
+      var played = audio.play();
+      if(played && played.catch){
+        played.catch(function(err){ fallBackToBrowserVoice(err); });
+      }
+      /* Se o navegador não avisar o fim do áudio, segue para a próxima */
+      var durationMs = (audio.duration && isFinite(audio.duration))
+        ? audio.duration * 1000 + 1500 : 20000;
+      safetyTimer = setTimeout(advance, durationMs);
+    }catch(e){ fallBackToBrowserVoice(e); }
+  }
+  function start(){
+    if(!sequenceAlive()) return;
+    if(audio) playNextRecorded();
+    else speakNextWithBrowserVoice();
+  }
   if(dingWaitMs > 0){
-    setTimeout(function(){
-      if(token === speechSequenceToken) speakNext();
-    }, dingWaitMs);
+    setTimeout(start, dingWaitMs);
   }else{
-    speakNext();
+    start();
   }
 }
 function speakNewOrderText(text, repeats){
@@ -8491,6 +8604,7 @@ function speakNewOrderAlert(arrived){
    aviso que já esteja falando. */
 function unlockSpokenSound(){
   ensureNewOrderAudio();
+  primeNewOrderVoiceAudio();
   if(!("speechSynthesis" in window) || typeof SpeechSynthesisUtterance === "undefined") return;
   try{ window.speechSynthesis.getVoices(); }catch(e){}
   if(voiceUnlocked) return;
@@ -8514,9 +8628,10 @@ function activateSpokenSound(){
     window.localStorage.setItem("peca-leve-som-falado-ativado", "1");
   }catch(e){}
   ensureNewOrderAudio();
+  primeNewOrderVoiceAudio();
   updateNewOrderAlertUI();
-  /* Teste igual ao aviso de verdade (1 vez): nunca fala "som falado
-     ativado", fala que tem novo pedido */
+  /* Teste igual ao aviso de verdade (1 vez): campainha e a voz
+     gravada falando que tem novo pedido */
   speakNewOrderText("Peça e Leve! Novo pedido chegou!", 1);
 }
 try{
@@ -8543,7 +8658,7 @@ function detectNewOrders(fresh){
   /* Fala mesmo com a aba em segundo plano ou fora da tela do painel:
      basta o administrador estar logado e o som ligado. */
   if(adminAuthed){
-    /* speakNewOrderAlert já toca o ding-dong antes da voz animada */
+    /* speakNewOrderAlert já toca o ding-dong antes da voz gravada */
     speakNewOrderAlert(arrived);
   }
 }
