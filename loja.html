@@ -1799,6 +1799,9 @@ body{
 #adminView .customer-details dd{font-size:.96rem;margin-top:4px}
 #adminView .customer-actions{display:grid;grid-template-columns:1fr 1fr;gap:9px}
 #adminView .customer-actions .btn{flex:none;width:100%;min-height:50px;font-weight:800;font-size:.94rem;padding:12px 10px}
+#adminView .customer-actions .customer-delete-btn{grid-column:1/-1;background:var(--red-soft);border:2px solid #f0b4b4;color:var(--red)}
+#adminView .customer-actions .customer-delete-cancel{grid-column:1/-1}
+#adminView .customer-delete-confirm{margin-top:13px}
 @media (max-width:430px){
   #adminView .customer-details{grid-template-columns:1fr}
   #adminView .customer-card-head{flex-wrap:wrap}
@@ -7248,6 +7251,7 @@ function showAccount(){
 
 /* ---------- Admin: empresas cadastradas e redefinição de senha ---------- */
 var editingCustomerId = null;
+var armedDeleteCustomerId = null;
 var customerSearchTerm = "";
 var customerSort = "recentes";
 var orderSearchTerm = "";
@@ -7377,7 +7381,18 @@ function renderAdminCustomers(){
       + '<button type="button" class="btn btn-orange" data-customer-orders="' + esc(c.id) + '">Ver pedidos</button>'
       + '<button type="button" class="btn btn-green" data-edit-customer="' + esc(c.id) + '">Editar cadastro</button>'
       + '<button type="button" class="btn btn-ghost" data-reset-customer="' + esc(c.id) + '">Nova senha</button>'
-      + '</div></article>';
+      + (armedDeleteCustomerId === c.id
+          ? '<button type="button" class="btn btn-ghost customer-delete-cancel" data-cancel-delete-customer="1">Cancelar</button>'
+          : '<button type="button" class="btn btn-danger customer-delete-btn" data-delete-customer="' + esc(c.id) + '">Excluir cliente</button>')
+      + '</div>'
+      + (armedDeleteCustomerId === c.id
+        ? '<div class="order-delete-confirm customer-delete-confirm"><b>Excluir este cliente?</b><br>'
+          + 'Tem certeza que quer excluir o cadastro da empresa <b>' + esc(c.empresa || c.nome || "(sem nome)") + '</b>? '
+          + 'Ele some da lista de empresas cadastradas e não dá para desfazer.'
+          + '<span class="auth-row"><button type="button" class="btn btn-danger-solid" data-confirm-delete-customer="' + esc(c.id) + '">Confirmar exclusão</button>'
+          + '<button type="button" class="btn btn-ghost" data-cancel-delete-customer="1">Cancelar</button></span></div>'
+        : '')
+      + '</article>';
   }).join("");
 }
 function startEditCustomer(id){
@@ -9124,6 +9139,49 @@ $("resetBackdrop").addEventListener("click", function(ev){
 $("resetForm").addEventListener("submit", handleResetSubmit);
 $("adminCustomerList").addEventListener("click", function(ev){
   var closest = function(sel){ return ev.target.closest ? ev.target.closest(sel) : null; };
+  var deleteBtn = closest("[data-delete-customer]");
+  if(deleteBtn){
+    armedDeleteCustomerId = deleteBtn.getAttribute("data-delete-customer");
+    renderAdminCustomers();
+    return;
+  }
+  var cancelDeleteBtn = closest("[data-cancel-delete-customer]");
+  if(cancelDeleteBtn){
+    armedDeleteCustomerId = null;
+    renderAdminCustomers();
+    return;
+  }
+  var confirmDeleteBtn = closest("[data-confirm-delete-customer]");
+  if(confirmDeleteBtn){
+    var deleteId = confirmDeleteBtn.getAttribute("data-confirm-delete-customer");
+    var deleting = customerById(deleteId);
+    if(!sb || !adminAuthed) return;
+    confirmDeleteBtn.disabled = true;
+    confirmDeleteBtn.textContent = "Excluindo…";
+    sb.from("perfis").delete().eq("id", deleteId).select("id").then(function(res){
+      if(res.error) throw res.error;
+      if(!res.data || !res.data.length){
+        toast("Não foi possível excluir o cliente: o servidor não confirmou a exclusão. Entre de novo no painel e tente outra vez.");
+        renderAdminCustomers();
+        return;
+      }
+      customers = customers.filter(function(x){ return x.id !== deleteId; });
+      armedDeleteCustomerId = null;
+      if(editingCustomerId === deleteId){
+        editingCustomerId = null;
+        $("customerEditCard").hidden = true;
+      }
+      if(selectedCustomerId === deleteId) selectedCustomerId = null;
+      renderAdminCustomers();
+      toast(deleting
+        ? "Cliente " + (deleting.empresa || deleting.nome || "") + " excluído"
+        : "Cliente excluído");
+    }).catch(function(error){
+      toast(serverErrorMessage(error, "Não foi possível excluir o cliente. Tente de novo."));
+      renderAdminCustomers();
+    });
+    return;
+  }
   var editBtn = closest("[data-edit-customer]");
   if(editBtn){ startEditCustomer(editBtn.getAttribute("data-edit-customer")); return; }
   var resetBtn = closest("[data-reset-customer]");
@@ -9357,7 +9415,7 @@ function handleOrderListClick(ev){
 }
 $("adminOrderList").addEventListener("click", handleOrderListClick);
 $("adminSellerOrderList").addEventListener("click", handleOrderListClick);
-$("downloadPrintBtn").addEventListener("click", function(){window.print();});
+$("downloadPrintBtn").addEventListener("click", downloadPrintOrder);
 $("closePrintBtn").addEventListener("click", closePrintOrder);
 $("printOrderOverlay").addEventListener("click", function(ev){
   if(ev.target === this) closePrintOrder();
@@ -9975,7 +10033,7 @@ if(sb){
       var typing = panelVisible && active
         && /^(INPUT|TEXTAREA|SELECT)$/.test(active.tagName || "")
         && $("adminPanel").contains(active);
-      if(!typing && !(panelVisible && armedDeleteOrderId)) loadAdminData();
+      if(!typing && !(panelVisible && (armedDeleteOrderId || armedDeleteCustomerId))) loadAdminData();
     }
   }, 30000);
   document.addEventListener("visibilitychange", function(){
