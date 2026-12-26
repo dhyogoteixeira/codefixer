@@ -2253,9 +2253,17 @@ html.pwa-installed .admin-install-banner{display:none!important}
 #adminView .sales-card-navy{background:linear-gradient(150deg,#1c7fc4 0%,#10517e 55%,#07263f 100%)}
 #adminView .sales-card-orange{background:linear-gradient(150deg,#ff7a26 0%,var(--orange) 55%,var(--orange-dark) 100%)}
 #adminView .sales-card-green{background:linear-gradient(150deg,#22b45e 0%,#128c43 55%,#0a5c2c 100%)}
-#adminView .commission-rate-row{display:flex;align-items:flex-end;gap:14px;flex-wrap:wrap}
-#adminView .commission-rate-row .field{flex:0 1 240px;margin:0}
-#adminView .commission-rate-row p{flex:1 1 240px;margin:0;color:#33475c;font-weight:600;line-height:1.5}
+#adminView .commission-table{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+@media (min-width:640px){#adminView .commission-table{grid-template-columns:repeat(4,1fr)}}
+#adminView .commission-table-item{
+  background:#f4f8fc;border:1px solid var(--line);border-top:4px solid #10517e;
+  border-radius:14px;padding:12px 14px;min-width:0;
+}
+#adminView .commission-table-item:nth-child(n+3){border-top-color:var(--orange)}
+#adminView .commission-table-item small{display:block;color:#47617a;font-size:.8rem;font-weight:800;letter-spacing:.05em;text-transform:uppercase}
+#adminView .commission-table-item b{display:block;color:var(--orange-dark);font-family:"Archivo",sans-serif;font-size:1.55rem;font-weight:900;line-height:1.15;margin-top:2px}
+#adminView .commission-table-item span{display:block;color:#33475c;font-size:.86rem;font-weight:600;line-height:1.4;margin-top:2px}
+#adminView .commission-table-hint{margin:12px 0 0;color:#33475c;font-weight:600;line-height:1.5}
 #adminView .seller-commission-list{display:grid;grid-template-columns:1fr;gap:12px}
 @media (min-width:1024px){#adminView .seller-commission-list{grid-template-columns:repeat(3,1fr)}}
 #adminView .seller-commission-card{
@@ -2267,6 +2275,9 @@ html.pwa-installed .admin-install-banner{display:none!important}
 #adminView .seller-commission-card dl div{display:flex;justify-content:space-between;gap:14px;align-items:baseline}
 #adminView .seller-commission-card dt{color:#47617a;font-weight:700}
 #adminView .seller-commission-card dd{margin:0;font-weight:900;color:#0b3a5e;text-align:right;white-space:nowrap}
+#adminView .seller-commission-card .sc-break dt{font-size:.94rem}
+#adminView .seller-commission-card .sc-break dt small{display:block;color:#6b8299;font-size:.82rem;font-weight:600;margin-top:1px}
+#adminView .seller-commission-card .sc-break dd{color:#33475c}
 #adminView .seller-commission-card .sc-commission{border-top:2px dashed #f0b48a;padding-top:10px}
 #adminView .seller-commission-card .sc-commission dd{color:var(--orange-dark);font-family:"Archivo",sans-serif;font-size:1.3rem}
 #adminView .report-split{display:grid;grid-template-columns:1fr;gap:12px;margin-bottom:14px}
@@ -4593,25 +4604,26 @@ body:has(#storeView[hidden]) .freight-banner{display:none}
       <div class="admin-section-head">
         <div>
           <h3>Comissões dos vendedores</h3>
-          <p>Quanto cada vendedor vendeu e quanto ganha de comissão. Pedidos cancelados não entram.</p>
+          <p>Quanto cada vendedor vendeu e quanto ganha de comissão, conforme a forma de pagamento de cada pedido. Pedidos cancelados não entram.</p>
         </div>
         <button type="button" class="btn btn-ghost" id="refreshCommissionsBtn">Atualizar</button>
       </div>
       <div class="panel-card">
-        <div class="commission-rate-row">
-          <div class="field">
-            <label for="commissionRate">Comissão do vendedor (%)</label>
-            <input type="text" id="commissionRate" inputmode="decimal" value="5" aria-describedby="commissionRateHint" />
-          </div>
-          <p id="commissionRateHint">Padrão de <b>5%</b> sobre o total vendido. Se mudar, o novo valor fica salvo neste aparelho e o cálculo atualiza na hora.</p>
+        <p class="seller-filter-label" style="margin-top:0">Comissão por forma de pagamento</p>
+        <div class="commission-table" aria-label="Tabela de comissão por forma de pagamento">
+          <div class="commission-table-item"><small>À vista</small><b>3%</b><span>Pix adiantado, Pix na entrega, cartão na entrega e demais à vista</span></div>
+          <div class="commission-table-item"><small>7 dias</small><b>5%</b><span>Vendido no prazo de 7 dias</span></div>
+          <div class="commission-table-item"><small>14 dias</small><b>8%</b><span>Vendido no prazo de 14 dias</span></div>
+          <div class="commission-table-item"><small>30 dias</small><b>12%</b><span>Vendido no prazo de 30 dias</span></div>
         </div>
+        <p class="commission-table-hint">A porcentagem é calculada sobre o <b>total de cada pedido</b> do vendedor e somada no valor da comissão dele.</p>
         <p class="seller-filter-label">Período</p>
         <div class="period-filters" id="commissionPeriodFilters" role="group" aria-label="Filtrar comissões por período"></div>
         <p class="admin-list-count" id="commissionCountLine" aria-live="polite"></p>
       </div>
       <div class="sales-cards" aria-label="Resumo das comissões">
         <div class="sales-card sales-card-navy"><small>Total vendido pelos vendedores</small><b id="commissionTotalSold">R$ 0,00</b><span id="commissionTotalOrders">0 pedidos no período</span></div>
-        <div class="sales-card sales-card-orange"><small>Total de comissão a pagar</small><b id="commissionTotalPay">R$ 0,00</b><span id="commissionRateLabel">5% sobre o total vendido</span></div>
+        <div class="sales-card sales-card-orange"><small>Total de comissão a pagar</small><b id="commissionTotalPay">R$ 0,00</b><span id="commissionRateLabel">À vista 3% · 7 dias 5% · 14 dias 8% · 30 dias 12%</span></div>
       </div>
       <div class="seller-commission-list" id="commissionList"></div>
       <div class="notice info admin-sync" style="margin-top:14px">Os valores somam o total de cada pedido. Produto ainda sem preço entra com <b>R$ 0,00</b> até o preço ser colocado.</div>
@@ -8575,15 +8587,40 @@ function clearUnseenNewOrders(which){
 }
 
 /* ---------- Comissões + Relatório (sobre os pedidos já carregados) ----------
-   Pedidos cancelados ficam fora das contas. A % de comissão padrão é 5%,
-   editável e salva neste aparelho. Produtos ainda sem preço somam
+   Pedidos cancelados ficam fora das contas. A comissão do vendedor é por
+   forma de pagamento do pedido, sobre o total de cada pedido: à vista
+   (Pix adiantado, Pix na entrega, cartão na entrega e demais) 3%, prazo
+   de 7 dias 5%, 14 dias 8% e 30 dias 12%. Produtos ainda sem preço somam
    R$ 0,00 no total do pedido (nenhum preço é alterado aqui). */
-var COMMISSION_RATE_KEY = "peca-leve-comissao-vendedores";
-var commissionRate = 5;
-try{
-  var savedRate = parseFloat(String(window.localStorage.getItem(COMMISSION_RATE_KEY) || "").replace(",", "."));
-  if(!isNaN(savedRate) && savedRate >= 0 && savedRate <= 100) commissionRate = savedRate;
-}catch(e){}
+var COMMISSION_RATES = [
+  { key: "avista", label: "À vista", rate: 3 },
+  { key: "7dias", label: "7 dias", rate: 5 },
+  { key: "14dias", label: "14 dias", rate: 8 },
+  { key: "30dias", label: "30 dias", rate: 12 }
+];
+function commissionBucketForOrder(o){
+  var key = String((o && o.paymentKey) || "").toLowerCase().replace(/[\s_-]/g, "");
+  if(key === "7dias" || key === "14dias" || key === "30dias") return key;
+  /* Pedido antigo com a forma de pagamento gravada em texto: lê o prazo
+     do próprio texto; sem prazo de 7/14/30 dias, conta como à vista. */
+  var label = String(((o && o.paymentKey) || "") + " " + ((o && o.paymentLabel) || "")).toLowerCase();
+  if(label.indexOf("30 dias") !== -1 || label.indexOf("30dias") !== -1) return "30dias";
+  if(label.indexOf("14 dias") !== -1 || label.indexOf("14dias") !== -1) return "14dias";
+  if(label.indexOf("7 dias") !== -1 || label.indexOf("7dias") !== -1) return "7dias";
+  return "avista";
+}
+function commissionRateForBucket(bucket){
+  for(var i = 0; i < COMMISSION_RATES.length; i++){
+    if(COMMISSION_RATES[i].key === bucket) return COMMISSION_RATES[i].rate;
+  }
+  return 3;
+}
+function orderCommission(o){
+  return Number((o && o.total) || 0) * commissionRateForBucket(commissionBucketForOrder(o)) / 100;
+}
+function sumCommissions(list){
+  return list.reduce(function(s, o){ return s + orderCommission(o); }, 0);
+}
 var commissionPeriod = "mes";
 var reportPeriod = "mes";
 var PERIOD_OPTIONS = [["hoje", "Hoje"], ["mes", "Este mês"], ["tudo", "Tudo"]];
@@ -8630,10 +8667,6 @@ function renderCommissions(){
   var list = $("commissionList");
   if(!list) return;
   renderPeriodFilters("commissionPeriodFilters", commissionPeriod, "data-commission-period");
-  var input = $("commissionRate");
-  if(input && document.activeElement !== input){
-    input.value = String(commissionRate).replace(".", ",");
-  }
   var periodOrders = salesOrders(commissionPeriod).filter(isSellerOrder);
   var bySeller = { "1": [], "2": [], "3": [], "outro": [] };
   periodOrders.forEach(function(o){
@@ -8646,12 +8679,25 @@ function renderCommissions(){
   list.innerHTML = keys.map(function(key){
     var sellerList = bySeller[key];
     var sold = sumOrders(sellerList);
-    var commission = sold * commissionRate / 100;
+    var commission = sumCommissions(sellerList);
     var name = key === "outro" ? "Outro vendedor" : sellerName(key);
+    /* Detalhe por forma de pagamento (só as que ele vendeu no período),
+       para conferir de onde saiu a comissão somada. */
+    var breakdown = COMMISSION_RATES.map(function(bucket){
+      var bucketOrders = sellerList.filter(function(o){
+        return commissionBucketForOrder(o) === bucket.key;
+      });
+      if(!bucketOrders.length) return "";
+      return '<div class="sc-break"><dt>' + esc(bucket.label) + ' · ' + esc(formatRate(bucket.rate))
+        + '<small>' + bucketOrders.length + (bucketOrders.length === 1 ? " pedido · " : " pedidos · ")
+        + money(sumOrders(bucketOrders)) + ' vendidos</small></dt>'
+        + '<dd>' + money(sumCommissions(bucketOrders)) + '</dd></div>';
+    }).join("");
     return '<article class="seller-commission-card"><h4>' + esc(name) + '</h4><dl>'
       + '<div><dt>Pedidos</dt><dd>' + sellerList.length + '</dd></div>'
       + '<div><dt>Total vendido</dt><dd>' + money(sold) + '</dd></div>'
-      + '<div class="sc-commission"><dt>Comissão (' + esc(formatRate(commissionRate)) + ')</dt><dd>' + money(commission) + '</dd></div>'
+      + breakdown
+      + '<div class="sc-commission"><dt>Comissão a pagar</dt><dd>' + money(commission) + '</dd></div>'
       + '</dl></article>';
   }).join("");
   var totalSold = sumOrders(periodOrders);
@@ -8659,8 +8705,8 @@ function renderCommissions(){
   $("commissionTotalOrders").textContent = periodOrders.length
     + (periodOrders.length === 1 ? " pedido de vendedor " : " pedidos dos vendedores ")
     + periodLabel(commissionPeriod);
-  $("commissionTotalPay").textContent = money(totalSold * commissionRate / 100);
-  $("commissionRateLabel").textContent = formatRate(commissionRate) + " sobre o total vendido";
+  $("commissionTotalPay").textContent = money(sumCommissions(periodOrders));
+  $("commissionRateLabel").textContent = "À vista 3% · 7 dias 5% · 14 dias 8% · 30 dias 12%";
   $("commissionCountLine").textContent = "Mostrando as comissões de " + periodLabel(commissionPeriod)
     + " (" + periodOrders.length + (periodOrders.length === 1 ? " pedido" : " pedidos") + " dos vendedores).";
 }
@@ -9620,14 +9666,8 @@ function handlePanelTouchUnlock(ev){
 $("adminView").addEventListener("pointerdown", handlePanelTouchUnlock, true);
 $("adminView").addEventListener("click", handlePanelTouchUnlock, true);
 $("adminView").addEventListener("keydown", handlePanelTouchUnlock, true);
-/* Comissões: % editável (padrão 5%, salva neste aparelho) + período */
-$("commissionRate").addEventListener("input", function(){
-  var rate = parseFloat(String(this.value || "").replace(",", "."));
-  if(isNaN(rate) || rate < 0 || rate > 100) return;
-  commissionRate = rate;
-  try{ window.localStorage.setItem(COMMISSION_RATE_KEY, String(rate)); }catch(e){}
-  renderCommissions();
-});
+/* Comissões: tabela fixa por forma de pagamento (à vista 3%, 7 dias 5%,
+   14 dias 8%, 30 dias 12%) + filtro de período */
 $("commissionPeriodFilters").addEventListener("click", function(ev){
   var chip = ev.target.closest ? ev.target.closest("[data-commission-period]") : null;
   if(!chip) return;
